@@ -40,7 +40,6 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Leaderboard
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Menu
-import androidx.compose.material.icons.filled.MilitaryTech
 import androidx.compose.material.icons.filled.MonetizationOn
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PersonAdd
@@ -112,7 +111,6 @@ import com.example.ui.screens.LeaderboardScreen
 import com.example.ui.screens.LiveStatusScreen
 import com.example.ui.screens.PlayersScreen
 import com.example.ui.screens.PlaytimeRewardsScreen
-import com.example.ui.screens.RanksScreen
 import com.example.ui.screens.StoreScreen
 import com.example.ui.theme.DeepCharcoal
 import com.example.ui.theme.EmeraldGreen
@@ -140,7 +138,6 @@ enum class TgzDestination(
 ) {
     HOME("home", "Home", "Home", Icons.Default.Home),
     LIVE_STATUS("status", "Server Status", "Status", Icons.Default.Dns),
-    RANKS("ranks", "Ranks", "Ranks", Icons.Default.MilitaryTech),
     STORE("store", "Store", "Store", Icons.Default.ShoppingBag),
     COINS("coins", "Coin Exchange", "Coins", Icons.Default.MonetizationOn),
     REWARDS("rewards", "Playtime Rewards", "Rewards", Icons.Default.CardGiftcard),
@@ -309,13 +306,13 @@ fun TgzLifestealApp(
                     val drawerDestinations = listOf(
                         TgzDestination.HOME,
                         TgzDestination.LIVE_STATUS,
-                        TgzDestination.RANKS,
                         TgzDestination.STORE,
                         TgzDestination.COINS,
                         TgzDestination.REWARDS,
                         TgzDestination.LEADERBOARD,
                         TgzDestination.ANNOUNCEMENTS,
                         TgzDestination.COMMUNITY,
+                        TgzDestination.PLAYERS,
                         TgzDestination.FAQ
                     )
 
@@ -361,9 +358,9 @@ fun TgzLifestealApp(
             val primaryTabs = listOf(
                 TgzDestination.HOME,
                 TgzDestination.LIVE_STATUS,
-                TgzDestination.RANKS,
                 TgzDestination.STORE,
-                TgzDestination.COINS
+                TgzDestination.COINS,
+                TgzDestination.REWARDS
             )
 
             Scaffold(
@@ -584,12 +581,6 @@ fun TgzLifestealApp(
 
                         composable(TgzDestination.FEATURES.route) {
                             FeaturesScreen()
-                        }
-
-                        composable(TgzDestination.RANKS.route) {
-                            RanksScreen(
-                                onBuyOnDiscord = { rankName -> openDiscordInvite(rankName) }
-                            )
                         }
 
                         composable(TgzDestination.COINS.route) {

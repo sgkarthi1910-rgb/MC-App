@@ -29,7 +29,6 @@ import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Leaderboard
 import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.MilitaryTech
 import androidx.compose.material.icons.filled.MonetizationOn
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Person
@@ -160,7 +159,7 @@ fun HomeScreen(
                         }
 
                         Text(
-                            text = "Welcome to TGZ Lifestyle SMP! Free public access for all Minecraft players. Check live status, store ranks, coin exchange, crates, and leaderboards.",
+                            text = "Welcome to TGZ Lifestyle SMP! Free public access for all Minecraft players. Check live status, coin exchange, crates, and leaderboards.",
                             fontSize = 12.sp,
                             color = TextSecondary
                         )
@@ -170,7 +169,7 @@ fun HomeScreen(
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             Button(
-                                onClick = { onNavigateToRoute("ranks") },
+                                onClick = { onNavigateToRoute("rewards") },
                                 modifier = Modifier.weight(1f),
                                 colors = ButtonDefaults.buttonColors(
                                     containerColor = DeepCharcoal,
@@ -179,9 +178,9 @@ fun HomeScreen(
                                 shape = RoundedCornerShape(6.dp),
                                 contentPadding = PaddingValues(vertical = 8.dp)
                             ) {
-                                Icon(Icons.Default.MilitaryTech, contentDescription = null, modifier = Modifier.size(14.dp))
+                                Icon(Icons.Default.CardGiftcard, contentDescription = null, modifier = Modifier.size(14.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text("RANKS", fontFamily = SilkscreenFontFamily, fontSize = 10.sp)
+                                Text("CRATES", fontFamily = SilkscreenFontFamily, fontSize = 10.sp)
                             }
 
                             Button(
@@ -253,7 +252,7 @@ fun HomeScreen(
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     SectionHeading(
                         title = "EXPLORE THE REALM",
-                        subtitle = "Dive into Lifestyle community features, ranks, store packs, and groups",
+                        subtitle = "Dive into Lifestyle community features, store packs, and guides",
                         accentColor = MinecraftGold
                     )
 
@@ -272,14 +271,14 @@ fun HomeScreen(
                                 .testTag("shortcut_features")
                         )
                         PortalShortcutCard(
-                            title = "RANKS",
-                            subtitle = "Titan to Chaos",
-                            icon = Icons.Default.MilitaryTech,
+                            title = "PLAYERS",
+                            subtitle = "Live SMP Roster",
+                            icon = Icons.Default.Groups,
                             accentColor = MinecraftGold,
-                            onClick = { onNavigateToRoute("ranks") },
+                            onClick = { onNavigateToRoute("players") },
                             modifier = Modifier
                                 .weight(1f)
-                                .testTag("shortcut_ranks")
+                                .testTag("shortcut_players")
                         )
                     }
 
