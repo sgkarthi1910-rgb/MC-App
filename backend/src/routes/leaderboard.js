@@ -1,5 +1,4 @@
 const { queryMinecraftServer, queryBedrockServer } = require('../minecraft-query');
-const { syncServerTeams } = require('./teams');
 
 function setupLeaderboardRoutes(router, db) {
   // 1. GET MINECRAFT SERVER STATUS (Both Java 10010 and Bedrock 10011)
@@ -117,10 +116,6 @@ function setupLeaderboardRoutes(router, db) {
           now
         );
       }
-    }
-
-    if (Array.isArray(req.body?.teams)) {
-      syncServerTeams(db, req.body.teams);
     }
 
     return res.json({ success: true, processedCount: players.length, timestamp: now });

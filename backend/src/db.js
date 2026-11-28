@@ -179,6 +179,13 @@ function initSchema(db) {
       UNIQUE(user1_id, user2_id)
     );
 
+    CREATE TABLE IF NOT EXISTS conversation_participants (
+      conversation_id TEXT NOT NULL REFERENCES conversations(id) ON DELETE CASCADE,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      joined_at INTEGER NOT NULL,
+      PRIMARY KEY (conversation_id, user_id)
+    );
+
     CREATE TABLE IF NOT EXISTS messages (
       id TEXT PRIMARY KEY,
       conversation_id TEXT NOT NULL REFERENCES conversations(id) ON DELETE CASCADE,
@@ -285,6 +292,15 @@ function initSchema(db) {
       PRIMARY KEY (group_id, user_id)
     );
 
+    CREATE TABLE IF NOT EXISTS group_invitations (
+      id TEXT PRIMARY KEY,
+      group_id TEXT NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
+      inviter_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      invitee_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      status TEXT NOT NULL DEFAULT 'PENDING' CHECK(status IN ('PENDING', 'ACCEPTED', 'REJECTED', 'CANCELLED')),
+      created_at INTEGER NOT NULL
+    );
+
     CREATE TABLE IF NOT EXISTS audit_logs (
       id TEXT PRIMARY KEY,
       actor_id TEXT NOT NULL,
@@ -295,6 +311,13 @@ function initSchema(db) {
       ip_address TEXT,
       created_at INTEGER NOT NULL
     );
+
+    CREATE INDEX IF NOT EXISTS idx_messages_conv ON messages(conversation_id, created_at);
+    CREATE INDEX IF NOT EXISTS idx_messages_unread ON messages(recipient_id, is_read);
+    CREATE INDEX IF NOT EXISTS idx_conversations_users ON conversations(user1_id, user2_id);
+    CREATE INDEX IF NOT EXISTS idx_group_messages_grp ON group_messages(group_id, created_at);
+    CREATE INDEX IF NOT EXISTS idx_group_members_user ON group_members(user_id);
+    CREATE INDEX IF NOT EXISTS idx_group_invitations_invitee ON group_invitations(invitee_id, status);
   `);
 
   try { db.exec("ALTER TABLE teams ADD COLUMN logo TEXT DEFAULT 'shield'"); } catch (e) {}
@@ -302,43 +325,8 @@ function initSchema(db) {
   try { db.exec("ALTER TABLE users ADD COLUMN avatar TEXT DEFAULT 'player'"); } catch (e) {}
 }
 
-const DEFAULT_ADMIN_IDS = ['sg_karthi', 'dhanush', 'lmtg', 'darksight'];
-
-function getAdminUserIds() {
-  const envAdminIds = process.env.ADMIN_USER_IDS
-    ? process.env.ADMIN_USER_IDS.split(',').map(s => s.trim().toLowerCase()).filter(Boolean)
-    : [];
-  return Array.from(new Set([...DEFAULT_ADMIN_IDS, ...envAdminIds]));
-}
-
-function isAdminUserId(id) {
-  if (!id || typeof id !== 'string') return false;
-  return getAdminUserIds().includes(id.trim().toLowerCase());
-}
-
 function seedInitialData(db) {
-  // 1. Initial Admin Accounts: sg_karthi, dhanush, lmtg, darksight (Idempotent Server-Side Provisioning)
-  const adminIds = getAdminUserIds();
-  const bootstrapPassword = process.env.ADMIN_BOOTSTRAP_PASSWORD || 'TgzAdminInitial2026!Secure';
   const now = Date.now();
-  const forceChange = process.env.ADMIN_FORCE_PASSWORD_CHANGE === 'true';
-  
-  for (const adminId of adminIds) {
-    const existingAdmin = db.prepare('SELECT id, role, must_change_password, password_hash FROM users WHERE id = ?').get(adminId);
-    if (!existingAdmin) {
-      const hash = hashPasswordSync(bootstrapPassword);
-      db.prepare(`
-        INSERT INTO users (id, display_name, password_hash, role, must_change_password, status, created_at)
-        VALUES (?, ?, ?, 'ADMIN', ?, 'ACTIVE', ?)
-      `).run(adminId, `Admin (${adminId})`, hash, forceChange ? 1 : 0, now);
-    } else {
-      // Idempotent safeguard: Ensure role remains ADMIN
-      // CRITICAL PRODUCTION FIX: Once admin account exists, normal startup MUST NEVER reset its password!
-      if (existingAdmin.role !== 'ADMIN') {
-        db.prepare('UPDATE users SET role = ? WHERE id = ?').run('ADMIN', adminId);
-      }
-    }
-  }
 
   // Record migrations in schema_migrations
   try {
@@ -403,6 +391,11 @@ function seedInitialData(db) {
   }
 
   // Clean up any legacy crate rewards if present
+  try {
+    db.prepare(`
+      DELETE FROM reward_claims WHERE reward_id NOT IN ('common_crate', 'monthly_crate', 'special_crate', 'arcane_crate', 'matrix_crate')
+    `).run();
+  } catch (e) {}
   db.prepare(`
     DELETE FROM reward_configs WHERE reward_id NOT IN ('common_crate', 'monthly_crate', 'special_crate', 'arcane_crate', 'matrix_crate')
   `).run();
@@ -417,10 +410,10 @@ function seedInitialData(db) {
     { key: 'minecraft_plugin_api_key', value: process.env.MINECRAFT_PLUGIN_API_KEY || 'tgz_plugin_sec_99a8b7c6d5e4f3a2' },
     { key: 'allow_member_team_creation', value: 'true' },
     { key: 'motd', value: 'Welcome to TGZ Lifestyle SMP!' },
-    { key: 'app_version_code', value: process.env.APP_VERSION_CODE || '7' },
-    { key: 'app_version_name', value: process.env.APP_VERSION_NAME || '1.6' },
-    { key: 'app_apk_url', value: process.env.APP_APK_URL || 'https://github.com/sgkarthi1910-rgb/MC-App/releases/download/v1.6/TGZ-Lifestyle-v1.6.apk' },
-    { key: 'app_changelog', value: 'Release v1.6: Managed permanent cloud database persistence, 30-day persistent login sessions across app reopens, full admin registered members visibility, real-time sync, and member groups & chat.' },
+    { key: 'app_version_code', value: process.env.APP_VERSION_CODE || '8' },
+    { key: 'app_version_name', value: process.env.APP_VERSION_NAME || '1.7' },
+    { key: 'app_apk_url', value: process.env.APP_APK_URL || 'https://github.com/sgkarthi1910-rgb/MC-App/releases/download/v1.7/TGZ-Lifestyle-v1.7.apk' },
+    { key: 'app_changelog', value: 'Release v1.7: Public Community Portal update with live Java & Bedrock telemetry, Ranks store, Coin Exchange calculator, and 5 Playtime Crates.' },
     { key: 'app_force_update', value: 'false' },
     { key: 'app_min_supported_version_code', value: '1' }
   ];
@@ -432,15 +425,15 @@ function seedInitialData(db) {
     }
   }
 
-  // Ensure version code is at least 7 for live in-app OTA update rollout
+  // Ensure version code is at least 8 for live in-app OTA update rollout
   try {
     const curCodeRow = db.prepare("SELECT value FROM app_settings WHERE key = 'app_version_code'").get();
     const curApkRow = db.prepare("SELECT value FROM app_settings WHERE key = 'app_apk_url'").get();
-    if (!curCodeRow || parseInt(curCodeRow.value, 10) < 7 || !curApkRow || curApkRow.value.includes('v1.1') || curApkRow.value.includes('v1.2') || curApkRow.value.includes('v1.3') || curApkRow.value.includes('v1.4') || curApkRow.value.includes('v1.5') || curApkRow.value.includes('releases/latest')) {
-      db.prepare("INSERT INTO app_settings (key, value) VALUES ('app_version_code', '7') ON CONFLICT(key) DO UPDATE SET value = '7'").run();
-      db.prepare("INSERT INTO app_settings (key, value) VALUES ('app_version_name', '1.6') ON CONFLICT(key) DO UPDATE SET value = '1.6'").run();
-      db.prepare("INSERT INTO app_settings (key, value) VALUES ('app_apk_url', 'https://github.com/sgkarthi1910-rgb/MC-App/releases/download/v1.6/TGZ-Lifestyle-v1.6.apk') ON CONFLICT(key) DO UPDATE SET value = 'https://github.com/sgkarthi1910-rgb/MC-App/releases/download/v1.6/TGZ-Lifestyle-v1.6.apk'").run();
-      db.prepare("INSERT INTO app_settings (key, value) VALUES ('app_changelog', 'Release v1.6: Managed permanent cloud database persistence, 30-day persistent login sessions across app reopens, full admin registered members visibility, real-time sync, and member groups & chat.') ON CONFLICT(key) DO UPDATE SET value = 'Release v1.6: Managed permanent cloud database persistence, 30-day persistent login sessions across app reopens, full admin registered members visibility, real-time sync, and member groups & chat.'").run();
+    if (!curCodeRow || parseInt(curCodeRow.value, 10) < 8 || !curApkRow || curApkRow.value.includes('v1.1') || curApkRow.value.includes('v1.2') || curApkRow.value.includes('v1.3') || curApkRow.value.includes('v1.4') || curApkRow.value.includes('v1.5') || curApkRow.value.includes('v1.6')) {
+      db.prepare("INSERT INTO app_settings (key, value) VALUES ('app_version_code', '8') ON CONFLICT(key) DO UPDATE SET value = '8'").run();
+      db.prepare("INSERT INTO app_settings (key, value) VALUES ('app_version_name', '1.7') ON CONFLICT(key) DO UPDATE SET value = '1.7'").run();
+      db.prepare("INSERT INTO app_settings (key, value) VALUES ('app_apk_url', 'https://github.com/sgkarthi1910-rgb/MC-App/releases/download/v1.7/TGZ-Lifestyle-v1.7.apk') ON CONFLICT(key) DO UPDATE SET value = 'https://github.com/sgkarthi1910-rgb/MC-App/releases/download/v1.7/TGZ-Lifestyle-v1.7.apk'").run();
+      db.prepare("INSERT INTO app_settings (key, value) VALUES ('app_changelog', 'Release v1.7: Public Community Portal update with live Java & Bedrock telemetry, Ranks store, Coin Exchange calculator, and 5 Playtime Crates.') ON CONFLICT(key) DO UPDATE SET value = 'Release v1.7: Public Community Portal update with live Java & Bedrock telemetry, Ranks store, Coin Exchange calculator, and 5 Playtime Crates.'").run();
     }
   } catch(e) {}
 
@@ -448,31 +441,30 @@ function seedInitialData(db) {
   const countAnnouncements = db.prepare('SELECT COUNT(*) as cnt FROM announcements').get().cnt;
   if (countAnnouncements === 0) {
     const now = Date.now();
+    const systemUser = db.prepare('SELECT id FROM users WHERE id = ?').get('system');
+    if (!systemUser) {
+      db.prepare(`
+        INSERT INTO users (id, display_name, password_hash, role, must_change_password, status, created_at)
+        VALUES (?, ?, ?, 'ADMIN', 0, 'ACTIVE', ?)
+      `).run('system', 'TGZ Lifestyle Staff', 'system_protected', now);
+    }
     db.prepare(`
       INSERT INTO announcements (id, title, content, author_id, author_name, category, is_pinned, created_at, updated_at)
       VALUES (?, ?, ?, ?, ?, 'UPDATE', 1, ?, ?)
     `).run(
       'ann_welcome_01',
       'Welcome to TGZ Lifestyle SMP',
-      'Welcome to the official TGZ Minecraft Lifestyle community! Join our server at node2.vyroxsmp.online (Java: 10010 / Bedrock: 10011), build your journey, earn playtime crates, connect with friends, and create teams.',
-      adminIds[0] || 'sg_karthi',
-      `Admin (${adminIds[0] || 'sg_karthi'})`,
+      'Welcome to the official TGZ Minecraft Lifestyle community! Join our server at node2.vyroxsmp.online (Java: 10010 / Bedrock: 10011), build your journey, earn playtime crates, connect with friends, and explore the world.',
+      'system',
+      'TGZ Lifestyle Community',
       now,
       now
     );
   }
 }
 
-function provisionAdminAccount(db) {
-  seedInitialData(db);
-}
-
 module.exports = {
   getDatabase,
   initSchema,
-  seedInitialData,
-  provisionAdminAccount,
-  DEFAULT_ADMIN_IDS,
-  getAdminUserIds,
-  isAdminUserId
+  seedInitialData
 };

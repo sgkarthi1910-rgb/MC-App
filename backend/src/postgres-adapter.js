@@ -75,7 +75,7 @@ async function initPostgresSchema(pool) {
       password_hash TEXT NOT NULL,
       role TEXT NOT NULL CHECK(role IN ('ADMIN', 'MODERATOR', 'MEMBER')),
       must_change_password INTEGER NOT NULL DEFAULT 0,
-      status TEXT NOT NULL DEFAULT 'ACTIVE' CHECK(status IN ('ACTIVE', 'SUSPENDED')),
+      status TEXT NOT NULL DEFAULT 'ACTIVE' CHECK(status IN ('ACTIVE', 'SUSPENDED', 'BANNED')),
       created_at BIGINT NOT NULL,
       last_login_at BIGINT,
       minecraft_uuid TEXT,
@@ -120,6 +120,13 @@ async function initPostgresSchema(pool) {
       user2_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
       updated_at BIGINT NOT NULL,
       UNIQUE(user1_id, user2_id)
+    );
+
+    CREATE TABLE IF NOT EXISTS conversation_participants (
+      conversation_id TEXT NOT NULL REFERENCES conversations(id) ON DELETE CASCADE,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      joined_at BIGINT NOT NULL,
+      PRIMARY KEY (conversation_id, user_id)
     );
 
     CREATE TABLE IF NOT EXISTS messages (
@@ -228,6 +235,15 @@ async function initPostgresSchema(pool) {
       PRIMARY KEY (group_id, user_id)
     );
 
+    CREATE TABLE IF NOT EXISTS group_invitations (
+      id TEXT PRIMARY KEY,
+      group_id TEXT NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
+      inviter_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      invitee_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      status TEXT NOT NULL DEFAULT 'PENDING' CHECK(status IN ('PENDING', 'ACCEPTED', 'REJECTED', 'CANCELLED')),
+      created_at BIGINT NOT NULL
+    );
+
     CREATE TABLE IF NOT EXISTS audit_logs (
       id TEXT PRIMARY KEY,
       actor_id TEXT NOT NULL,
@@ -238,6 +254,13 @@ async function initPostgresSchema(pool) {
       ip_address TEXT,
       created_at BIGINT NOT NULL
     );
+
+    CREATE INDEX IF NOT EXISTS idx_messages_conv ON messages(conversation_id, created_at);
+    CREATE INDEX IF NOT EXISTS idx_messages_unread ON messages(recipient_id, is_read);
+    CREATE INDEX IF NOT EXISTS idx_conversations_users ON conversations(user1_id, user2_id);
+    CREATE INDEX IF NOT EXISTS idx_group_messages_grp ON group_messages(group_id, created_at);
+    CREATE INDEX IF NOT EXISTS idx_group_members_user ON group_members(user_id);
+    CREATE INDEX IF NOT EXISTS idx_group_invitations_invitee ON group_invitations(invitee_id, status);
   `;
 
   try {
@@ -256,9 +279,9 @@ async function loadAllFromPostgres(pool) {
   if (!pool) return null;
   const tables = [
     'schema_migrations', 'users', 'sessions', 'announcements', 'announcement_reads',
-    'conversations', 'messages', 'reward_configs', 'reward_claims',
+    'conversations', 'conversation_participants', 'messages', 'reward_configs', 'reward_claims',
     'minecraft_player_stats', 'teams', 'team_members', 'team_invitations',
-    'app_settings', 'groups', 'group_members', 'group_messages', 'group_message_reads',
+    'app_settings', 'groups', 'group_members', 'group_messages', 'group_message_reads', 'group_invitations',
     'audit_logs'
   ];
 
@@ -361,6 +384,94 @@ async function migrateDataToPostgres(pool, memoryTables) {
       }
     }
 
+    // 7. Conversations
+    if (Array.isArray(memoryTables.conversations)) {
+      for (const c of memoryTables.conversations) {
+        await pool.query(`
+          INSERT INTO conversations (id, user1_id, user2_id, updated_at)
+          VALUES ($1, $2, $3, $4)
+          ON CONFLICT (id) DO NOTHING
+        `, [c.id, c.user1_id, c.user2_id, c.updated_at]);
+      }
+    }
+
+    // 8. Conversation participants
+    if (Array.isArray(memoryTables.conversation_participants)) {
+      for (const cp of memoryTables.conversation_participants) {
+        await pool.query(`
+          INSERT INTO conversation_participants (conversation_id, user_id, joined_at)
+          VALUES ($1, $2, $3)
+          ON CONFLICT (conversation_id, user_id) DO NOTHING
+        `, [cp.conversation_id, cp.user_id, cp.joined_at || Date.now()]);
+      }
+    }
+
+    // 9. Messages
+    if (Array.isArray(memoryTables.messages)) {
+      for (const msg of memoryTables.messages) {
+        await pool.query(`
+          INSERT INTO messages (id, conversation_id, sender_id, recipient_id, content, is_read, created_at)
+          VALUES ($1, $2, $3, $4, $5, $6, $7)
+          ON CONFLICT (id) DO NOTHING
+        `, [msg.id, msg.conversation_id, msg.sender_id, msg.recipient_id, msg.content, msg.is_read ? 1 : 0, msg.created_at]);
+      }
+    }
+
+    // 10. Groups
+    if (Array.isArray(memoryTables.groups)) {
+      for (const g of memoryTables.groups) {
+        await pool.query(`
+          INSERT INTO groups (id, name, description, avatar, owner_id, created_at, updated_at)
+          VALUES ($1, $2, $3, $4, $5, $6, $7)
+          ON CONFLICT (id) DO NOTHING
+        `, [g.id, g.name, g.description || '', g.avatar || '👥', g.owner_id, g.created_at, g.updated_at]);
+      }
+    }
+
+    // 11. Group members
+    if (Array.isArray(memoryTables.group_members)) {
+      for (const gm of memoryTables.group_members) {
+        await pool.query(`
+          INSERT INTO group_members (group_id, user_id, role, joined_at)
+          VALUES ($1, $2, $3, $4)
+          ON CONFLICT (group_id, user_id) DO NOTHING
+        `, [gm.group_id, gm.user_id, gm.role || 'MEMBER', gm.joined_at]);
+      }
+    }
+
+    // 12. Group messages
+    if (Array.isArray(memoryTables.group_messages)) {
+      for (const gmsg of memoryTables.group_messages) {
+        await pool.query(`
+          INSERT INTO group_messages (id, group_id, sender_id, content, created_at)
+          VALUES ($1, $2, $3, $4, $5)
+          ON CONFLICT (id) DO NOTHING
+        `, [gmsg.id, gmsg.group_id, gmsg.sender_id, gmsg.content, gmsg.created_at]);
+      }
+    }
+
+    // 13. Group message reads
+    if (Array.isArray(memoryTables.group_message_reads)) {
+      for (const gmr of memoryTables.group_message_reads) {
+        await pool.query(`
+          INSERT INTO group_message_reads (group_id, user_id, last_read_at)
+          VALUES ($1, $2, $3)
+          ON CONFLICT (group_id, user_id) DO NOTHING
+        `, [gmr.group_id, gmr.user_id, gmr.last_read_at]);
+      }
+    }
+
+    // 14. Group invitations
+    if (Array.isArray(memoryTables.group_invitations)) {
+      for (const gi of memoryTables.group_invitations) {
+        await pool.query(`
+          INSERT INTO group_invitations (id, group_id, inviter_id, invitee_id, status, created_at)
+          VALUES ($1, $2, $3, $4, $5, $6)
+          ON CONFLICT (id) DO NOTHING
+        `, [gi.id, gi.group_id, gi.inviter_id, gi.invitee_id, gi.status || 'PENDING', gi.created_at]);
+      }
+    }
+
     lastSyncStatus = 'MIGRATED_TO_POSTGRES';
     lastSyncTime = Date.now();
     console.log('[TGZ POSTGRES] Successfully migrated seed and backup records to PostgreSQL!');
@@ -389,6 +500,7 @@ async function syncTableToPostgres(pool, tableName, rows) {
       else if (tableName === 'schema_migrations') pkey = 'version';
       else if (tableName === 'announcement_reads') pkey = 'user_id, announcement_id';
       else if (tableName === 'team_members') pkey = 'team_id, user_id';
+      else if (tableName === 'conversation_participants') pkey = 'conversation_id, user_id';
       else if (tableName === 'group_members') pkey = 'group_id, user_id';
       else if (tableName === 'group_message_reads') pkey = 'group_id, user_id';
       else if (tableName === 'reward_claims') pkey = 'user_id, reward_id';

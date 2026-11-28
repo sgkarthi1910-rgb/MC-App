@@ -102,27 +102,18 @@ import com.example.ui.components.AppUpdateDialog
 import com.example.ui.components.JoinServerModalSheet
 import com.example.ui.components.PulsingStatusDot
 import com.example.ui.components.VoxelHeartIcon
-import com.example.ui.screens.AdminDashboardScreen
 import com.example.ui.screens.AnnouncementsScreen
 import com.example.ui.screens.CoinsScreen
 import com.example.ui.screens.CommunityScreen
 import com.example.ui.screens.FaqScreen
 import com.example.ui.screens.FeaturesScreen
-import com.example.ui.screens.ForcedChangePasswordDialog
 import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.LeaderboardScreen
 import com.example.ui.screens.LiveStatusScreen
-import com.example.ui.screens.LoginScreen
-import com.example.ui.screens.MemberDashboardScreen
-import com.example.ui.screens.MessagingScreen
-import com.example.ui.screens.ModeratorDashboardScreen
 import com.example.ui.screens.PlayersScreen
 import com.example.ui.screens.PlaytimeRewardsScreen
 import com.example.ui.screens.RanksScreen
-import com.example.ui.screens.SettingsScreen
-import com.example.ui.screens.SignupScreen
 import com.example.ui.screens.StoreScreen
-import com.example.ui.screens.TeamsScreen
 import com.example.ui.theme.DeepCharcoal
 import com.example.ui.theme.EmeraldGreen
 import com.example.ui.theme.JetBrainsMonoFontFamily
@@ -148,23 +139,17 @@ enum class TgzDestination(
     val icon: ImageVector
 ) {
     HOME("home", "Home", "Home", Icons.Default.Home),
-    DASHBOARD("dashboard", "Dashboard", "Dash", Icons.Default.Home),
-    REWARDS("rewards", "Playtime Rewards", "Crates", Icons.Default.CardGiftcard),
+    LIVE_STATUS("status", "Server Status", "Status", Icons.Default.Dns),
+    RANKS("ranks", "Ranks", "Ranks", Icons.Default.MilitaryTech),
+    STORE("store", "Store", "Store", Icons.Default.ShoppingBag),
+    COINS("coins", "Coin Exchange", "Coins", Icons.Default.MonetizationOn),
+    REWARDS("rewards", "Playtime Rewards", "Rewards", Icons.Default.CardGiftcard),
     LEADERBOARD("leaderboard", "Leaderboard", "Rank", Icons.Default.Leaderboard),
     ANNOUNCEMENTS("announcements", "Announcements", "News", Icons.Default.Notifications),
-    MESSAGES("messages", "Messages", "Chat", Icons.Default.Forum),
-    TEAMS("teams", "Clan Teams", "Clans", Icons.Default.Groups),
-    SETTINGS("settings", "Settings", "Settings", Icons.Default.Settings),
-    LIVE_STATUS("status", "Live Status", "Status", Icons.Default.Dns),
-    PLAYERS("players", "Players", "Players", Icons.Default.Groups),
+    COMMUNITY("community", "Discord Community", "Discord", Icons.Default.Forum),
+    PLAYERS("players", "Active Players", "Players", Icons.Default.Groups),
     FEATURES("features", "Server Features", "Features", Icons.Default.AutoAwesome),
-    RANKS("ranks", "Ranks", "Ranks", Icons.Default.MilitaryTech),
-    COINS("coins", "Coins", "Coins", Icons.Default.MonetizationOn),
-    STORE("store", "Store", "Store", Icons.Default.ShoppingBag),
-    COMMUNITY("community", "Community", "Discord", Icons.Default.Forum),
-    FAQ("faq", "FAQ", "FAQ", Icons.AutoMirrored.Filled.HelpOutline),
-    LOGIN("login", "Sign In", "Sign In", Icons.Default.Person),
-    SIGNUP("signup", "Register", "Join", Icons.Default.PersonAdd)
+    FAQ("faq", "FAQ", "FAQ", Icons.AutoMirrored.Filled.HelpOutline)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -206,20 +191,6 @@ fun TgzLifestealApp(
             }
             launchSingleTop = true
             restoreState = true
-        }
-    }
-
-    fun navigateToLoginClearingStack() {
-        navController.navigate(TgzDestination.LOGIN.route) {
-            popUpTo(0) { inclusive = true }
-            launchSingleTop = true
-        }
-    }
-
-    fun navigateToDashboardClearingLogin() {
-        navController.navigate(TgzDestination.DASHBOARD.route) {
-            popUpTo(0) { inclusive = true }
-            launchSingleTop = true
         }
     }
 
@@ -280,11 +251,6 @@ fun TgzLifestealApp(
         }
     }
 
-    // Forced admin password change prompt
-    if (authState.mustChangePassword && authState.role == "ADMIN") {
-        ForcedChangePasswordDialog(viewModel = viewModel, authState = authState)
-    }
-
     ModalNavigationDrawer(
         drawerState = drawerState,
         drawerContent = {
@@ -335,137 +301,32 @@ fun TgzLifestealApp(
                         }
                     }
 
-                    // User Identity Card in Drawer
-                    if (authState.isLoggedIn && authState.user != null) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 14.dp, vertical = 6.dp)
-                                .background(ObsidianBlack, RoundedCornerShape(8.dp))
-                                .border(1.dp, ObsidianBorder, RoundedCornerShape(8.dp))
-                                .padding(12.dp)
-                        ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Icon(
-                                        Icons.Default.Person,
-                                        contentDescription = null,
-                                        tint = EmeraldGreen,
-                                        modifier = Modifier.size(24.dp)
-                                    )
-                                    Spacer(modifier = Modifier.width(8.dp))
-                                    Column {
-                                        Text(
-                                            text = authState.user!!.displayName,
-                                            fontFamily = SilkscreenFontFamily,
-                                            fontSize = 13.sp,
-                                            color = TextPrimary
-                                        )
-                                        Text(
-                                            text = "@${authState.user!!.id}",
-                                            fontFamily = JetBrainsMonoFontFamily,
-                                            fontSize = 10.sp,
-                                            color = EmeraldGreen
-                                        )
-                                    }
-                                }
-
-                                Surface(
-                                    shape = RoundedCornerShape(4.dp),
-                                    color = when (authState.role) {
-                                        "ADMIN" -> NetherRed
-                                        "MODERATOR" -> MinecraftGold
-                                        else -> EmeraldGreen
-                                    }.copy(alpha = 0.2f),
-                                    border = androidx.compose.foundation.BorderStroke(
-                                        1.dp,
-                                        when (authState.role) {
-                                            "ADMIN" -> NetherRed
-                                            "MODERATOR" -> MinecraftGold
-                                            else -> EmeraldGreen
-                                        }
-                                    )
-                                ) {
-                                    Text(
-                                        text = authState.role,
-                                        fontFamily = SilkscreenFontFamily,
-                                        fontSize = 9.sp,
-                                        color = when (authState.role) {
-                                            "ADMIN" -> NetherRed
-                                            "MODERATOR" -> MinecraftGold
-                                            else -> EmeraldGreen
-                                        },
-                                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
-                                    )
-                                }
-                            }
-                        }
-                    }
-
                     Spacer(modifier = Modifier.height(8.dp))
                     HorizontalDivider(color = ObsidianBorderSubtle)
                     Spacer(modifier = Modifier.height(8.dp))
 
-                    // Tailored Navigation Drawer Items
-                    val drawerDestinations = if (authState.isLoggedIn) {
-                        listOf(
-                            TgzDestination.DASHBOARD,
-                            TgzDestination.REWARDS,
-                            TgzDestination.LEADERBOARD,
-                            TgzDestination.ANNOUNCEMENTS,
-                            TgzDestination.MESSAGES,
-                            TgzDestination.TEAMS,
-                            TgzDestination.STORE,
-                            TgzDestination.RANKS,
-                            TgzDestination.COINS,
-                            TgzDestination.LIVE_STATUS,
-                            TgzDestination.SETTINGS
-                        )
-                    } else {
-                        listOf(
-                            TgzDestination.HOME,
-                            TgzDestination.LIVE_STATUS,
-                            TgzDestination.PLAYERS,
-                            TgzDestination.RANKS,
-                            TgzDestination.COINS,
-                            TgzDestination.STORE,
-                            TgzDestination.REWARDS,
-                            TgzDestination.LEADERBOARD,
-                            TgzDestination.COMMUNITY,
-                            TgzDestination.FAQ,
-                            TgzDestination.LOGIN
-                        )
-                    }
+                    // Public Navigation Drawer Items
+                    val drawerDestinations = listOf(
+                        TgzDestination.HOME,
+                        TgzDestination.LIVE_STATUS,
+                        TgzDestination.RANKS,
+                        TgzDestination.STORE,
+                        TgzDestination.COINS,
+                        TgzDestination.REWARDS,
+                        TgzDestination.LEADERBOARD,
+                        TgzDestination.ANNOUNCEMENTS,
+                        TgzDestination.COMMUNITY,
+                        TgzDestination.FAQ
+                    )
 
                     drawerDestinations.forEach { destination ->
                         val selected = currentRoute == destination.route
                         NavigationDrawerItem(
                             label = {
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                    modifier = Modifier.fillMaxWidth()
-                                ) {
-                                    Text(
-                                        text = destination.label,
-                                        style = MaterialTheme.typography.titleMedium
-                                    )
-                                    if (destination == TgzDestination.MESSAGES && unreadMessagesCount > 0) {
-                                        Surface(shape = CircleShape, color = NetherRed) {
-                                            Text(
-                                                text = "$unreadMessagesCount",
-                                                color = Color.White,
-                                                fontSize = 9.sp,
-                                                fontFamily = JetBrainsMonoFontFamily,
-                                                modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
-                                            )
-                                        }
-                                    }
-                                }
+                                Text(
+                                    text = destination.label,
+                                    style = MaterialTheme.typography.titleMedium
+                                )
                             },
                             selected = selected,
                             onClick = {
@@ -491,49 +352,19 @@ fun TgzLifestealApp(
                                 .testTag("drawer_nav_${destination.route}")
                         )
                     }
-
-                    // Logout in Drawer if Logged In
-                    if (authState.isLoggedIn) {
-                        Spacer(modifier = Modifier.height(10.dp))
-                        NavigationDrawerItem(
-                            label = { Text("Logout", color = NetherRed) },
-                            selected = false,
-                            onClick = {
-                                scope.launch { drawerState.close() }
-                                viewModel.logout { navigateToLoginClearingStack() }
-                            },
-                            icon = { Icon(Icons.Default.ExitToApp, contentDescription = "Logout", tint = NetherRed) },
-                            colors = NavigationDrawerItemDefaults.colors(
-                                unselectedContainerColor = Color.Transparent,
-                                unselectedIconColor = NetherRed,
-                                unselectedTextColor = NetherRed
-                            ),
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 2.dp)
-                        )
-                    }
                 }
             }
         }
     ) {
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
             val isExpandedWidth = maxWidth >= 700.dp
-            val primaryTabs = if (authState.isLoggedIn) {
-                listOf(
-                    TgzDestination.DASHBOARD,
-                    TgzDestination.REWARDS,
-                    TgzDestination.LEADERBOARD,
-                    TgzDestination.MESSAGES,
-                    TgzDestination.TEAMS
-                )
-            } else {
-                listOf(
-                    TgzDestination.HOME,
-                    TgzDestination.REWARDS,
-                    TgzDestination.LEADERBOARD,
-                    TgzDestination.ANNOUNCEMENTS,
-                    TgzDestination.LOGIN
-                )
-            }
+            val primaryTabs = listOf(
+                TgzDestination.HOME,
+                TgzDestination.LIVE_STATUS,
+                TgzDestination.RANKS,
+                TgzDestination.STORE,
+                TgzDestination.COINS
+            )
 
             Scaffold(
                 containerColor = ObsidianBlack,
@@ -603,27 +434,6 @@ fun TgzLifestealApp(
                                     style = MaterialTheme.typography.labelSmall,
                                     color = dotColor
                                 )
-                            }
-
-                            if (!authState.isLoggedIn) {
-                                androidx.compose.material3.Button(
-                                    onClick = { navigateTo(TgzDestination.LOGIN.route) },
-                                    colors = androidx.compose.material3.ButtonDefaults.buttonColors(
-                                        containerColor = EmeraldGreen,
-                                        contentColor = OnEmeraldDark
-                                    ),
-                                    shape = RoundedCornerShape(6.dp),
-                                    contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp, vertical = 4.dp),
-                                    modifier = Modifier.padding(end = 4.dp)
-                                ) {
-                                    Icon(Icons.Default.Person, contentDescription = "Sign In", modifier = Modifier.size(16.dp))
-                                    Spacer(modifier = Modifier.width(4.dp))
-                                    Text("SIGN IN", fontFamily = SilkscreenFontFamily, fontSize = 10.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
-                                }
-                            } else {
-                                IconButton(onClick = { navigateTo(TgzDestination.SETTINGS.route) }) {
-                                    Icon(Icons.Default.Settings, contentDescription = "Settings", tint = TextSecondary)
-                                }
                             }
                         }
                     )
@@ -708,64 +518,12 @@ fun TgzLifestealApp(
                         }
                     }
 
-                    if (authState.isRestoringSession) {
-                        // Secure Session Restoration Loading View (Requirement 2 & 3)
-                        Box(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .background(ObsidianBlack),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Column(
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalArrangement = Arrangement.Center,
-                                modifier = Modifier.padding(24.dp)
-                            ) {
-                                Surface(
-                                    shape = CircleShape,
-                                    color = DeepCharcoal,
-                                    border = BorderStroke(2.dp, EmeraldGreen),
-                                    modifier = Modifier.size(72.dp)
-                                ) {
-                                    Box(contentAlignment = Alignment.Center) {
-                                        Icon(
-                                            Icons.Default.Shield,
-                                            contentDescription = null,
-                                            tint = EmeraldGreen,
-                                            modifier = Modifier.size(38.dp)
-                                        )
-                                    }
-                                }
-                                Spacer(modifier = Modifier.height(20.dp))
-                                Text(
-                                    text = "RESTORING SECURE SESSION",
-                                    fontFamily = SilkscreenFontFamily,
-                                    fontSize = 15.sp,
-                                    color = EmeraldGreen,
-                                    fontWeight = FontWeight.Bold
-                                )
-                                Spacer(modifier = Modifier.height(8.dp))
-                                Text(
-                                    text = "Validating session & loading admin profile...",
-                                    fontFamily = JetBrainsMonoFontFamily,
-                                    fontSize = 12.sp,
-                                    color = TextSecondary
-                                )
-                                Spacer(modifier = Modifier.height(24.dp))
-                                CircularProgressIndicator(
-                                    color = EmeraldGreen,
-                                    modifier = Modifier.size(32.dp),
-                                    strokeWidth = 3.dp
-                                )
-                            }
-                        }
-                    } else {
-                        // Main App NavHost
-                        NavHost(
-                            navController = navController,
-                            startDestination = if (authState.isLoggedIn) TgzDestination.DASHBOARD.route else TgzDestination.HOME.route,
-                            modifier = Modifier.fillMaxSize()
-                        ) {
+                    // Public App NavHost
+                    NavHost(
+                        navController = navController,
+                        startDestination = TgzDestination.HOME.route,
+                        modifier = Modifier.fillMaxSize()
+                    ) {
                         // 1. HOME
                         composable(TgzDestination.HOME.route) {
                             HomeScreen(
@@ -780,80 +538,19 @@ fun TgzLifestealApp(
                             )
                         }
 
-                        // 2. ROLE-BASED DASHBOARD (Strictly requires active authentication)
-                        composable(TgzDestination.DASHBOARD.route) {
-                            if (!authState.isLoggedIn || authState.user == null) {
-                                LaunchedEffect(Unit) {
-                                    navigateToLoginClearingStack()
-                                }
-                            } else {
-                                when (authState.role) {
-                                    "ADMIN" -> AdminDashboardScreen(
-                                        viewModel = viewModel,
-                                        onNavigateToRoute = { route -> navigateTo(route) }
-                                    )
-                                    "MODERATOR" -> ModeratorDashboardScreen(
-                                        viewModel = viewModel,
-                                        onNavigateToRoute = { route -> navigateTo(route) }
-                                    )
-                                    else -> MemberDashboardScreen(
-                                        viewModel = viewModel,
-                                        onNavigateToRoute = { route -> navigateTo(route) }
-                                    )
-                                }
-                            }
-                        }
-
-                        // 3. AUTHENTICATION
-                        composable(TgzDestination.LOGIN.route) {
-                            LoginScreen(
-                                viewModel = viewModel,
-                                authState = authState,
-                                onNavigateToSignup = { navigateTo(TgzDestination.SIGNUP.route) },
-                                onLoginSuccess = { navigateToDashboardClearingLogin() }
-                            )
-                        }
-
-                        composable(TgzDestination.SIGNUP.route) {
-                            SignupScreen(
-                                viewModel = viewModel,
-                                authState = authState,
-                                onNavigateToLogin = { navigateTo(TgzDestination.LOGIN.route) },
-                                onSignupSuccess = { navigateToDashboardClearingLogin() }
-                            )
-                        }
-
-                        // 4. ANNOUNCEMENTS
+                        // 2. ANNOUNCEMENTS
                         composable(TgzDestination.ANNOUNCEMENTS.route) {
                             AnnouncementsScreen(viewModel = viewModel)
                         }
 
-                        // 5. MESSAGING
-                        composable(TgzDestination.MESSAGES.route) {
-                            MessagingScreen(viewModel = viewModel)
-                        }
-
-                        // 6. PLAYTIME REWARDS (5 CRATES ONLY)
+                        // 3. PLAYTIME REWARDS (5 CRATES)
                         composable(TgzDestination.REWARDS.route) {
                             PlaytimeRewardsScreen(viewModel = viewModel)
                         }
 
-                        // 7. LEADERBOARD
+                        // 4. LEADERBOARD
                         composable(TgzDestination.LEADERBOARD.route) {
                             LeaderboardScreen(viewModel = viewModel)
-                        }
-
-                        // 8. TEAMS
-                        composable(TgzDestination.TEAMS.route) {
-                            TeamsScreen(viewModel = viewModel)
-                        }
-
-                        // 9. SETTINGS
-                        composable(TgzDestination.SETTINGS.route) {
-                            SettingsScreen(
-                                viewModel = viewModel,
-                                onLogoutComplete = { navigateToLoginClearingStack() }
-                            )
                         }
 
                         // 10. EXISTING PAGES (Preserved 100%)
@@ -928,7 +625,6 @@ fun TgzLifestealApp(
                         }
                     }
                 }
-            }
             }
         }
     }

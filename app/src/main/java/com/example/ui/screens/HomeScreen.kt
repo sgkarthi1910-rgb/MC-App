@@ -30,6 +30,7 @@ import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Leaderboard
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.MilitaryTech
+import androidx.compose.material.icons.filled.MonetizationOn
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PlayArrow
@@ -115,172 +116,102 @@ fun HomeScreen(
                 )
             }
 
-            // 2. AUTH & REWARDS PORTAL BANNER
+            // 2. PUBLIC MINECRAFT COMMUNITY BANNER
             item {
-                if (authState?.isLoggedIn == true) {
-                    ObsidianCard(
-                        borderColor = when (authState.role) {
-                            "ADMIN" -> NetherRed
-                            "MODERATOR" -> MinecraftGold
-                            else -> EmeraldGreen
-                        },
-                        accentGlow = EmeraldGreen,
-                        contentPadding = PaddingValues(16.dp)
-                    ) {
+                ObsidianCard(
+                    borderColor = EmeraldGreen.copy(alpha = 0.6f),
+                    accentGlow = EmeraldGreen,
+                    contentPadding = PaddingValues(16.dp)
+                ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Surface(
-                                    shape = RoundedCornerShape(8.dp),
-                                    color = when (authState.role) {
-                                        "ADMIN" -> NetherRed
-                                        "MODERATOR" -> MinecraftGold
-                                        else -> EmeraldGreen
-                                    }.copy(alpha = 0.2f),
-                                    modifier = Modifier.size(40.dp)
-                                ) {
-                                    Box(contentAlignment = Alignment.Center) {
-                                        Icon(
-                                            Icons.Default.Person,
-                                            contentDescription = null,
-                                            tint = when (authState.role) {
-                                                "ADMIN" -> NetherRed
-                                                "MODERATOR" -> MinecraftGold
-                                                else -> EmeraldGreen
-                                            },
-                                            modifier = Modifier.size(24.dp)
-                                        )
-                                    }
-                                }
-                                Spacer(modifier = Modifier.width(12.dp))
-                                Column {
-                                    Text(
-                                        text = "LOGGED IN AS @${authState.user?.id?.uppercase() ?: "MEMBER"}",
-                                        fontFamily = SilkscreenFontFamily,
-                                        fontSize = 13.sp,
-                                        color = TextPrimary
-                                    )
-                                    Text(
-                                        text = "Role: ${authState.role} • Status: ${authState.user?.status ?: "ACTIVE"}",
-                                        fontFamily = JetBrainsMonoFontFamily,
-                                        fontSize = 11.sp,
-                                        color = EmeraldGreen
-                                    )
-                                }
+                                Icon(
+                                    Icons.Default.AutoAwesome,
+                                    contentDescription = null,
+                                    tint = EmeraldGreen,
+                                    modifier = Modifier.size(22.dp)
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text(
+                                    text = "PUBLIC COMMUNITY SERVER",
+                                    fontFamily = SilkscreenFontFamily,
+                                    fontSize = 14.sp,
+                                    color = EmeraldGreen,
+                                    fontWeight = FontWeight.Bold
+                                )
                             }
 
                             Button(
-                                onClick = { onNavigateToRoute("dashboard") },
+                                onClick = { onNavigateToRoute("status") },
                                 colors = ButtonDefaults.buttonColors(
                                     containerColor = EmeraldGreen,
                                     contentColor = OnEmeraldDark
                                 ),
                                 shape = RoundedCornerShape(6.dp),
-                                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)
+                                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp)
                             ) {
-                                Text("MY DASHBOARD", fontFamily = SilkscreenFontFamily, fontSize = 11.sp)
+                                Text("SERVER STATUS", fontFamily = SilkscreenFontFamily, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                             }
                         }
-                    }
-                } else {
-                    ObsidianCard(
-                        borderColor = EmeraldGreen.copy(alpha = 0.6f),
-                        accentGlow = EmeraldGreen,
-                        contentPadding = PaddingValues(16.dp)
-                    ) {
-                        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.SpaceBetween
-                            ) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Icon(
-                                        Icons.Default.Lock,
-                                        contentDescription = null,
-                                        tint = EmeraldGreen,
-                                        modifier = Modifier.size(22.dp)
-                                    )
-                                    Spacer(modifier = Modifier.width(8.dp))
-                                    Text(
-                                        text = "TGZ MEMBER & STAFF PORTAL",
-                                        fontFamily = SilkscreenFontFamily,
-                                        fontSize = 14.sp,
-                                        color = EmeraldGreen,
-                                        fontWeight = FontWeight.Bold
-                                    )
-                                }
 
-                                Button(
-                                    onClick = { onNavigateToRoute("login") },
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = EmeraldGreen,
-                                        contentColor = OnEmeraldDark
-                                    ),
-                                    shape = RoundedCornerShape(6.dp),
-                                    contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp)
-                                ) {
-                                    Text("SIGN IN", fontFamily = SilkscreenFontFamily, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                                }
+                        Text(
+                            text = "Welcome to TGZ Lifestyle SMP! Free public access for all Minecraft players. Check live status, store ranks, coin exchange, crates, and leaderboards.",
+                            fontSize = 12.sp,
+                            color = TextSecondary
+                        )
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Button(
+                                onClick = { onNavigateToRoute("ranks") },
+                                modifier = Modifier.weight(1f),
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = DeepCharcoal,
+                                    contentColor = MinecraftGold
+                                ),
+                                shape = RoundedCornerShape(6.dp),
+                                contentPadding = PaddingValues(vertical = 8.dp)
+                            ) {
+                                Icon(Icons.Default.MilitaryTech, contentDescription = null, modifier = Modifier.size(14.dp))
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text("RANKS", fontFamily = SilkscreenFontFamily, fontSize = 10.sp)
                             }
 
-                            Text(
-                                text = "Sign in to access your role dashboard, claim 5 official playtime crate rewards, manage clan teams, and join community chat.",
-                                fontSize = 12.sp,
-                                color = TextSecondary
-                            )
-
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            Button(
+                                onClick = { onNavigateToRoute("coins") },
+                                modifier = Modifier.weight(1f),
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = DeepCharcoal,
+                                    contentColor = EmeraldGreen
+                                ),
+                                shape = RoundedCornerShape(6.dp),
+                                contentPadding = PaddingValues(vertical = 8.dp)
                             ) {
-                                Button(
-                                    onClick = { onNavigateToRoute("rewards") },
-                                    modifier = Modifier.weight(1f),
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = DeepCharcoal,
-                                        contentColor = MinecraftGold
-                                    ),
-                                    shape = RoundedCornerShape(6.dp),
-                                    contentPadding = PaddingValues(vertical = 8.dp)
-                                ) {
-                                    Icon(Icons.Default.CardGiftcard, contentDescription = null, modifier = Modifier.size(14.dp))
-                                    Spacer(modifier = Modifier.width(6.dp))
-                                    Text("5 CRATES", fontFamily = SilkscreenFontFamily, fontSize = 10.sp)
-                                }
+                                Icon(Icons.Default.MonetizationOn, contentDescription = null, modifier = Modifier.size(14.dp))
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text("COINS", fontFamily = SilkscreenFontFamily, fontSize = 10.sp)
+                            }
 
-                                Button(
-                                    onClick = { onNavigateToRoute("leaderboard") },
-                                    modifier = Modifier.weight(1f),
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = DeepCharcoal,
-                                        contentColor = EmeraldGreen
-                                    ),
-                                    shape = RoundedCornerShape(6.dp),
-                                    contentPadding = PaddingValues(vertical = 8.dp)
-                                ) {
-                                    Icon(Icons.Default.Leaderboard, contentDescription = null, modifier = Modifier.size(14.dp))
-                                    Spacer(modifier = Modifier.width(6.dp))
-                                    Text("LEADERBOARD", fontFamily = SilkscreenFontFamily, fontSize = 10.sp)
-                                }
-
-                                Button(
-                                    onClick = { onNavigateToRoute("announcements") },
-                                    modifier = Modifier.weight(1f),
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = DeepCharcoal,
-                                        contentColor = TextPrimary
-                                    ),
-                                    shape = RoundedCornerShape(6.dp),
-                                    contentPadding = PaddingValues(vertical = 8.dp)
-                                ) {
-                                    Icon(Icons.Default.Notifications, contentDescription = null, modifier = Modifier.size(14.dp))
-                                    Spacer(modifier = Modifier.width(6.dp))
-                                    Text("NEWS", fontFamily = SilkscreenFontFamily, fontSize = 10.sp)
-                                }
+                            Button(
+                                onClick = { onNavigateToRoute("rewards") },
+                                modifier = Modifier.weight(1f),
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = DeepCharcoal,
+                                    contentColor = NetherRed
+                                ),
+                                shape = RoundedCornerShape(6.dp),
+                                contentPadding = PaddingValues(vertical = 8.dp)
+                            ) {
+                                Icon(Icons.Default.CardGiftcard, contentDescription = null, modifier = Modifier.size(14.dp))
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text("CRATES", fontFamily = SilkscreenFontFamily, fontSize = 10.sp)
                             }
                         }
                     }

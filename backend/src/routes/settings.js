@@ -64,9 +64,13 @@ function setupSettingsRoutes(router, db) {
   });
 
   // 4. ADMIN: LIST REGISTERED MEMBERS WITH SEARCH, FILTER, SORT & PAGINATION
-  router.get('/api/settings/admin/users', (req, res) => {
+  router.get('/api/settings/admin/users', async (req, res) => {
     if (!req.user || (req.user.role !== 'ADMIN' && req.user.role !== 'MODERATOR')) {
       return res.status(403).json({ error: 'Staff access required.' });
+    }
+
+    if (typeof db.ensureSynced === 'function') {
+      try { await db.ensureSynced(true); } catch (e) {}
     }
 
     const {
@@ -145,11 +149,38 @@ function setupSettingsRoutes(router, db) {
         claimsCount = db.prepare("SELECT COUNT(*) as cnt FROM reward_claims WHERE user_id = ? AND status = 'APPROVED'").get(u.id)?.cnt || 0;
       } catch (e) {}
 
+      const cleanDisplayName = u.display_name || u.displayName || u.id;
+      const cleanCreatedAt = u.created_at || u.createdAt || 0;
+      const cleanLastLoginAt = u.last_login_at || u.lastLoginAt || null;
+      const cleanMcUser = u.minecraft_username || u.minecraftUsername || null;
+      const cleanMcUuid = u.minecraft_uuid || u.minecraftUuid || null;
+
+      u.id = u.id;
+      u.displayName = cleanDisplayName;
+      u.display_name = cleanDisplayName;
+      u.role = u.role;
+      u.status = u.status;
+      u.avatar = u.avatar || 'player';
+      u.createdAt = cleanCreatedAt;
+      u.created_at = cleanCreatedAt;
+      u.lastLoginAt = cleanLastLoginAt;
+      u.last_login_at = cleanLastLoginAt;
+      u.minecraftUsername = cleanMcUser;
+      u.minecraft_username = cleanMcUser;
+      u.minecraftUuid = cleanMcUuid;
+      u.minecraft_uuid = cleanMcUuid;
+      u.activeSessions = activeSessions;
       u.active_sessions = activeSessions;
+      u.isOnline = isOnline;
       u.is_online = isOnline ? 1 : 0;
+      u.teamName = teamName;
       u.team_name = teamName;
+      u.teamId = teamId;
       u.team_id = teamId;
+      u.claimsCount = claimsCount;
       u.claims_count = claimsCount;
+      u.claimedRewardsCount = claimsCount;
+      u.claimed_rewards_count = claimsCount;
     });
 
     const total = allMatching.length;
@@ -403,15 +434,11 @@ function setupSettingsRoutes(router, db) {
     const settings = {};
     for (const r of rows) settings[r.key] = r.value;
 
-    let versionCode = parseInt(settings.app_version_code || process.env.APP_VERSION_CODE || '6', 10);
-    if (isNaN(versionCode) || versionCode < 6) versionCode = 6;
-    let versionName = settings.app_version_name || process.env.APP_VERSION_NAME || '1.5';
-    if (versionName === '1.0' || versionName === '1.1' || versionName === '1.2' || versionName === '1.3' || versionName === '1.4') versionName = '1.5';
-    let apkUrl = settings.app_apk_url || process.env.APP_APK_URL || 'https://github.com/sgkarthi1910-rgb/MC-App/releases/download/v1.5/TGZ-Lifestyle-v1.5.apk';
-    if (!apkUrl || apkUrl.includes('releases/latest') || apkUrl.includes('v1.1') || apkUrl.includes('v1.2') || apkUrl.includes('v1.3') || apkUrl.includes('v1.4')) {
-      apkUrl = 'https://github.com/sgkarthi1910-rgb/MC-App/releases/download/v1.5/TGZ-Lifestyle-v1.5.apk';
-    }
-    const changelog = settings.app_changelog || 'Release v1.5: Persistent authentication until explicit logout across app launches and browser sessions.';
+    let versionCode = parseInt(settings.app_version_code || process.env.APP_VERSION_CODE || '7', 10);
+    if (isNaN(versionCode) || versionCode < 6) versionCode = 7;
+    let versionName = settings.app_version_name || process.env.APP_VERSION_NAME || '1.6';
+    let apkUrl = settings.app_apk_url || process.env.APP_APK_URL || 'https://github.com/sgkarthi1910-rgb/MC-App/releases/download/v1.6/TGZ-Lifestyle-v1.6.apk';
+    const changelog = settings.app_changelog || 'Release v1.6: Repaired complete messaging system (direct messaging and real-time group chats with invitations), fixed admin dashboard registered member visibility, and enabled real-time sync across devices.';
     const forceUpdate = (settings.app_force_update === 'true' || settings.app_force_update === '1');
     const minSupportedVersionCode = parseInt(settings.app_min_supported_version_code || '1', 10);
 
@@ -439,10 +466,7 @@ function setupSettingsRoutes(router, db) {
     const rows = db.prepare('SELECT key, value FROM app_settings').all();
     const settings = {};
     for (const r of rows) settings[r.key] = r.value;
-    let apkUrl = settings.app_apk_url || process.env.APP_APK_URL || 'https://github.com/sgkarthi1910-rgb/MC-App/releases/download/v1.5/TGZ-Lifestyle-v1.5.apk';
-    if (!apkUrl || apkUrl.includes('releases/latest') || apkUrl.includes('v1.1') || apkUrl.includes('v1.2') || apkUrl.includes('v1.3') || apkUrl.includes('v1.4')) {
-      apkUrl = 'https://github.com/sgkarthi1910-rgb/MC-App/releases/download/v1.5/TGZ-Lifestyle-v1.5.apk';
-    }
+    let apkUrl = settings.app_apk_url || process.env.APP_APK_URL || 'https://github.com/sgkarthi1910-rgb/MC-App/releases/download/v1.6/TGZ-Lifestyle-v1.6.apk';
     return res.redirect(302, apkUrl);
   });
 

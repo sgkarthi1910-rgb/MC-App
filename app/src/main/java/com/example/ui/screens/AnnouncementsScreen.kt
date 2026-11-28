@@ -79,16 +79,12 @@ fun AnnouncementsScreen(
 ) {
     val announcements by viewModel.announcements.collectAsStateWithLifecycle()
     val isLoading by viewModel.isAnnouncementsLoading.collectAsStateWithLifecycle()
-    val authState by viewModel.authState.collectAsStateWithLifecycle()
 
-    var showCreateDialog by remember { mutableStateOf(false) }
     var selectedAnnouncement by remember { mutableStateOf<AnnouncementDto?>(null) }
 
     LaunchedEffect(Unit) {
         viewModel.loadAnnouncements()
     }
-
-    val isStaff = authState.role == "ADMIN" || authState.role == "MODERATOR"
 
     Box(
         modifier = modifier
@@ -100,12 +96,9 @@ fun AnnouncementsScreen(
             // DETAIL VIEW
             AnnouncementDetailView(
                 announcement = selectedAnnouncement!!,
-                canDelete = isStaff,
+                canDelete = false,
                 onBack = { selectedAnnouncement = null },
-                onDelete = {
-                    viewModel.deleteAnnouncement(selectedAnnouncement!!.id)
-                    selectedAnnouncement = null
-                }
+                onDelete = { }
             )
         } else {
             // LIST VIEW
@@ -135,23 +128,8 @@ fun AnnouncementsScreen(
                             )
                         }
 
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            if (isStaff) {
-                                Button(
-                                    onClick = { showCreateDialog = true },
-                                    colors = ButtonDefaults.buttonColors(containerColor = EmeraldGreen, contentColor = OnEmeraldDark),
-                                    shape = RoundedCornerShape(8.dp)
-                                ) {
-                                    Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
-                                    Spacer(modifier = Modifier.width(4.dp))
-                                    Text("PUBLISH", fontFamily = SilkscreenFontFamily, fontSize = 11.sp)
-                                }
-                                Spacer(modifier = Modifier.width(8.dp))
-                            }
-
-                            IconButton(onClick = { viewModel.loadAnnouncements() }) {
-                                Icon(Icons.Default.Refresh, contentDescription = "Refresh", tint = EmeraldGreen)
-                            }
+                        IconButton(onClick = { viewModel.loadAnnouncements() }) {
+                            Icon(Icons.Default.Refresh, contentDescription = "Refresh", tint = EmeraldGreen)
                         }
                     }
                 }
@@ -183,17 +161,6 @@ fun AnnouncementsScreen(
                 }
             }
         }
-    }
-
-    if (showCreateDialog) {
-        CreateAnnouncementDialog(
-            onDismiss = { showCreateDialog = false },
-            onCreate = { title, content, category, isPinned ->
-                viewModel.createAnnouncement(title, content, category, isPinned) {
-                    showCreateDialog = false
-                }
-            }
-        )
     }
 }
 

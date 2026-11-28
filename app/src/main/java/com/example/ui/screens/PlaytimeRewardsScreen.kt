@@ -81,29 +81,11 @@ fun PlaytimeRewardsScreen(
 ) {
     val rewards by viewModel.rewards.collectAsStateWithLifecycle()
     val userPlaytimeMinutes by viewModel.userPlaytimeMinutes.collectAsStateWithLifecycle()
-    val claimHistory by viewModel.claimHistory.collectAsStateWithLifecycle()
-    val adminClaims by viewModel.adminClaims.collectAsStateWithLifecycle()
-    val adminConfigs by viewModel.adminRewardConfigs.collectAsStateWithLifecycle()
     val actionMessage by viewModel.rewardsActionMessage.collectAsStateWithLifecycle()
     val isLoading by viewModel.isRewardsLoading.collectAsStateWithLifecycle()
-    val authState by viewModel.authState.collectAsStateWithLifecycle()
-
-    var selectedTab by remember { mutableStateOf(0) }
-    var editConfigRewardId by remember { mutableStateOf<String?>(null) }
-    var editConfigMinutes by remember { mutableStateOf("") }
-
-    val isStaff = authState.role == "ADMIN" || authState.role == "MODERATOR"
-    val isAdmin = authState.role == "ADMIN"
 
     LaunchedEffect(Unit) {
         viewModel.loadRewards()
-        viewModel.loadRewardHistory()
-        if (isStaff) {
-            viewModel.loadAdminClaims()
-        }
-        if (isAdmin) {
-            viewModel.loadAdminRewardConfigs()
-        }
     }
 
     Box(
@@ -204,212 +186,22 @@ fun PlaytimeRewardsScreen(
                 }
             }
 
-            // Tabs for Members vs Staff
-            if (isStaff) {
+            // 5 CRATES ONLY
+            if (isLoading && rewards.isEmpty()) {
                 item {
-                    TabRow(
-                        selectedTabIndex = selectedTab,
-                        containerColor = DeepCharcoal,
-                        contentColor = EmeraldGreen,
-                        indicator = { tabPositions ->
-                            TabRowDefaults.SecondaryIndicator(
-                                modifier = Modifier.tabIndicatorOffset(tabPositions[selectedTab]),
-                                color = EmeraldGreen
-                            )
-                        }
-                    ) {
-                        Tab(
-                            selected = selectedTab == 0,
-                            onClick = { selectedTab = 0 },
-                            text = { Text("5 CRATES", fontFamily = SilkscreenFontFamily, fontSize = 11.sp) }
-                        )
-                        Tab(
-                            selected = selectedTab == 1,
-                            onClick = { selectedTab = 1 },
-                            text = { Text("HISTORY", fontFamily = SilkscreenFontFamily, fontSize = 11.sp) }
-                        )
-                        Tab(
-                            selected = selectedTab == 2,
-                            onClick = { selectedTab = 2 },
-                            text = { Text("AUDIT CLAIMS", fontFamily = SilkscreenFontFamily, fontSize = 11.sp) }
-                        )
-                        if (isAdmin) {
-                            Tab(
-                                selected = selectedTab == 3,
-                                onClick = { selectedTab = 3 },
-                                text = { Text("SETTINGS", fontFamily = SilkscreenFontFamily, fontSize = 11.sp) }
-                            )
-                        }
+                    Box(modifier = Modifier.fillMaxWidth().height(180.dp), contentAlignment = Alignment.Center) {
+                        CircularProgressIndicator(color = MinecraftGold)
                     }
                 }
-            }
-
-            // TAB 0: 5 CRATES ONLY
-            if (selectedTab == 0) {
-                if (isLoading && rewards.isEmpty()) {
-                    item {
-                        Box(modifier = Modifier.fillMaxWidth().height(180.dp), contentAlignment = Alignment.Center) {
-                            CircularProgressIndicator(color = MinecraftGold)
-                        }
-                    }
-                } else {
-                    items(rewards, key = { it.id }) { crate ->
-                        CrateRewardCard(
-                            crate = crate,
-                            onClaim = { viewModel.claimReward(crate.id) }
-                        )
-                    }
-                }
-            } else if (selectedTab == 1) {
-                // TAB 1: CLAIM HISTORY
-                if (claimHistory.isEmpty()) {
-                    item {
-                        ObsidianCard {
-                            Text(
-                                text = "No rewards claimed yet. Play on node2.vyroxsmp.online:10010 to unlock crate key vouchers.",
-                                color = TextMuted,
-                                fontSize = 13.sp,
-                                modifier = Modifier.padding(16.dp)
-                            )
-                        }
-                    }
-                } else {
-                    items(claimHistory, key = { it.id }) { item ->
-                        val dateFormatted = SimpleDateFormat("MMM dd, yyyy HH:mm", Locale.getDefault()).format(Date(item.claimedAt))
-                        ObsidianCard {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.SpaceBetween
-                            ) {
-                                Column {
-                                    Text(text = item.rewardName, fontFamily = SilkscreenFontFamily, fontSize = 14.sp, color = TextPrimary)
-                                    Text(text = "Claimed at $dateFormatted", fontSize = 11.sp, color = TextMuted)
-                                }
-                                Text(text = item.status, fontFamily = SilkscreenFontFamily, fontSize = 12.sp, color = EmeraldGreen)
-                            }
-                        }
-                    }
-                }
-            } else if (selectedTab == 2) {
-                // TAB 2: AUDIT CLAIMS (STAFF)
-                if (adminClaims.isEmpty()) {
-                    item {
-                        ObsidianCard {
-                            Text(text = "No claim submissions for review.", color = TextMuted, fontSize = 13.sp, modifier = Modifier.padding(16.dp))
-                        }
-                    }
-                } else {
-                    items(adminClaims, key = { it.id }) { claim ->
-                        ObsidianCard {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.SpaceBetween
-                            ) {
-                                Column {
-                                    Text(text = "${claim.displayName} (@${claim.userId})", fontFamily = SilkscreenFontFamily, fontSize = 13.sp, color = TextPrimary)
-                                    Text(text = "Crate: ${claim.rewardName} • Playtime: ${claim.playtimeAtClaim}m", fontSize = 11.sp, color = TextSecondary)
-                                    Text(text = "Status: ${claim.status}", fontFamily = JetBrainsMonoFontFamily, fontSize = 10.sp, color = EmeraldGreen)
-                                }
-
-                                if (claim.status == "APPROVED") {
-                                    TextButton(onClick = { viewModel.updateClaimStatus(claim.id, "REVOKED") }) {
-                                        Text("REVOKE", color = NetherRed, fontFamily = SilkscreenFontFamily, fontSize = 11.sp)
-                                    }
-                                } else {
-                                    TextButton(onClick = { viewModel.updateClaimStatus(claim.id, "APPROVED") }) {
-                                        Text("APPROVE", color = EmeraldGreen, fontFamily = SilkscreenFontFamily, fontSize = 11.sp)
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            } else if (selectedTab == 3 && isAdmin) {
-                // TAB 3: ADMIN CONFIGURATION
-                item {
-                    Text(
-                        text = "ADMIN: CONFIGURE PLAYTIME REQUIREMENTS",
-                        fontFamily = SilkscreenFontFamily,
-                        fontSize = 13.sp,
-                        color = MinecraftGold,
-                        modifier = Modifier.fillMaxWidth()
+            } else {
+                items(rewards, key = { it.id }) { crate ->
+                    CrateRewardCard(
+                        crate = crate,
+                        onClaim = { viewModel.claimReward(crate.id) }
                     )
-                }
-
-                items(adminConfigs, key = { it.rewardId }) { config ->
-                    ObsidianCard {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(text = config.name, fontFamily = SilkscreenFontFamily, fontSize = 14.sp, color = TextPrimary)
-                                Text(
-                                    text = config.requiredPlaytimeMinutes?.let { "$it minutes (${it / 60} hrs)" } ?: "Unconfigured (Pending official requirement)",
-                                    fontSize = 12.sp,
-                                    color = if (config.requiredPlaytimeMinutes != null) MinecraftGold else NetherRed
-                                )
-                            }
-
-                            Button(
-                                onClick = {
-                                    editConfigRewardId = config.rewardId
-                                    editConfigMinutes = config.requiredPlaytimeMinutes?.toString() ?: ""
-                                },
-                                colors = ButtonDefaults.buttonColors(containerColor = EmeraldGreen, contentColor = OnEmeraldDark),
-                                shape = RoundedCornerShape(6.dp)
-                            ) {
-                                Text("SET", fontFamily = SilkscreenFontFamily, fontSize = 11.sp)
-                            }
-                        }
-                    }
                 }
             }
         }
-    }
-
-    if (editConfigRewardId != null) {
-        AlertDialog(
-            onDismissRequest = { editConfigRewardId = null },
-            title = { Text("SET PLAYTIME REQUIREMENT", fontFamily = SilkscreenFontFamily, color = EmeraldGreen, fontSize = 15.sp) },
-            text = {
-                Column {
-                    Text(text = "Enter required playtime in minutes for $editConfigRewardId. Leave empty for unconfigured.", fontSize = 12.sp, color = TextSecondary)
-                    Spacer(modifier = Modifier.height(10.dp))
-                    OutlinedTextField(
-                        value = editConfigMinutes,
-                        onValueChange = { editConfigMinutes = it },
-                        label = { Text("Required Minutes") },
-                        placeholder = { Text("e.g. 120") },
-                        colors = OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = EmeraldGreen,
-                            unfocusedBorderColor = ObsidianBorder
-                        )
-                    )
-                }
-            },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        val min = editConfigMinutes.trim().toIntOrNull()
-                        viewModel.updateRewardConfig(editConfigRewardId!!, min)
-                        editConfigRewardId = null
-                    },
-                    colors = ButtonDefaults.buttonColors(containerColor = EmeraldGreen, contentColor = OnEmeraldDark)
-                ) {
-                    Text("SAVE", fontFamily = SilkscreenFontFamily, fontSize = 11.sp)
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { editConfigRewardId = null }) {
-                    Text("CANCEL", color = TextMuted)
-                }
-            },
-            containerColor = DeepCharcoal
-        )
     }
 }
 

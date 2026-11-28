@@ -1,4 +1,4 @@
-# Deploying TGZ Lifesteal Backend to Vercel
+# Deploying TGZ Lifestyle Backend to Vercel
 
 This backend is designed with native Node.js (zero heavy dependencies) and includes a dedicated serverless entrypoint for Vercel at `backend/api/index.js`.
 
@@ -22,14 +22,11 @@ This backend is designed with native Node.js (zero heavy dependencies) and inclu
    In the **Environment Variables** section on Vercel, add:
    | Variable | Recommended / Default Value | Description |
    | :--- | :--- | :--- |
-   | `ADMIN_BOOTSTRAP_PASSWORD` | `TgzAdminInitial2026!Secure` | Initial password for initial admin provisioning ONLY (`sg_karthi`, `dhanush`, `lmtg`, `darksight`). Once changed, the new password hash is stored permanently and this value is never used again. |
-   | `ADMIN_USER_IDS` | `sg_karthi,dhanush,lmtg,darksight` | Comma-separated admin unique IDs (preserves `sg_karthi`) |
    | `MINECRAFT_SERVER_HOST` | `node2.vyroxsmp.online` | TGZ SMP Server IP |
    | `MINECRAFT_SERVER_PORT` | `10010` | TGZ SMP Server Port |
    | `MINECRAFT_BEDROCK_PORT` | `10011` | TGZ SMP Bedrock Port |
    | `MINECRAFT_PLUGIN_API_KEY` | `tgz_plugin_sec_99a8b7c6d5e4f3a2` | Key for Minecraft plugin telemetry |
    | `DISCORD_INVITE_URL` | `https://discord.gg/J5P89mxXbc` | TGZ Discord link |
-   | `SESSION_EXPIRATION_DAYS` | `30` | Session lifetime |
 
    **Persistent Database Storage on Vercel (Critical for preventing data disappearing across cold starts)**:
    Because Vercel serverless functions have ephemeral `/tmp` filesystems, configure **ONE** of the following persistent cloud stores in your Vercel Environment Variables:
@@ -67,55 +64,30 @@ npx vercel --prod
 
 ---
 
-## Verifying Your Vercel Backend
+## Verifying Your Vercel Website
 
 Once deployed, visit your Vercel URL in your browser:
-- `https://your-project.vercel.app/` -> Returns JSON status, version, and API endpoints list.
-- `https://your-project.vercel.app/api/health` -> `{"status":"ok","service":"TGZ Lifesteal API"}`
+- `https://your-project.vercel.app/` -> Opens public TGZ Lifestyle SMP website directly.
+- `https://your-project.vercel.app/api/health` -> `{"status":"ok","service":"TGZ Lifestyle Community API"}`
 - `https://your-project.vercel.app/api/leaderboard` -> Returns current live leaderboard & server telemetry.
+- `https://your-project.vercel.app/api/store/ranks` -> Returns ranks and prices.
+- `https://your-project.vercel.app/api/store/coins` -> Returns coin exchange pricing.
 
 ---
 
-## Connecting the Android APK to Vercel
+## Accessing Your Public Community Website
 
-1. Open the **TGZ Lifesteal APK** on your phone or emulator.
-2. On the **Login Screen**, tap the **Server Connection** icon (or go to **Settings > Server Connection**).
-3. In the **Server URL** field, enter your Vercel URL:
+1. Once deployed, open your Vercel URL in your browser:
    ```text
    https://your-project.vercel.app/
    ```
-4. Tap **Save & Connect**.
-5. Log in with admin credentials:
-   - **Unique ID**: `sg_karthi`, `dhanush`, `lmtg`, or `darksight`
-   - **Password**: `TgzAdminInitial2026!Secure` (or the password you set)
-6. You are now live on your cloud Vercel backend!
+2. The homepage opens directly for everyone without requiring login or signup.
+3. Visitors can immediately view Minecraft server status, Java & Bedrock IPs, ranks, store, coin exchange, rewards, and leaderboards.
 
 ---
 
 ## Connecting Minecraft Server Plugin / Ingestion
 
 To push real-time player kills, deaths, playtime, and hearts from your Minecraft server:
-- Send `POST https://your-project.vercel.app/api/leaderboard/telemetry`
+- Send `POST https://your-project.vercel.app/api/minecraft/report-stats`
 - Include header: `X-Plugin-Key: tgz_plugin_sec_99a8b7c6d5e4f3a2`
-- Payload:
-  ```json
-  {
-    "server": {
-      "online": true,
-      "playersOnline": 18,
-      "maxPlayers": 100,
-      "tps": 20.0
-    },
-    "players": [
-      {
-        "uuid": "069a79f4-44e9-4726-a5be-fca90e38aaf5",
-        "username": "Notch",
-        "playtimeSeconds": 7200,
-        "kills": 15,
-        "deaths": 2,
-        "hearts": 23,
-        "coins": 450
-      }
-    ]
-  }
-  ```

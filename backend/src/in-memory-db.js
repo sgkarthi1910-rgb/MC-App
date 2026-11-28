@@ -23,6 +23,7 @@ function createInMemoryDatabase(storageFilePath) {
     announcements: [],
     announcement_reads: [],
     conversations: [],
+    conversation_participants: [],
     messages: [],
     reward_configs: [],
     reward_claims: [],
@@ -35,6 +36,7 @@ function createInMemoryDatabase(storageFilePath) {
     group_members: [],
     group_messages: [],
     group_message_reads: [],
+    group_invitations: [],
     audit_logs: []
   };
 
@@ -510,10 +512,62 @@ function createInMemoryDatabase(storageFilePath) {
                     const cleanWhere = subWhere
                       .replace(/\bg\.id\b/g, `'${r.id}'`)
                       .replace(/\bt\.id\b/g, `'${r.id}'`)
-                      .replace(/\bu\.id\b/g, `'${r.id}'`);
+                      .replace(/\bu\.id\b/g, `'${r.id}'`)
+                      .replace(/\bc\.id\b/g, `'${r.id}'`);
                     return matchCondition(sr, cleanWhere, params, { i: 0 }, tables);
                   }).length;
                   rowObj[targetCol] = count;
+                  return;
+                }
+
+                const subValM = c.match(/^\(SELECT\s+([a-zA-Z0-9_]+)\s+FROM\s+([a-zA-Z0-9_]+)\s+WHERE\s+(.+?)(?:\s+ORDER\s+BY\s+([a-zA-Z0-9_\s]+))?(?:\s+LIMIT\s+[0-9]+)?\)(?:\s+AS\s+([a-zA-Z0-9_]+))?$/i);
+                if (subValM) {
+                  const col = subValM[1];
+                  const subTable = subValM[2];
+                  const subWhere = subValM[3];
+                  const orderClause = subValM[4];
+                  const targetCol = subValM[5] || col;
+                  const subList = tables[subTable] || [];
+                  let filtered = subList.filter(sr => {
+                    const cleanWhere = subWhere
+                      .replace(/\bg\.id\b/g, `'${r.id}'`)
+                      .replace(/\bt\.id\b/g, `'${r.id}'`)
+                      .replace(/\bu\.id\b/g, `'${r.id}'`)
+                      .replace(/\bc\.id\b/g, `'${r.id}'`);
+                    return matchCondition(sr, cleanWhere, params, { i: 0 }, tables);
+                  });
+                  if (orderClause) {
+                    const isDesc = orderClause.toUpperCase().includes('DESC');
+                    const orderCol = orderClause.trim().split(/\s+/)[0];
+                    filtered.sort((a, b) => isDesc ? (b[orderCol] > a[orderCol] ? 1 : -1) : (a[orderCol] > b[orderCol] ? 1 : -1));
+                  }
+                  rowObj[targetCol] = filtered.length > 0 ? filtered[0][col] : null;
+                  return;
+                }
+
+                const coalesceM = c.match(/^COALESCE\((?:[a-zA-Z0-9_]+\.)?([a-zA-Z0-9_]+),\s*'([^']*)'\)(?:\s+AS\s+([a-zA-Z0-9_]+))?$/i);
+                if (coalesceM) {
+                  const origCol = coalesceM[1];
+                  const defaultVal = coalesceM[2];
+                  const targetCol = coalesceM[3] || origCol;
+                  rowObj[targetCol] = (r[origCol] !== null && r[origCol] !== undefined) ? r[origCol] : defaultVal;
+                  return;
+                }
+
+                const caseM = c.match(/^CASE\s+WHEN\s+(.+?)\s+THEN\s+(.+?)\s+ELSE\s+(.+?)\s+END(?:\s+AS\s+([a-zA-Z0-9_]+))?$/i);
+                if (caseM) {
+                  const cond = caseM[1];
+                  const thenVal = caseM[2];
+                  const elseVal = caseM[3];
+                  const targetCol = caseM[4] || 'case_val';
+                  const condRes = matchCondition(r, cond, params, { i: 0 }, tables);
+                  const extractVal = (expr) => {
+                    const cleaned = expr.trim().replace(/^[a-zA-Z0-9_]+\./, '');
+                    if (r[cleaned] !== undefined) return r[cleaned];
+                    if (cleaned.startsWith("'") && cleaned.endsWith("'")) return cleaned.slice(1, -1);
+                    return cleaned;
+                  };
+                  rowObj[targetCol] = condRes ? extractVal(thenVal) : extractVal(elseVal);
                   return;
                 }
 
@@ -578,6 +632,10 @@ function createInMemoryDatabase(storageFilePath) {
             let existingIdx = -1;
             if (table === 'group_members' || table === 'group_message_reads') {
               existingIdx = list.findIndex(r => r.group_id === newRow.group_id && r.user_id === newRow.user_id);
+            } else if (table === 'conversation_participants') {
+              existingIdx = list.findIndex(r => r.conversation_id === newRow.conversation_id && r.user_id === newRow.user_id);
+            } else if (table === 'group_invitations') {
+              existingIdx = list.findIndex(r => r.id === newRow.id);
             } else if (table === 'team_members') {
               existingIdx = list.findIndex(r => r.team_id === newRow.team_id && r.user_id === newRow.user_id);
             } else if (table === 'announcement_reads') {
@@ -603,7 +661,7 @@ function createInMemoryDatabase(storageFilePath) {
             } else {
               list.push(newRow);
             }
-            persist();
+            persist(table);
             return { changes: 1, lastInsertRowid: list.length };
           }
 
@@ -644,7 +702,7 @@ function createInMemoryDatabase(storageFilePath) {
               }
             });
 
-            if (changes > 0) persist();
+            if (changes > 0) persist(table);
             return { changes };
           }
 
@@ -658,13 +716,14 @@ function createInMemoryDatabase(storageFilePath) {
             if (!whereStr) {
               const changes = tables[table].length;
               tables[table] = [];
+              if (changes > 0) persist(table);
               return { changes };
             }
 
             const initialLen = tables[table].length;
             tables[table] = tables[table].filter(r => !matchCondition(r, whereStr, params, { i: 0 }, tables));
             const changes = initialLen - tables[table].length;
-            if (changes > 0) persist();
+            if (changes > 0) persist(table);
             return { changes };
           }
 

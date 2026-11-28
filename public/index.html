@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TGZ Lifestyle SMP | Official Community & Portal</title>
+  <title>TGZ Lifestyle SMP | Public Minecraft Community</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
@@ -30,6 +30,9 @@
       margin: 0;
       padding: 0;
     }
+    html {
+      scroll-behavior: smooth;
+    }
     body {
       background-color: var(--bg-black);
       color: var(--text-primary);
@@ -38,16 +41,18 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 20px 16px 60px;
+      padding: 16px 12px 60px;
       line-height: 1.5;
     }
     .container {
       width: 100%;
-      max-width: 980px;
+      max-width: 1060px;
       display: flex;
       flex-direction: column;
       gap: 24px;
     }
+
+    /* TOP HEADER */
     header {
       display: flex;
       justify-content: space-between;
@@ -63,10 +68,11 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      text-decoration: none;
     }
     .gem-logo {
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       background: linear-gradient(135deg, #10B981 0%, #059669 100%);
       clip-path: polygon(50% 0%, 100% 30%, 100% 70%, 50% 100%, 0% 70%, 0% 30%);
       display: inline-block;
@@ -83,44 +89,129 @@
       color: var(--emerald);
       letter-spacing: 1px;
     }
+    .header-subtitle-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
     .header-actions {
       display: flex;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
     }
-    .btn-auth-nav {
-      background: rgba(16, 185, 129, 0.15);
-      border: 1px solid var(--emerald);
-      color: var(--emerald);
-      padding: 8px 16px;
+    .btn-discord-nav {
+      background: rgba(168, 85, 247, 0.15);
+      border: 1px solid var(--purple);
+      color: var(--purple);
+      padding: 8px 18px;
       border-radius: 8px;
       font-family: 'Silkscreen', monospace;
       font-size: 0.8rem;
       cursor: pointer;
       transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .btn-discord-nav:hover {
+      background: var(--purple);
+      color: #000;
+      box-shadow: 0 0 14px rgba(168, 85, 247, 0.4);
+    }
+
+    /* PUBLIC NAVIGATION BAR */
+    .public-nav-bar {
+      background: #0E0F14;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 6px 10px;
+      position: sticky;
+      top: 12px;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+    .nav-list {
       display: flex;
       align-items: center;
       gap: 6px;
+      list-style: none;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      padding: 4px 2px;
     }
-    .btn-auth-nav:hover {
-      background: var(--emerald);
-      color: #000;
-      box-shadow: 0 0 14px var(--emerald-glow);
+    .nav-list::-webkit-scrollbar {
+      height: 4px;
     }
-    .btn-logout {
-      background: rgba(239, 68, 68, 0.15);
-      border: 1px solid var(--red);
-      color: var(--red);
+    .nav-list::-webkit-scrollbar-thumb {
+      background: var(--card-border);
+      border-radius: 4px;
     }
-    .btn-logout:hover {
-      background: var(--red);
+    .nav-item {
+      white-space: nowrap;
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+    .nav-link:hover {
       color: #fff;
-      box-shadow: 0 0 14px rgba(239, 68, 68, 0.4);
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--border-subtle);
     }
+    .nav-link.active {
+      color: var(--emerald);
+      background: rgba(16, 185, 129, 0.12);
+      border-color: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald-glow);
+    }
+    .nav-link.nav-link-discord {
+      color: var(--purple);
+      background: rgba(168, 85, 247, 0.1);
+      border-color: rgba(168, 85, 247, 0.3);
+    }
+    .nav-link.nav-link-discord:hover {
+      background: var(--purple);
+      color: #000;
+    }
+
+    /* HERO BANNER */
     .hero-banner {
       text-align: center;
-      padding: 30px 20px 10px;
+      padding: 32px 20px 20px;
+      background: linear-gradient(180deg, rgba(18, 19, 24, 0.8) 0%, rgba(10, 10, 12, 0.4) 100%);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-banner::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 400px;
+      height: 200px;
+      background: radial-gradient(ellipse, rgba(16, 185, 129, 0.15) 0%, transparent 70%);
+      pointer-events: none;
     }
     .badge-live {
       display: inline-flex;
@@ -141,7 +232,7 @@
       height: 8px;
       background-color: var(--emerald);
       border-radius: 50%;
-      animation: pulse 1.5s infinite;
+      animation: pulseDot 1.5s infinite;
     }
     .pulse-dot-red {
       width: 8px;
@@ -149,64 +240,140 @@
       background-color: var(--red);
       border-radius: 50%;
     }
-    h1 {
-      font-family: 'Silkscreen', monospace;
-      font-size: 2.1rem;
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+    .hero-banner h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 700;
       color: #fff;
-      margin-bottom: 10px;
-      letter-spacing: 0.5px;
-      line-height: 1.3;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
     }
-    .subtitle {
+    .hero-banner .subtitle {
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
       color: var(--text-muted);
-      font-size: 1.05rem;
       max-width: 680px;
-      margin: 0 auto;
+      margin: 0 auto 24px;
+      line-height: 1.6;
     }
+    .hero-quick-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      max-width: 820px;
+      margin: 0 auto 20px;
+    }
+    .hero-quick-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+    }
+    .hero-quick-card:hover {
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+    .hero-cta-group {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-cta {
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      font-weight: 700;
+    }
+    .btn-cta-primary {
+      background: var(--emerald);
+      color: #000;
+      border: 1px solid var(--emerald);
+      box-shadow: 0 0 14px var(--emerald-glow);
+    }
+    .btn-cta-primary:hover {
+      background: #059669;
+      transform: translateY(-2px);
+    }
+    .btn-cta-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      border: 1px solid var(--card-border);
+    }
+    .btn-cta-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--silver);
+    }
+
+    /* GENERAL CARD COMPONENT */
     .card {
-      background-color: var(--card-bg);
+      background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 14px;
       padding: 24px;
-      position: relative;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
     }
     .section-title {
       font-family: 'Silkscreen', monospace;
-      font-size: 1.05rem;
-      color: var(--emerald);
-      margin-bottom: 16px;
+      font-size: 1.15rem;
+      color: #fff;
+      margin-bottom: 8px;
       display: flex;
       align-items: center;
       gap: 10px;
+      letter-spacing: 0.5px;
     }
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    /* SERVER STATUS SECTION */
     .server-dual-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
+      margin-bottom: 20px;
     }
     .server-card {
-      background: #090A0E;
+      background: #0D0E14;
       border: 1px solid var(--card-border);
       border-radius: 12px;
-      padding: 20px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       gap: 14px;
       transition: border-color 0.2s ease;
     }
     .server-card:hover {
-      border-color: var(--emerald);
+      border-color: rgba(16, 185, 129, 0.35);
     }
     .server-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
     }
     .server-title {
       font-family: 'Silkscreen', monospace;
-      font-size: 1rem;
+      font-size: 0.95rem;
       color: #fff;
       display: flex;
       align-items: center;
@@ -216,16 +383,17 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 3px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
       font-family: 'Silkscreen', monospace;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 700;
     }
     .badge-online {
       background: rgba(16, 185, 129, 0.15);
       border: 1px solid var(--emerald);
       color: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald-glow);
     }
     .badge-offline {
       background: rgba(239, 68, 68, 0.15);
@@ -233,10 +401,10 @@
       color: var(--red);
     }
     .server-ip-box {
-      background: #0D0E13;
+      background: #08090C;
       border: 1px solid var(--border-subtle);
       border-radius: 8px;
-      padding: 12px 14px;
+      padding: 10px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -245,73 +413,66 @@
     .server-ip-text {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.95rem;
-      font-weight: 700;
       color: #fff;
+      font-weight: 600;
       word-break: break-all;
     }
     .btn-copy-small {
-      background: var(--emerald);
-      color: #06110D;
-      border: none;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
       padding: 6px 12px;
       border-radius: 6px;
       font-family: 'Silkscreen', monospace;
       font-size: 0.72rem;
       cursor: pointer;
-      font-weight: bold;
-      transition: all 0.2s;
+      transition: all 0.15s ease;
       white-space: nowrap;
     }
     .btn-copy-small:hover {
-      background: #34D399;
-      box-shadow: 0 0 10px var(--emerald-glow);
+      background: var(--emerald);
+      color: #000;
+      border-color: var(--emerald);
     }
     .server-details-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
     .server-stat-cell {
-      background: #0D0E13;
-      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
       padding: 10px;
-      text-align: center;
     }
     .server-stat-label {
       font-size: 0.72rem;
-      color: var(--text-muted);
       text-transform: uppercase;
+      color: var(--text-muted);
       margin-bottom: 4px;
     }
     .server-stat-val {
       font-family: 'JetBrains Mono', monospace;
       font-size: 1.1rem;
       font-weight: 700;
-      color: var(--emerald);
-    }
-    .server-players-list {
-      background: #0D0E13;
-      border-radius: 6px;
-      padding: 10px;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      max-height: 80px;
-      overflow-y: auto;
+      color: #fff;
     }
     .server-players-chips {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
       margin-top: 6px;
+      min-height: 28px;
+      align-items: center;
     }
     .player-chip {
       background: rgba(16, 185, 129, 0.12);
       border: 1px solid rgba(16, 185, 129, 0.3);
-      color: #E2E8F0;
+      color: var(--emerald);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      padding: 2px 8px;
-      border-radius: 4px;
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 6px;
     }
     .server-footer {
       display: flex;
@@ -319,572 +480,137 @@
       align-items: center;
       font-size: 0.75rem;
       color: var(--text-muted);
-      margin-top: auto;
-      padding-top: 6px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
     }
     .btn-refresh-icon {
       background: transparent;
-      border: 1px solid var(--card-border);
+      border: 1px solid var(--border-subtle);
       color: var(--text-muted);
-      padding: 4px 8px;
+      padding: 4px 10px;
       border-radius: 6px;
-      cursor: pointer;
       font-size: 0.75rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      transition: all 0.2s;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: 'Silkscreen', monospace;
     }
     .btn-refresh-icon:hover {
+      color: #fff;
       border-color: var(--emerald);
-      color: var(--emerald);
+      background: rgba(16, 185, 129, 0.1);
     }
+
+    /* CONNECTION INSTRUCTIONS */
     .join-guide-box {
-      margin-top: 18px;
-      background: #090A0E;
-      border: 1px dashed var(--border-subtle);
-      border-radius: 10px;
-      padding: 16px;
+      background: #0D0E14;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 16px;
     }
     .join-guide-title {
       font-family: 'Silkscreen', monospace;
-      font-size: 0.85rem;
-      color: var(--emerald);
-      margin-bottom: 10px;
+      font-size: 0.95rem;
+      color: var(--gold);
+      margin-bottom: 14px;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
     .join-instructions-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 14px;
-      font-size: 0.85rem;
     }
     .instruction-card {
-      background: #0D0E13;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-subtle);
       border-radius: 8px;
-      padding: 12px;
+      padding: 14px;
     }
     .instruction-card h4 {
+      font-size: 0.92rem;
       color: #fff;
-      font-size: 0.85rem;
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .instruction-card p {
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      line-height: 1.4;
       margin-bottom: 8px;
     }
+    .instruction-card p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
     .instruction-code {
-      font-family: 'JetBrains Mono', monospace;
-      color: var(--cyan);
-      background: #060709;
-      padding: 4px 8px;
-      border-radius: 4px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.78rem;
-    }
-    .dashboard-panel {
-      border: 1px solid var(--emerald);
-      box-shadow: 0 0 20px var(--emerald-glow);
-    }
-    .admin-badge {
-      background: rgba(16, 185, 129, 0.2);
-      border: 1px solid var(--emerald);
-      color: var(--emerald);
-      padding: 3px 8px;
+      background: #050608;
+      border: 1px solid var(--border-subtle);
       border-radius: 6px;
-      font-family: 'Silkscreen', monospace;
-      font-size: 0.75rem;
-      font-weight: bold;
-    }
-    .diag-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
       padding: 8px 12px;
-      background: #090A0D;
-      border-radius: 6px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85rem;
-    }
-    .diag-label { color: var(--text-muted); }
-    .diag-val-ok { color: var(--emerald); font-weight: bold; }
-    .diag-val-warn { color: var(--gold); }
-    .diag-val-err { color: var(--red); font-weight: bold; }
-    .diag-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 10px;
-      margin-top: 12px;
-    }
-    /* Tabs Navigation */
-    .tabs-bar {
-      display: flex;
-      gap: 8px;
-      border-bottom: 1px solid var(--card-border);
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-    .tab-btn {
-      background: transparent;
-      border: 1px solid var(--card-border);
-      color: var(--text-muted);
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-family: 'Silkscreen', monospace;
       font-size: 0.82rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .tab-btn:hover {
-      border-color: var(--emerald);
-      color: #fff;
-    }
-    .tab-btn.active {
-      background: rgba(16, 185, 129, 0.15);
-      border-color: var(--emerald);
       color: var(--emerald);
-      box-shadow: 0 0 10px var(--emerald-glow);
-    }
-    .tab-badge {
-      background: var(--red);
-      color: #fff;
-      font-size: 0.7rem;
-      padding: 1px 6px;
-      border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-    }
-    /* Member Management Table */
-    .table-controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-    .table-search-box {
-      flex: 1;
-      min-width: 220px;
-      position: relative;
-    }
-    .table-input {
-      width: 100%;
-      background: #090A0E;
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 9px 12px;
-      color: #fff;
-      font-size: 0.85rem;
-      font-family: 'Space Grotesk', sans-serif;
-    }
-    .table-input:focus {
-      outline: none;
-      border-color: var(--emerald);
-    }
-    .filters-group {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .table-select {
-      background: #090A0E;
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 8px 12px;
-      color: var(--text-primary);
-      font-size: 0.82rem;
-      font-family: 'Space Grotesk', sans-serif;
-      cursor: pointer;
-    }
-    .table-select:focus {
-      outline: none;
-      border-color: var(--emerald);
-    }
-    .member-table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      background: #090A0E;
-    }
-    table.member-table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      font-size: 0.85rem;
-    }
-    table.member-table th {
-      background: #0E1016;
-      padding: 12px 14px;
-      color: var(--text-muted);
-      font-family: 'Silkscreen', monospace;
-      font-size: 0.75rem;
-      letter-spacing: 0.5px;
-      border-bottom: 1px solid var(--border-subtle);
-      white-space: nowrap;
-    }
-    table.member-table td {
-      padding: 12px 14px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-      vertical-align: middle;
-    }
-    table.member-table tr:hover {
-      background: rgba(255, 255, 255, 0.02);
-    }
-    .avatar-cell {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .user-avatar-circle {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: #1E2230;
-      border: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: bold;
-      color: var(--emerald);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85rem;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-    .user-avatar-circle img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      font-family: 'Silkscreen', monospace;
-      font-weight: bold;
-    }
-    .status-active { background: rgba(16, 185, 129, 0.15); border: 1px solid var(--emerald); color: var(--emerald); }
-    .status-suspended { background: rgba(255, 170, 0, 0.15); border: 1px solid var(--gold); color: var(--gold); }
-    .status-banned { background: rgba(239, 68, 68, 0.15); border: 1px solid var(--red); color: var(--red); }
-    .role-badge-table {
-      font-family: 'Silkscreen', monospace;
-      font-size: 0.72rem;
-      padding: 2px 7px;
-      border-radius: 4px;
-    }
-    .role-admin { background: rgba(16, 185, 129, 0.2); color: var(--emerald); }
-    .role-mod { background: rgba(56, 189, 248, 0.2); color: var(--cyan); }
-    .role-member { background: rgba(156, 163, 175, 0.2); color: var(--silver); }
-    .action-btn-sm {
-      background: #141722;
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      padding: 4px 8px;
-      border-radius: 6px;
-      font-size: 0.75rem;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .action-btn-sm:hover {
-      border-color: var(--emerald);
-      color: var(--emerald);
-    }
-    .actions-cell {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-      flex-wrap: nowrap;
-    }
-    .pagination-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 4px 0;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .pagination-btns {
-      display: flex;
-      gap: 6px;
-    }
-    /* Group Chat UI Styles */
-    .chat-layout {
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 16px;
-      min-height: 480px;
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      background: #090A0E;
-      overflow: hidden;
-    }
-    @media (max-width: 768px) {
-      .chat-layout {
-        grid-template-columns: 1fr;
-      }
-      .chat-sidebar.hidden-mobile {
-        display: none;
-      }
-      .chat-main.hidden-mobile {
-        display: none;
-      }
-    }
-    .chat-sidebar {
-      background: #0D0E14;
-      border-right: 1px solid var(--border-subtle);
-      display: flex;
-      flex-direction: column;
-    }
-    .sidebar-header {
-      padding: 14px;
-      border-bottom: 1px solid var(--border-subtle);
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
-    .groups-list {
-      flex: 1;
-      overflow-y: auto;
-      padding: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .group-item-card {
-      padding: 10px 12px;
-      border-radius: 8px;
-      background: transparent;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: all 0.2s;
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
-    .group-item-card:hover {
-      background: #141722;
-    }
-    .group-item-card.active {
-      background: rgba(16, 185, 129, 0.12);
-      border-color: var(--emerald);
-    }
-    .group-avatar {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: #1E2230;
-      border: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
-      flex-shrink: 0;
-    }
-    .group-info {
-      flex: 1;
-      min-width: 0;
-    }
-    .group-name {
-      font-weight: 600;
-      font-size: 0.88rem;
-      color: #fff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .group-preview {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .chat-main {
-      display: flex;
-      flex-direction: column;
-      background: #090A0E;
-    }
-    .chat-header {
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--border-subtle);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #0D0E14;
-    }
-    .chat-messages-container {
-      flex: 1;
-      padding: 16px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      max-height: 380px;
-    }
-    .chat-msg {
-      display: flex;
-      gap: 10px;
-      max-width: 82%;
-    }
-    .chat-msg.sent {
-      align-self: flex-end;
-      flex-direction: row-reverse;
-    }
-    .chat-msg-avatar {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: #1B1E2B;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: bold;
-      font-size: 0.75rem;
-      color: var(--emerald);
-      flex-shrink: 0;
-    }
-    .chat-bubble {
-      background: #141722;
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 10px 14px;
-    }
-    .chat-msg.sent .chat-bubble {
-      background: rgba(16, 185, 129, 0.15);
-      border-color: rgba(16, 185, 129, 0.4);
-    }
-    .chat-sender {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--emerald);
-      margin-bottom: 3px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .chat-msg.sent .chat-sender {
-      color: #34D399;
-      justify-content: flex-end;
-    }
-    .chat-time {
-      font-size: 0.68rem;
-      color: var(--text-muted);
-      font-weight: normal;
-    }
-    .chat-text {
-      font-size: 0.88rem;
-      color: #F1F5F9;
-      word-break: break-word;
-      white-space: pre-wrap;
-    }
-    .chat-input-area {
-      padding: 12px 16px;
-      border-top: 1px solid var(--border-subtle);
-      background: #0D0E14;
-      display: flex;
-      gap: 10px;
-      align-items: flex-end;
-    }
-    .chat-textarea {
-      flex: 1;
-      background: #090A0E;
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 10px 12px;
-      color: #fff;
-      font-size: 0.88rem;
-      font-family: 'Space Grotesk', sans-serif;
-      resize: none;
-      min-height: 42px;
-      max-height: 100px;
-    }
-    .chat-textarea:focus {
-      outline: none;
-      border-color: var(--emerald);
-    }
-    .btn-send {
-      background: var(--emerald);
-      color: #06110D;
-      border: none;
-      border-radius: 8px;
-      padding: 10px 18px;
-      font-family: 'Silkscreen', monospace;
-      font-weight: bold;
-      font-size: 0.82rem;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .btn-send:hover {
-      background: #34D399;
-      box-shadow: 0 0 10px var(--emerald-glow);
-    }
-    /* Lifestyle Ranks */
+
+    /* RANKS GRID */
     .ranks-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 14px;
+      margin-bottom: 20px;
     }
     .rank-card {
-      background: #090A0D;
+      background: #0D0E14;
       border: 1px solid var(--card-border);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 18px 14px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
-      transition: transform 0.2s ease, border-color 0.2s;
+      justify-content: space-between;
+      transition: all 0.25s ease;
+      position: relative;
     }
     .rank-card:hover {
       transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
     }
     .rank-badge {
-      font-size: 0.65rem;
+      display: inline-block;
+      align-self: flex-start;
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.68rem;
       padding: 3px 8px;
       border-radius: 4px;
-      font-family: 'Silkscreen', monospace;
-      margin-bottom: 8px;
+      font-weight: 700;
+      margin-bottom: 10px;
     }
     .rank-title {
       font-family: 'Silkscreen', monospace;
-      font-size: 1.1rem;
-      margin-bottom: 4px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 6px;
     }
     .rank-price {
       font-family: 'JetBrains Mono', monospace;
+      font-size: 1.6rem;
       font-weight: 700;
-      font-size: 1.15rem;
       color: #fff;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .rank-price span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 400;
     }
     .perks-list {
       list-style: none;
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      text-align: left;
-      width: 100%;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-grow: 1;
     }
     .perks-list li {
       display: flex;
@@ -892,505 +618,554 @@
       gap: 6px;
     }
     .perks-list li::before {
-      content: "✔";
+      content: '✔';
       color: var(--emerald);
-      font-size: 0.75rem;
+      font-weight: bold;
     }
-    /* Modal Styles */
-    .modal-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
+    .btn-buy-rank {
       width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.82);
-      backdrop-filter: blur(5px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 9999;
-      padding: 16px;
-    }
-    .modal-box {
-      background: var(--card-bg);
+      background: rgba(16, 185, 129, 0.15);
       border: 1px solid var(--emerald);
-      border-radius: 14px;
-      padding: 26px;
-      width: 100%;
-      max-width: 480px;
-      box-shadow: 0 0 30px var(--emerald-glow);
-      position: relative;
-      max-height: 90vh;
-      overflow-y: auto;
-    }
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
-    }
-    .modal-title {
-      font-family: 'Silkscreen', monospace;
       color: var(--emerald);
-      font-size: 1.15rem;
-    }
-    .modal-close {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      font-size: 1.5rem;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.78rem;
       cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      text-align: center;
+      font-weight: 700;
+      display: block;
     }
-    .modal-close:hover { color: #fff; }
-    .form-group {
-      margin-bottom: 14px;
+    .btn-buy-rank:hover {
+      background: var(--emerald);
+      color: #000;
+      box-shadow: 0 0 12px var(--emerald-glow);
     }
-    .form-label {
+    .store-ticket-info {
+      background: rgba(168, 85, 247, 0.08);
+      border: 1px solid var(--purple);
+      border-radius: 10px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* COIN EXCHANGE SECTION */
+    .coin-exchange-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .coin-controls-card {
+      background: #0D0E14;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .coin-quick-packs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .btn-coin-pack {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      color: #fff;
+      padding: 10px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+    .btn-coin-pack:hover, .btn-coin-pack.active {
+      background: rgba(255, 170, 0, 0.15);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .btn-coin-pack .pack-coins {
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 2px;
+    }
+    .btn-coin-pack .pack-price {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+    .coin-input-group {
+      margin-bottom: 16px;
+    }
+    .coin-input-group label {
       display: block;
       font-size: 0.82rem;
       color: var(--text-muted);
-      margin-bottom: 5px;
-    }
-    .form-input {
-      width: 100%;
-      padding: 10px 12px;
-      background: #090A0D;
-      border: 1px solid var(--card-border);
-      border-radius: 8px;
-      color: #fff;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.9rem;
-    }
-    .form-input:focus {
-      outline: none;
-      border-color: var(--emerald);
-      box-shadow: 0 0 8px var(--emerald-glow);
-    }
-    .btn-submit {
-      width: 100%;
-      padding: 11px;
-      background: var(--emerald);
-      border: none;
-      border-radius: 8px;
-      color: #06110D;
+      margin-bottom: 8px;
+      text-transform: uppercase;
       font-family: 'Silkscreen', monospace;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: all 0.2s;
     }
-    .btn-submit:hover {
-      background: #34D399;
-      box-shadow: 0 0 16px var(--emerald-glow);
+    .coin-stepper-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-    .alert-banner {
-      padding: 9px 12px;
-      border-radius: 6px;
-      margin-bottom: 14px;
-      font-size: 0.82rem;
+    .coin-input-field {
+      flex: 1;
+      background: #050608;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 10px 14px;
       font-family: 'JetBrains Mono', monospace;
-      display: none;
+      font-size: 1.15rem;
+      color: #fff;
+      outline: none;
+      transition: border-color 0.2s ease;
+      font-weight: 700;
     }
-    .alert-danger {
-      background: rgba(239, 68, 68, 0.15);
-      border: 1px solid var(--red);
-      color: #FCA5A5;
+    .coin-input-field:focus {
+      border-color: var(--gold);
     }
-    .alert-success {
-      background: rgba(16, 185, 129, 0.15);
-      border: 1px solid var(--emerald);
-      color: #6EE7B7;
-    }
-    .toggle-auth-mode {
-      text-align: center;
-      margin-top: 14px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-    .toggle-auth-link {
-      color: var(--emerald);
+    .btn-stepper {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: #fff;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
       cursor: pointer;
-      text-decoration: underline;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1rem;
+      font-weight: bold;
+      transition: all 0.15s ease;
     }
-    .details-row {
+    .btn-stepper:hover {
+      background: var(--gold);
+      color: #000;
+      border-color: var(--gold);
+    }
+    .coin-rate-tag {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      margin-top: 6px;
       display: flex;
       justify-content: space-between;
-      padding: 8px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      font-size: 0.85rem;
     }
-    .details-label {
+
+    /* SUMMARY CARD */
+    .coin-summary-card {
+      background: #0D0E14;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.88rem;
+    }
+    .summary-row:last-of-type {
+      border-bottom: none;
+      padding-top: 14px;
+    }
+    .summary-total {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .btn-buy-coins {
+      width: 100%;
+      background: var(--gold);
+      color: #000;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      text-align: center;
+      display: block;
+      margin-top: 16px;
+    }
+    .btn-buy-coins:hover {
+      background: #e69900;
+      box-shadow: 0 0 16px rgba(255, 170, 0, 0.4);
+      transform: translateY(-2px);
+    }
+
+    /* REWARDS SECTION */
+    .rewards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+    }
+    .reward-crate-card {
+      background: #0D0E14;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s ease;
+    }
+    .reward-crate-card:hover {
+      border-color: rgba(56, 189, 248, 0.4);
+      transform: translateY(-3px);
+    }
+    .crate-icon {
+      font-size: 2.2rem;
+      margin-bottom: 2px;
+    }
+    .crate-name {
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.95rem;
+      color: #fff;
+    }
+    .crate-badge {
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.68rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .crate-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      flex-grow: 1;
+    }
+    .crate-req {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--emerald);
+      background: rgba(16, 185, 129, 0.1);
+      padding: 4px 8px;
+      border-radius: 4px;
+      width: 100%;
+    }
+
+    /* LEADERBOARD SECTION */
+    .leaderboard-filters {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-lb-filter {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.76rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-lb-filter:hover, .btn-lb-filter.active {
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.12);
+      border-color: var(--cyan);
+    }
+    .table-responsive {
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      background: #08090C;
+    }
+    .lb-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      text-align: left;
+    }
+    .lb-table th {
+      background: #0E0F14;
+      padding: 12px 14px;
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .lb-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      vertical-align: middle;
+    }
+    .lb-table tr:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .player-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .player-avatar-img {
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      image-rendering: pixelated;
+    }
+    .player-name-text {
+      font-weight: 600;
+      color: #fff;
+    }
+    .rank-pill {
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.75rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+    .rank-1 { background: rgba(255, 215, 0, 0.2); color: #FFD700; border: 1px solid #FFD700; }
+    .rank-2 { background: rgba(192, 192, 192, 0.2); color: #C0C0C0; border: 1px solid #C0C0C0; }
+    .rank-3 { background: rgba(205, 127, 50, 0.2); color: #CD7F32; border: 1px solid #CD7F32; }
+
+    /* ANNOUNCEMENTS SECTION */
+    .announcements-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .announcement-card {
+      background: #0D0E14;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .announcement-card.pinned {
+      border-color: rgba(255, 170, 0, 0.5);
+      background: linear-gradient(180deg, rgba(255, 170, 0, 0.04) 0%, #0D0E14 100%);
+    }
+    .announcement-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .ann-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge-pinned {
+      background: rgba(255, 170, 0, 0.15);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    .badge-category {
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .ann-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
       color: var(--text-muted);
     }
-    .details-val {
+    .ann-title {
+      font-size: 1.15rem;
       color: #fff;
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 600;
+      font-weight: 700;
     }
-    .update-banner {
+    .ann-content {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* DISCORD CARD */
+    .discord-community-card {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.12) 0%, rgba(18, 19, 24, 0.8) 100%);
+      border: 1px solid var(--purple);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      padding: 24px 10px;
+      border-top: 1px solid var(--border-subtle);
+      margin-top: 20px;
+      line-height: 1.6;
+    }
+
+    /* TOAST NOTIFICATION */
+    .toast-msg {
       position: fixed;
       bottom: 24px;
       right: 24px;
-      max-width: 440px;
-      width: calc(100% - 48px);
-      background: #12141C;
+      background: var(--card-bg);
       border: 1px solid var(--emerald);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px var(--emerald-glow);
-      border-radius: 12px;
-      padding: 16px;
-      z-index: 99999;
-      animation: slideInUp 0.3s ease-out;
-    }
-    @keyframes slideInUp {
-      from { transform: translateY(100%); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-    .diag-warning-box {
-      background: rgba(255, 170, 0, 0.12);
-      border: 1px solid var(--gold);
+      color: var(--emerald);
+      padding: 12px 20px;
       border-radius: 8px;
-      padding: 10px 14px;
-      color: #FDE68A;
+      font-family: 'Silkscreen', monospace;
       font-size: 0.82rem;
-      margin-top: 12px;
-      line-height: 1.4;
-      display: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+      z-index: 1000;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.25s ease;
+      pointer-events: none;
     }
-    footer {
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      padding-top: 20px;
-      border-top: 1px solid var(--card-border);
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVENESS */
+    @media (max-width: 768px) {
+      body {
+        padding: 10px 8px 40px;
+      }
+      .card {
+        padding: 18px 14px;
+      }
+      .public-nav-bar {
+        top: 8px;
+        padding: 4px 6px;
+      }
+      .nav-link {
+        padding: 6px 10px;
+        font-size: 0.7rem;
+      }
+      .ranks-grid {
+        grid-template-columns: 1fr;
+      }
+      .coin-quick-packs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .server-details-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
-      <div class="header-logo">
+
+    <!-- HEADER -->
+    <header id="header">
+      <a href="#home" class="header-logo">
         <span class="gem-logo"></span>
-        <span class="header-title">TGZ LIFESTYLE</span>
-      </div>
-      <div class="header-actions">
-        <a href="https://discord.gg/J5P89mxXbc" target="_blank" style="text-decoration: none;">
-          <button class="btn-auth-nav" style="border-color: var(--purple); color: var(--purple); background: rgba(168, 85, 247, 0.15);">
-            💬 DISCORD
-          </button>
-        </a>
-        <div id="auth-buttons-container" style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-          <button class="btn-auth-nav" style="border-color: var(--emerald); color: var(--emerald); background: rgba(32, 229, 138, 0.12); cursor: pointer;" onclick="openChangePasswordModal()">🔑 CHANGE PASSWORD</button>
-          <button class="btn-auth-nav" onclick="openLoginModal()">👤 SIGN IN</button>
+        <div>
+          <div class="header-title">TGZ LIFESTYLE</div>
+          <div class="header-subtitle-tag">PUBLIC MINECRAFT COMMUNITY</div>
         </div>
+      </a>
+      <div class="header-actions">
+        <a href="https://discord.gg/J5P89mxXbc" target="_blank" class="btn-discord-nav">
+          💬 DISCORD
+        </a>
       </div>
     </header>
 
-    <!-- Hero Banner with Lifestyle community branding -->
-    <div class="hero-banner">
+    <!-- CLEAN PUBLIC NAVIGATION STRUCTURE (Requirement 8) -->
+    <nav class="public-nav-bar" id="public-navbar">
+      <ul class="nav-list">
+        <li class="nav-item"><a href="#home" class="nav-link active">🏠 Home</a></li>
+        <li class="nav-item"><a href="#status" class="nav-link">⚡ Server Status</a></li>
+        <li class="nav-item"><a href="#ranks" class="nav-link">💎 Ranks</a></li>
+        <li class="nav-item"><a href="#store" class="nav-link">🛒 Store</a></li>
+        <li class="nav-item"><a href="#coins" class="nav-link">🪙 Coin Exchange</a></li>
+        <li class="nav-item"><a href="#rewards" class="nav-link">🎁 Rewards</a></li>
+        <li class="nav-item"><a href="#leaderboard" class="nav-link">🏆 Leaderboard</a></li>
+        <li class="nav-item"><a href="#announcements" class="nav-link">📢 Announcements</a></li>
+        <li class="nav-item"><a href="https://discord.gg/J5P89mxXbc" target="_blank" class="nav-link nav-link-discord">💬 Discord</a></li>
+      </ul>
+    </nav>
+
+    <!-- 1. HOME / HERO SECTION -->
+    <section id="home" class="hero-banner">
       <div class="badge-live">
         <span class="pulse-dot"></span>
-        <span id="api-status-text">MINECRAFT LIFESTYLE COMMUNITY</span>
+        <span id="hero-badge-text">100% PUBLIC COMMUNITY • NO LOGIN REQUIRED</span>
       </div>
       <h1>Welcome to TGZ – Your Minecraft Lifestyle Community</h1>
-      <p class="subtitle">Build your journey, connect with players, create teams and become part of the TGZ community.</p>
-    </div>
+      <p class="subtitle">
+        Build your journey, explore custom claim land, earn playtime crate rewards, and join players on the official TGZ Minecraft SMP. Everyone can access all information freely!
+      </p>
 
-    <!-- Active User Dashboard (Visible when logged in) -->
-    <div id="user-dashboard-card" class="card dashboard-panel" style="display: none;">
-      <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
-        <div>
-          <div class="section-title" style="margin-bottom: 4px;">
-            🛡️ <span id="dash-display-name">User</span>
-            <span id="dash-role-badge" class="admin-badge">MEMBER</span>
+      <div class="hero-quick-cards">
+        <div class="hero-quick-card">
+          <div>
+            <div style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase;">Java Server IP (10010)</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.88rem; font-weight: 700; color: #fff;">node2.vyroxsmp.online:10010</div>
           </div>
-          <div style="color: var(--text-muted); font-size: 0.85rem; font-family: 'JetBrains Mono', monospace;">
-            Unique ID: <strong id="dash-user-id" style="color: #fff;">-</strong> | Status: <span style="color: var(--emerald);" id="dash-status-text">ACTIVE</span>
-          </div>
+          <button class="btn-copy-small" onclick="copyText('node2.vyroxsmp.online:10010', 'Java IP')">COPY</button>
         </div>
-        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-          <button class="btn-auth-nav" style="border-color: var(--emerald); color: var(--emerald); background: rgba(32, 229, 138, 0.12); cursor: pointer; padding: 6px 12px; border-radius: 6px; font-weight: 600; font-size: 0.85rem;" onclick="openChangePasswordModal()">🔑 CHANGE PASSWORD</button>
-          <button class="btn-auth-nav btn-logout" onclick="performLogout()">LOGOUT</button>
-        </div>
-      </div>
-
-      <div id="password-change-warning" style="display: none; background: rgba(255, 170, 0, 0.15); border: 1px solid var(--gold); border-radius: 8px; padding: 12px; margin-bottom: 16px;">
-        <strong style="color: var(--gold);">⚠️ Mandatory Action Required:</strong> You are using initial bootstrap credentials. Please update your password.
-        <button onclick="openChangePasswordModal()" style="margin-left: 10px; background: var(--gold); color: #000; border: none; padding: 4px 10px; border-radius: 4px; font-weight: bold; cursor: pointer;">Change Password</button>
-      </div>
-
-      <!-- Navigation Tabs inside Dashboard -->
-      <div class="tabs-bar">
-        <button class="tab-btn active" id="tab-btn-overview" onclick="switchDashboardTab('overview')">📊 Overview</button>
-        <button class="tab-btn" id="tab-btn-messages" onclick="switchDashboardTab('messages')">💬 Community Messages</button>
-        <button class="tab-btn" id="tab-btn-admin-members" style="display: none;" onclick="switchDashboardTab('admin-members')">👥 Registered Members</button>
-      </div>
-
-      <!-- Tab Content: Overview -->
-      <div id="tab-pane-overview">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
-          <div class="section-title" style="font-size: 0.95rem; margin-bottom: 0;">🔒 Production System & Diagnostics Panel</div>
-          <div style="display: flex; gap: 8px;">
-            <button class="btn-auth-nav" style="font-size: 0.75rem; padding: 4px 10px;" onclick="loadDiagnostics()">↻ REFRESH</button>
-            <button id="btn-export-db" class="btn-auth-nav" style="font-size: 0.75rem; padding: 4px 10px; display: none;" onclick="downloadDatabaseBackup()">💾 EXPORT BACKUP</button>
+        <div class="hero-quick-card">
+          <div>
+            <div style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase;">Bedrock Port (10011)</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.88rem; font-weight: 700; color: #fff;">node2.vyroxsmp.online:10011</div>
           </div>
-        </div>
-
-        <!-- Admin Authentication Diagnostic Section (Requirement 5) -->
-        <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid var(--emerald); border-radius: 8px; padding: 14px; margin-bottom: 16px;">
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
-            <div style="font-family: 'Silkscreen', monospace; font-size: 0.9rem; color: var(--emerald);">
-              🔒 ADMIN AUTHENTICATION & SESSION DIAGNOSTIC
-            </div>
-            <span style="font-size: 0.75rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;">Live Auth Monitor</span>
-          </div>
-          <div class="diag-grid">
-            <div class="diag-item">
-              <span class="diag-label">Logged-in Account ID:</span>
-              <span id="diag-auth-account-id" class="diag-val-ok">-</span>
-            </div>
-            <div class="diag-item">
-              <span class="diag-label">Account Role:</span>
-              <span id="diag-auth-account-role" class="diag-val-ok">-</span>
-            </div>
-            <div class="diag-item">
-              <span class="diag-label">Session Restoration:</span>
-              <span id="diag-auth-session-restore" class="diag-val-ok">Validated & Restored</span>
-            </div>
-            <div class="diag-item">
-              <span class="diag-label">Admin Profile Status:</span>
-              <span id="diag-auth-profile-status" class="diag-val-ok">Loaded</span>
-            </div>
-            <div class="diag-item">
-              <span class="diag-label">Password Saved Status:</span>
-              <span id="diag-auth-pwd-status" class="diag-val-ok">Permanently Saved (PBKDF2)</span>
-            </div>
-            <div class="diag-item">
-              <span class="diag-label">Persistent Storage:</span>
-              <span id="diag-db-status" class="diag-val-ok">Connected</span>
-            </div>
-            <div class="diag-item">
-              <span class="diag-label">Application Version:</span>
-              <span id="diag-app-version" class="diag-val-ok">v1.1 (Code 2)</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="diag-grid">
-          <div class="diag-item">
-            <span class="diag-label">Latest Deployment:</span>
-            <span id="diag-deploy-version" class="diag-val-ok">v1.1-prod</span>
-          </div>
-          <div class="diag-item">
-            <span class="diag-label">Database Engine:</span>
-            <span id="diag-storage-type" class="diag-val-ok">Persisted Store</span>
-          </div>
-          <div class="diag-item">
-            <span class="diag-label">Migration Status:</span>
-            <span id="diag-migration-status" class="diag-val-ok">UP_TO_DATE (Schema v2.0)</span>
-          </div>
-          <div class="diag-item">
-            <span class="diag-label">Auth Service:</span>
-            <span id="diag-auth-status" class="diag-val-ok">Active</span>
-          </div>
-          <div class="diag-item">
-            <span class="diag-label">Admin Provisioning:</span>
-            <span id="diag-admin-prov" class="diag-val-ok">Ready (sg_karthi)</span>
-          </div>
-          <div class="diag-item">
-            <span class="diag-label">Last Data Sync:</span>
-            <span id="diag-last-sync" class="diag-val-ok">Just now</span>
-          </div>
-          <div class="diag-item">
-            <span class="diag-label">Last Update Check:</span>
-            <span id="diag-last-update-check" class="diag-val-ok">Just now</span>
-          </div>
-          <div class="diag-item">
-            <span class="diag-label">Session Status:</span>
-            <span id="diag-session-status" class="diag-val-ok">Authenticated (30 Days Rolling)</span>
-          </div>
-        </div>
-
-        <div id="diag-warning-container" class="diag-warning-box"></div>
-      </div>
-
-      <!-- Tab Content: Messaging (Direct Messages & Group Chats) -->
-      <div id="tab-pane-messages" style="display: none;">
-        <div style="display: flex; gap: 8px; margin-bottom: 14px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px;">
-          <button class="tab-btn active" id="msg-subtab-groups" onclick="switchMessageSubtab('groups')">👥 Group Chats</button>
-          <button class="tab-btn" id="msg-subtab-dm" onclick="switchMessageSubtab('dm')">💬 Direct Messages</button>
-        </div>
-
-        <!-- Subtab: Group Chats -->
-        <div id="subpane-groups">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-            <div style="font-size: 0.9rem; color: var(--text-muted);">Collaborate with your friends and team members in real-time group conversations.</div>
-            <button class="btn-auth-nav" onclick="openCreateGroupModal()" style="font-size: 0.75rem; padding: 6px 12px;">➕ CREATE GROUP</button>
-          </div>
-
-          <div class="chat-layout">
-            <!-- Sidebar: Groups List -->
-            <div class="chat-sidebar" id="group-sidebar">
-              <div class="sidebar-header">
-                <span style="font-family: 'Silkscreen', monospace; font-size: 0.8rem; color: var(--emerald);">GROUPS</span>
-                <button class="btn-refresh-icon" onclick="loadUserGroups()">↻</button>
-              </div>
-              <div class="groups-list" id="groups-list-container">
-                <div style="padding: 16px; text-align: center; color: var(--text-muted); font-size: 0.8rem;">Loading groups...</div>
-              </div>
-            </div>
-
-            <!-- Main: Active Group Chat Window -->
-            <div class="chat-main" id="group-chat-main">
-              <div class="chat-header" id="active-group-header">
-                <div style="display: flex; align-items: center; gap: 10px;">
-                  <span id="active-group-avatar" class="group-avatar" style="width: 32px; height: 32px; font-size: 1rem;">👥</span>
-                  <div>
-                    <div id="active-group-name" style="font-weight: 700; font-size: 0.95rem; color: #fff;">Select a group</div>
-                    <div id="active-group-meta" style="font-size: 0.75rem; color: var(--text-muted);">-</div>
-                  </div>
-                </div>
-                <div id="active-group-controls" style="display: none;">
-                  <button class="action-btn-sm" onclick="openGroupSettingsModal()">⚙️ Settings</button>
-                </div>
-              </div>
-
-              <div class="chat-messages-container" id="group-messages-container">
-                <div style="text-align: center; color: var(--text-muted); font-size: 0.85rem; margin: auto;">
-                  Select a group from the left or create a new one to start chatting!
-                </div>
-              </div>
-
-              <form class="chat-input-area" id="group-send-form" onsubmit="handleSendGroupMessage(event)" style="display: none;">
-                <textarea id="group-msg-input" class="chat-textarea" placeholder="Type your message... (Shift+Enter for newline)" rows="1" onkeydown="handleChatKeyDown(event)"></textarea>
-                <button type="submit" id="btn-group-send" class="btn-send">SEND</button>
-              </form>
-            </div>
-          </div>
-        </div>
-
-        <!-- Subtab: Direct Messages -->
-        <div id="subpane-dm" style="display: none;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-            <div style="font-size: 0.9rem; color: var(--text-muted);">One-to-one private messages with community members.</div>
-            <button class="btn-auth-nav" onclick="openNewDMModal()" style="font-size: 0.75rem; padding: 6px 12px;">✉️ NEW DM</button>
-          </div>
-
-          <div class="chat-layout">
-            <!-- Sidebar: DM Conversations List -->
-            <div class="chat-sidebar">
-              <div class="sidebar-header">
-                <span style="font-family: 'Silkscreen', monospace; font-size: 0.8rem; color: var(--cyan);">CONVERSATIONS</span>
-                <button class="btn-refresh-icon" onclick="loadDMConversations()">↻</button>
-              </div>
-              <div class="groups-list" id="dm-conversations-list">
-                <div style="padding: 16px; text-align: center; color: var(--text-muted); font-size: 0.8rem;">Loading conversations...</div>
-              </div>
-            </div>
-
-            <!-- Main: Active DM Window -->
-            <div class="chat-main">
-              <div class="chat-header" id="active-dm-header">
-                <div style="display: flex; align-items: center; gap: 10px;">
-                  <span id="active-dm-avatar" class="group-avatar" style="width: 32px; height: 32px; font-size: 1rem;">💬</span>
-                  <div>
-                    <div id="active-dm-name" style="font-weight: 700; font-size: 0.95rem; color: #fff;">Select a conversation</div>
-                    <div id="active-dm-meta" style="font-size: 0.75rem; color: var(--text-muted);">-</div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="chat-messages-container" id="dm-messages-container">
-                <div style="text-align: center; color: var(--text-muted); font-size: 0.85rem; margin: auto;">
-                  Select a member to chat privately.
-                </div>
-              </div>
-
-              <form class="chat-input-area" id="dm-send-form" onsubmit="handleSendDMMessage(event)" style="display: none;">
-                <textarea id="dm-msg-input" class="chat-textarea" placeholder="Type a direct message..." rows="1" onkeydown="handleDMKeyDown(event)"></textarea>
-                <button type="submit" id="btn-dm-send" class="btn-send">SEND</button>
-              </form>
-            </div>
-          </div>
+          <button class="btn-copy-small" onclick="copyText('node2.vyroxsmp.online:10011', 'Bedrock IP & Port')">COPY</button>
         </div>
       </div>
 
-      <!-- Tab Content: Admin Registered Members (Admin Only) -->
-      <div id="tab-pane-admin-members" style="display: none;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
-          <div class="section-title" style="margin-bottom: 0;">👥 Registered Members Management</div>
-          <div style="font-size: 0.82rem; color: var(--emerald); font-family: 'JetBrains Mono', monospace;" id="members-count-summary">
-            Total: 0 members
-          </div>
-        </div>
+      <div class="hero-cta-group">
+        <a href="#status" class="btn-cta btn-cta-primary">⚡ View Server Status</a>
+        <a href="#ranks" class="btn-cta btn-cta-secondary">💎 Explore Ranks</a>
+        <a href="#coins" class="btn-cta btn-cta-secondary">🪙 Coin Exchange</a>
+        <a href="https://discord.gg/J5P89mxXbc" target="_blank" class="btn-cta btn-cta-secondary" style="border-color: var(--purple); color: var(--purple);">💬 Join Discord</a>
+      </div>
+    </section>
 
-        <!-- Search, Filter & Sort Controls -->
-        <div class="table-controls">
-          <div class="table-search-box">
-            <input type="text" id="member-search-input" class="table-input" placeholder="Search by Unique ID or Minecraft Username..." oninput="debounceMemberSearch()">
-          </div>
-          <div class="filters-group">
-            <select id="member-role-filter" class="table-select" onchange="fetchAdminMembers(1)">
-              <option value="">All Roles</option>
-              <option value="ADMIN">Admin</option>
-              <option value="MODERATOR">Moderator</option>
-              <option value="MEMBER">Member</option>
-            </select>
-            <select id="member-status-filter" class="table-select" onchange="fetchAdminMembers(1)">
-              <option value="">All Statuses</option>
-              <option value="ACTIVE">Active</option>
-              <option value="SUSPENDED">Suspended</option>
-              <option value="BANNED">Banned</option>
-            </select>
-            <select id="member-sort-filter" class="table-select" onchange="fetchAdminMembers(1)">
-              <option value="created_at-desc">Registered: Newest First</option>
-              <option value="created_at-asc">Registered: Oldest First</option>
-              <option value="last_login_at-desc">Last Login: Recent</option>
-              <option value="id-asc">Unique ID: A to Z</option>
-            </select>
-            <button class="btn-auth-nav" onclick="fetchAdminMembers(1)" style="font-size: 0.75rem; padding: 6px 12px;">↻ REFRESH</button>
-          </div>
-        </div>
-
-        <!-- Table displaying registered members -->
-        <div class="member-table-wrap">
-          <table class="member-table">
-            <thead>
-              <tr>
-                <th>MEMBER / UNIQUE ID</th>
-                <th>MINECRAFT USER</th>
-                <th>ROLE</th>
-                <th>STATUS</th>
-                <th>PRESENCE</th>
-                <th>REGISTERED</th>
-                <th>LAST LOGIN</th>
-                <th>ACTIONS</th>
-              </tr>
-            </thead>
-            <tbody id="admin-members-tbody">
-              <tr>
-                <td colspan="8" style="text-align: center; padding: 24px; color: var(--text-muted);">
-                  Loading registered members...
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <!-- Pagination -->
-        <div class="pagination-bar">
-          <div id="pagination-info">Showing 0 of 0 members</div>
-          <div class="pagination-btns">
-            <button class="action-btn-sm" id="btn-page-prev" onclick="changeMemberPage(-1)" disabled>◀ Previous</button>
-            <span id="pagination-current-page" style="font-family: 'JetBrains Mono', monospace; padding: 4px 8px;">Page 1</span>
-            <button class="action-btn-sm" id="btn-page-next" onclick="changeMemberPage(1)" disabled>Next ▶</button>
-          </div>
+    <!-- 2. MINECRAFT SERVER STATUS (Requirement 3: Separate Java 10010 and Bedrock 10011, 2-Min Auto Refresh) -->
+    <section id="status" class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 6px;">
+        <div class="section-title">⚡ MINECRAFT SERVER STATUS</div>
+        <div style="font-size: 0.75rem; color: var(--emerald); font-family: 'JetBrains Mono', monospace;" id="auto-refresh-countdown">
+          Auto-refreshes every 2 minutes
         </div>
       </div>
-    </div>
-
-    <!-- 2. MINECRAFT JAVA AND BEDROCK SERVER SUPPORT SECTION -->
-    <div class="card">
-      <div class="section-title">⚡ SERVER STATUS (JAVA & BEDROCK)</div>
+      <p class="section-subtitle">
+        Real-time live status from our genuine Minecraft query systems. Java Edition and Bedrock Edition are tracked independently.
+      </p>
 
       <div class="server-dual-grid">
         <!-- Java Edition Card -->
@@ -1421,7 +1196,7 @@
             </div>
             <div class="server-stat-cell">
               <div class="server-stat-label">Server Version</div>
-              <div class="server-stat-val" id="java-version" style="font-size: 0.95rem; color: var(--cyan);">1.20.4+</div>
+              <div class="server-stat-val" id="java-version" style="font-size: 0.95rem; color: var(--cyan);">1.20+</div>
             </div>
           </div>
 
@@ -1454,7 +1229,7 @@
               <div style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase;">Bedrock Server Address</div>
               <div class="server-ip-text" id="bedrock-ip-text">node2.vyroxsmp.online:10011</div>
             </div>
-            <button class="btn-copy-small" onclick="copyText('node2.vyroxsmp.online:10011', 'Bedrock Server IP')">
+            <button class="btn-copy-small" onclick="copyText('node2.vyroxsmp.online:10011', 'Bedrock Server IP & Port')">
               📋 COPY IP
             </button>
           </div>
@@ -1484,433 +1259,440 @@
         </div>
       </div>
 
-      <!-- Server Connection Instructions -->
+      <!-- Server Connection Instructions Guide -->
       <div class="join-guide-box">
         <div class="join-guide-title">
-          <span>🎮</span> HOW TO CONNECT & JOIN THE TGZ LIFESTYLE COMMUNITY
+          <span>🎮</span> HOW TO CONNECT & JOIN TGZ LIFESTYLE
         </div>
         <div class="join-instructions-grid">
           <div class="instruction-card">
             <h4>☕ Java Edition (PC / Mac / Linux)</h4>
-            <p>1. Open Minecraft Java 1.20+<br>2. Select <strong>Multiplayer</strong> &rarr; <strong>Direct Connection</strong> or Add Server<br>3. Enter the server address below:</p>
+            <p>1. Open Minecraft Java 1.20+<br>2. Select <strong>Multiplayer</strong> &rarr; <strong>Direct Connection</strong> (or Add Server)<br>3. Enter server address:</p>
             <div class="instruction-code">
               <span>node2.vyroxsmp.online:10010</span>
-              <button class="btn-copy-small" style="padding: 2px 8px; font-size: 0.68rem;" onclick="copyText('node2.vyroxsmp.online:10010', 'Java Address')">COPY</button>
+              <button class="btn-copy-small" onclick="copyText('node2.vyroxsmp.online:10010', 'Java Address')">COPY</button>
             </div>
           </div>
           <div class="instruction-card">
-            <h4>📱 Bedrock Edition (Mobile / Console / Windows 10/11)</h4>
-            <p>1. Open Minecraft Bedrock &rarr; <strong>Play</strong> &rarr; <strong>Servers</strong><br>2. Click <strong>Add Server</strong><br>3. Enter Server Name: <strong>TGZ Lifestyle</strong><br>4. Enter Server Address & Port:</p>
+            <h4>📱 Bedrock Edition (Mobile / Console / Windows)</h4>
+            <p>1. Open Minecraft Bedrock &rarr; <strong>Play</strong> &rarr; <strong>Servers</strong><br>2. Click <strong>Add Server</strong><br>3. Server Name: <strong>TGZ Lifestyle</strong><br>4. Enter Address & Port:</p>
             <div class="instruction-code" style="margin-bottom: 6px;">
               <span>Address: node2.vyroxsmp.online</span>
-              <button class="btn-copy-small" style="padding: 2px 8px; font-size: 0.68rem;" onclick="copyText('node2.vyroxsmp.online', 'Bedrock Address')">COPY</button>
+              <button class="btn-copy-small" onclick="copyText('node2.vyroxsmp.online', 'Bedrock Address')">COPY</button>
             </div>
             <div class="instruction-code">
               <span>Port: 10011</span>
-              <button class="btn-copy-small" style="padding: 2px 8px; font-size: 0.68rem;" onclick="copyText('10011', 'Bedrock Port')">COPY</button>
+              <button class="btn-copy-small" onclick="copyText('10011', 'Bedrock Port')">COPY</button>
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- 3. LIFESTYLE STORE & COMMUNITY RANKS SECTION -->
-    <div class="card">
+    <!-- 3. STORE AND RANKS (Requirement 4: 5 Ranks Preserved with Exact Prices) -->
+    <section id="ranks" class="card">
       <div class="section-title">💎 VIP STORE & COMMUNITY RANKS</div>
-      <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 16px;">Support the TGZ Lifestyle community, unlock exclusive cosmetic badges, claim extra land blocks, and access vault storage.</p>
-      <div class="ranks-grid">
+      <p class="section-subtitle">
+        Support TGZ Lifestyle SMP, unlock custom prefixes, bonus claim blocks, vault storage (/pv), and crate keys. All purchases are handled securely via Discord tickets!
+      </p>
+
+      <div class="ranks-grid" id="ranks-container">
+        <!-- Titan (₹49) -->
         <div class="rank-card" style="border-color: rgba(16, 185, 129, 0.4);">
-          <span class="rank-badge" style="background: rgba(16, 185, 129, 0.15); color: var(--emerald);">STARTER</span>
-          <div class="rank-title" style="color: var(--emerald);">TITAN</div>
-          <div class="rank-price">₹29</div>
-          <ul class="perks-list">
-            <li>[Titan] Chat Prefix</li>
-            <li>+2,500 Claim Blocks</li>
-            <li>1x Common Key</li>
-            <li>Access to /hat</li>
-          </ul>
+          <div>
+            <span class="rank-badge" style="background: rgba(16, 185, 129, 0.15); color: var(--emerald); border: 1px solid var(--emerald);">STARTER</span>
+            <div class="rank-title" style="color: var(--emerald);">TITAN</div>
+            <div class="rank-price">₹49 <span>/ permanent</span></div>
+            <ul class="perks-list">
+              <li>[Titan] Chat Prefix</li>
+              <li>+2,500 Claim Blocks</li>
+              <li>1x Common Key</li>
+              <li>Access to /hat</li>
+            </ul>
+          </div>
+          <a href="https://discord.gg/J5P89mxXbc" target="_blank" class="btn-buy-rank">
+            🛒 BUY NOW (₹49)
+          </a>
         </div>
+
+        <!-- Wizard (₹59) -->
         <div class="rank-card" style="border-color: rgba(56, 189, 248, 0.4);">
-          <span class="rank-badge" style="background: rgba(56, 189, 248, 0.15); color: var(--cyan);">POPULAR</span>
-          <div class="rank-title" style="color: var(--cyan);">WIZARD</div>
-          <div class="rank-price">₹49</div>
-          <ul class="perks-list">
-            <li>[Wizard] Prefix & Role</li>
-            <li>+5,000 Claim Blocks</li>
-            <li>1x Monthly Key</li>
-            <li>Vault Storage (/pv 1)</li>
-          </ul>
+          <div>
+            <span class="rank-badge" style="background: rgba(56, 189, 248, 0.15); color: var(--cyan); border: 1px solid var(--cyan);">POPULAR</span>
+            <div class="rank-title" style="color: var(--cyan);">WIZARD</div>
+            <div class="rank-price">₹59 <span>/ permanent</span></div>
+            <ul class="perks-list">
+              <li>[Wizard] Prefix & Role</li>
+              <li>+5,000 Claim Blocks</li>
+              <li>1x Monthly Key</li>
+              <li>Vault Storage (/pv 1)</li>
+            </ul>
+          </div>
+          <a href="https://discord.gg/J5P89mxXbc" target="_blank" class="btn-buy-rank" style="border-color: var(--cyan); color: var(--cyan);">
+            🛒 BUY NOW (₹59)
+          </a>
         </div>
+
+        <!-- King (₹79) -->
         <div class="rank-card" style="border-color: rgba(255, 170, 0, 0.4);">
-          <span class="rank-badge" style="background: rgba(255, 170, 0, 0.15); color: var(--gold);">ROYAL</span>
-          <div class="rank-title" style="color: var(--gold);">KING</div>
-          <div class="rank-price">₹79</div>
-          <ul class="perks-list">
-            <li>[King] Prefix & Role</li>
-            <li>+8,000 Claim Blocks</li>
-            <li>2x Special Crate Keys</li>
-            <li>2x Vault Storage (/pv 1-2)</li>
-          </ul>
+          <div>
+            <span class="rank-badge" style="background: rgba(255, 170, 0, 0.15); color: var(--gold); border: 1px solid var(--gold);">ROYAL</span>
+            <div class="rank-title" style="color: var(--gold);">KING</div>
+            <div class="rank-price">₹79 <span>/ permanent</span></div>
+            <ul class="perks-list">
+              <li>[King] Prefix & Role</li>
+              <li>+8,000 Claim Blocks</li>
+              <li>2x Special Crate Keys</li>
+              <li>2x Vault Storage (/pv 1-2)</li>
+            </ul>
+          </div>
+          <a href="https://discord.gg/J5P89mxXbc" target="_blank" class="btn-buy-rank" style="border-color: var(--gold); color: var(--gold);">
+            🛒 BUY NOW (₹79)
+          </a>
         </div>
+
+        <!-- Static+ (₹89) -->
         <div class="rank-card" style="border-color: rgba(168, 85, 247, 0.4);">
-          <span class="rank-badge" style="background: rgba(168, 85, 247, 0.15); color: var(--purple);">ELITE</span>
-          <div class="rank-title" style="color: var(--purple);">STATIC+</div>
-          <div class="rank-price">₹119</div>
-          <ul class="perks-list">
-            <li>[Static+] Prefix & Role</li>
-            <li>+15,000 Claim Blocks</li>
-            <li>Priority Queue Access</li>
-            <li>3x Vault Storage (/pv 1-3)</li>
-          </ul>
+          <div>
+            <span class="rank-badge" style="background: rgba(168, 85, 247, 0.15); color: var(--purple); border: 1px solid var(--purple);">ELITE</span>
+            <div class="rank-title" style="color: var(--purple);">STATIC+</div>
+            <div class="rank-price">₹89 <span>/ permanent</span></div>
+            <ul class="perks-list">
+              <li>[Static+] Prefix & Role</li>
+              <li>+15,000 Claim Blocks</li>
+              <li>Priority Queue Access</li>
+              <li>3x Vault Storage (/pv 1-3)</li>
+            </ul>
+          </div>
+          <a href="https://discord.gg/J5P89mxXbc" target="_blank" class="btn-buy-rank" style="border-color: var(--purple); color: var(--purple);">
+            🛒 BUY NOW (₹89)
+          </a>
         </div>
+
+        <!-- Chaos (₹149) -->
         <div class="rank-card" style="border-color: rgba(239, 68, 68, 0.4);">
-          <span class="rank-badge" style="background: rgba(239, 68, 68, 0.15); color: var(--red);">SUPREME</span>
-          <div class="rank-title" style="color: var(--red);">CHAOS</div>
-          <div class="rank-price">₹149</div>
-          <ul class="perks-list">
-            <li>[Chaos] Prefix & Role</li>
-            <li>+25,000 Claim Blocks</li>
-            <li>5x Vault Storage (/pv 1-5)</li>
-            <li>Monthly Lifestyle Mystery Crate</li>
-          </ul>
+          <div>
+            <span class="rank-badge" style="background: rgba(239, 68, 68, 0.15); color: var(--red); border: 1px solid var(--red);">SUPREME</span>
+            <div class="rank-title" style="color: var(--red);">CHAOS</div>
+            <div class="rank-price">₹149 <span>/ permanent</span></div>
+            <ul class="perks-list">
+              <li>[Chaos] Prefix & Role</li>
+              <li>+25,000 Claim Blocks</li>
+              <li>5x Vault Storage (/pv 1-5)</li>
+              <li>Monthly Lifestyle Mystery Crate</li>
+            </ul>
+          </div>
+          <a href="https://discord.gg/J5P89mxXbc" target="_blank" class="btn-buy-rank" style="border-color: var(--red); color: var(--red);">
+            🛒 BUY NOW (₹149)
+          </a>
         </div>
       </div>
-    </div>
+
+      <!-- Verified Discord Ticket Purchase Info -->
+      <div class="store-ticket-info" id="store">
+        <div>
+          <div style="font-family: 'Silkscreen', monospace; font-size: 0.95rem; color: #fff; margin-bottom: 4px;">
+            🎟️ HOW STORE PURCHASES WORK
+          </div>
+          <div style="font-size: 0.85rem; color: var(--text-muted); max-width: 620px;">
+            To purchase a rank or custom items, click <strong>BUY NOW</strong> or open our Discord (<a href="https://discord.gg/J5P89mxXbc" target="_blank" style="color: var(--purple); text-decoration: underline;">discord.gg/J5P89mxXbc</a>). Create a ticket in the <strong>#tickets</strong> channel with your Minecraft username, and staff will activate your rank immediately upon confirmation.
+          </div>
+        </div>
+        <a href="https://discord.gg/J5P89mxXbc" target="_blank" class="btn-discord-nav">
+          OPEN DISCORD TICKET
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. COIN EXCHANGE PAGE (Requirement 5: ₹0.08 per coin, 25 min, 10,000 max, quick packs, dynamic price calculation) -->
+    <section id="coins" class="card">
+      <div class="section-title">🪙 COIN EXCHANGE</div>
+      <p class="section-subtitle">
+        Purchase server economy coins for claim expansion, player trading, and in-game shop items. Pricing: <strong>₹0.08 per coin</strong>.
+      </p>
+
+      <div class="coin-exchange-wrapper">
+        <!-- Coin Controls -->
+        <div class="coin-controls-card">
+          <div style="font-family: 'Silkscreen', monospace; font-size: 0.85rem; color: #fff; margin-bottom: 10px;">
+            ⚡ QUICK SELECT PACKAGES
+          </div>
+          <div class="coin-quick-packs">
+            <button type="button" class="btn-coin-pack" onclick="selectCoinPack(250)">
+              <span class="pack-coins">250 🪙</span>
+              <span class="pack-price">₹20.00</span>
+            </button>
+            <button type="button" class="btn-coin-pack active" onclick="selectCoinPack(500)">
+              <span class="pack-coins">500 🪙</span>
+              <span class="pack-price">₹40.00</span>
+            </button>
+            <button type="button" class="btn-coin-pack" onclick="selectCoinPack(1000)">
+              <span class="pack-coins">1,000 🪙</span>
+              <span class="pack-price">₹80.00</span>
+            </button>
+            <button type="button" class="btn-coin-pack" onclick="selectCoinPack(2500)">
+              <span class="pack-coins">2,500 🪙</span>
+              <span class="pack-price">₹200.00</span>
+            </button>
+            <button type="button" class="btn-coin-pack" onclick="selectCoinPack(5000)">
+              <span class="pack-coins">5,000 🪙</span>
+              <span class="pack-price">₹400.00</span>
+            </button>
+            <button type="button" class="btn-coin-pack" onclick="selectCoinPack(10000)">
+              <span class="pack-coins">10,000 🪙</span>
+              <span class="pack-price">₹800.00</span>
+            </button>
+          </div>
+
+          <!-- Custom Amount Selector -->
+          <div class="coin-input-group">
+            <label for="coin-amount-input">Custom Coin Amount (25 - 10,000)</label>
+            <div class="coin-stepper-wrap">
+              <button type="button" class="btn-stepper" onclick="stepCoins(-50)">-50</button>
+              <button type="button" class="btn-stepper" onclick="stepCoins(-25)">-25</button>
+              <input type="number" id="coin-amount-input" class="coin-input-field" value="500" min="25" max="10000" step="25" oninput="calculateCoinPrice()">
+              <button type="button" class="btn-stepper" onclick="stepCoins(25)">+25</button>
+              <button type="button" class="btn-stepper" onclick="stepCoins(50)">+50</button>
+            </div>
+            <div class="coin-rate-tag">
+              <span>Rate: ₹0.08 / coin</span>
+              <span>Min: 25 | Max: 10,000</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Purchase Summary Card -->
+        <div class="coin-summary-card">
+          <div>
+            <div style="font-family: 'Silkscreen', monospace; font-size: 0.95rem; color: var(--gold); margin-bottom: 12px;">
+              📋 PURCHASE SUMMARY
+            </div>
+            <div class="summary-row">
+              <span style="color: var(--text-muted);">Selected Quantity</span>
+              <span id="summary-coin-qty" style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #fff;">500 Coins</span>
+            </div>
+            <div class="summary-row">
+              <span style="color: var(--text-muted);">Rate per Coin</span>
+              <span style="font-family: 'JetBrains Mono', monospace; color: #fff;">₹0.08</span>
+            </div>
+            <div class="summary-row">
+              <span style="color: var(--text-muted);">Delivery Method</span>
+              <span style="font-family: 'JetBrains Mono', monospace; color: var(--emerald);">Direct In-Game / Ticket</span>
+            </div>
+            <div class="summary-row">
+              <span style="font-weight: 700; color: #fff;">TOTAL AMOUNT</span>
+              <span id="summary-total-price" class="summary-total">₹40.00</span>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; margin-top: 14px;">
+              🎟️ <strong>Discord Ticket Instructions:</strong> Click <strong>BUY COINS VIA TICKET</strong>, join our Discord at <a href="https://discord.gg/J5P89mxXbc" target="_blank" style="color: var(--purple);">discord.gg/J5P89mxXbc</a>, and open a ticket in <strong>#tickets</strong> with your Minecraft In-Game Name (IGN) and coin amount.
+            </div>
+            <div style="display: flex; gap: 8px; margin-top: 12px;">
+              <a href="https://discord.gg/J5P89mxXbc" target="_blank" class="btn-buy-coins">
+                BUY COINS VIA DISCORD TICKET
+              </a>
+              <button class="btn-copy-small" style="padding: 12px 14px; margin-top: 16px;" onclick="copyOrderDetails()">
+                📋 COPY DETAILS
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PLAYTIME REWARDS SECTION (Requirement 2: 5 Crate Keys) -->
+    <section id="rewards" class="card">
+      <div class="section-title">🎁 PLAYTIME CRATE REWARDS</div>
+      <p class="section-subtitle">
+        Earn crate keys simply by playing on the TGZ Lifestyle SMP server. Playtime is authoritatively tracked and crate rewards can be unlocked in-game.
+      </p>
+
+      <div class="rewards-grid" id="rewards-container">
+        <!-- 1. Common Crate -->
+        <div class="reward-crate-card">
+          <div class="crate-icon">📦</div>
+          <span class="crate-badge">TIER 1</span>
+          <div class="crate-name">Common Crate</div>
+          <div class="crate-desc">Basic enchantments, starter supplies, and survival materials to kickstart your journey.</div>
+          <div class="crate-req">Playtime Reward</div>
+        </div>
+
+        <!-- 2. Monthly Crate -->
+        <div class="reward-crate-card">
+          <div class="crate-icon">🎁</div>
+          <span class="crate-badge" style="color: var(--gold); border-color: var(--gold); background: rgba(255,170,0,0.1);">SEASONAL</span>
+          <div class="crate-name">Monthly Crate</div>
+          <div class="crate-desc">Exclusive seasonal cosmetics, vanity gear, and bonus supplies refreshed each month.</div>
+          <div class="crate-req">Monthly Reward</div>
+        </div>
+
+        <!-- 3. Special Crate -->
+        <div class="reward-crate-card">
+          <div class="crate-icon">⭐</div>
+          <span class="crate-badge" style="color: var(--emerald); border-color: var(--emerald); background: rgba(16,185,129,0.1);">SPECIAL</span>
+          <div class="crate-name">Special Crate</div>
+          <div class="crate-desc">Valuable heart fragments, land protection blocks, and unique lifestyle boosters.</div>
+          <div class="crate-req">Event Playtime</div>
+        </div>
+
+        <!-- 4. Arcane Crate -->
+        <div class="reward-crate-card">
+          <div class="crate-icon">🔮</div>
+          <span class="crate-badge" style="color: var(--purple); border-color: var(--purple); background: rgba(168,85,247,0.1);">MYTHIC</span>
+          <div class="crate-name">Arcane Crate</div>
+          <div class="crate-desc">Mystical custom enchantments, enchanted relics, and potent combat tools.</div>
+          <div class="crate-req">Veteran Playtime</div>
+        </div>
+
+        <!-- 5. Matrix Crate -->
+        <div class="reward-crate-card">
+          <div class="crate-icon">💠</div>
+          <span class="crate-badge" style="color: var(--red); border-color: var(--red); background: rgba(239,68,68,0.1);">LEGENDARY</span>
+          <div class="crate-name">Matrix Crate</div>
+          <div class="crate-desc">Supreme endgame Netherite gear, revive tokens, and maximum enchantment tiers.</div>
+          <div class="crate-req">Endgame Mastery</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. LEADERBOARD SECTION (Requirement 2: Real Stats from Telemetry / Plugin) -->
+    <section id="leaderboard" class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 6px;">
+        <div class="section-title">🏆 PLAYER LEADERBOARD</div>
+        <button class="btn-refresh-icon" onclick="fetchLeaderboard()">↻ Refresh Board</button>
+      </div>
+      <p class="section-subtitle">
+        Top ranking players across playtime, kills, hearts, and coins streamed live from authoritative Minecraft server telemetry.
+      </p>
+
+      <div class="leaderboard-filters">
+        <button class="btn-lb-filter active" id="lb-cat-playtime" onclick="setLeaderboardCategory('playtime')">⏱️ Playtime</button>
+        <button class="btn-lb-filter" id="lb-cat-kills" onclick="setLeaderboardCategory('kills')">⚔️ Kills</button>
+        <button class="btn-lb-filter" id="lb-cat-hearts" onclick="setLeaderboardCategory('hearts')">❤️ Hearts</button>
+        <button class="btn-lb-filter" id="lb-cat-coins" onclick="setLeaderboardCategory('coins')">🪙 Coins</button>
+      </div>
+
+      <div class="table-responsive">
+        <table class="lb-table">
+          <thead>
+            <tr>
+              <th style="width: 70px;">RANK</th>
+              <th>PLAYER</th>
+              <th id="lb-stat-head">PLAYTIME</th>
+              <th>KILLS / DEATHS</th>
+              <th>HEARTS</th>
+              <th>COINS</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-tbody">
+            <tr>
+              <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 24px;">
+                Loading live server leaderboard...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 7. PUBLIC ANNOUNCEMENTS SECTION (Requirement 6: Public Server Announcements Preserved) -->
+    <section id="announcements" class="card">
+      <div class="section-title">📢 SERVER ANNOUNCEMENTS</div>
+      <p class="section-subtitle">
+        Latest official news, server updates, maintenance notices, and events for the TGZ Lifestyle community.
+      </p>
+
+      <div class="announcements-grid" id="announcements-container">
+        <div style="text-align: center; color: var(--text-muted); padding: 24px;">
+          Loading announcements...
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. DISCORD & COMMUNITY SECTION -->
+    <section id="discord" class="discord-community-card">
+      <div>
+        <div style="font-family: 'Silkscreen', monospace; font-size: 1.15rem; color: #fff; margin-bottom: 6px;">
+          💬 JOIN OUR OFFICIAL DISCORD COMMUNITY
+        </div>
+        <p style="font-size: 0.88rem; color: var(--text-muted); max-width: 650px; line-height: 1.6;">
+          Connect with hundreds of fellow Minecraft players, trade items, find SMP teammates, get instant support in our #tickets channel, and participate in community giveaways.
+        </p>
+      </div>
+      <a href="https://discord.gg/J5P89mxXbc" target="_blank" class="btn-discord-nav" style="padding: 12px 24px; font-size: 0.9rem;">
+        JOIN DISCORD (J5P89mxXbc)
+      </a>
+    </section>
 
     <!-- FOOTER -->
     <footer>
-      TGZ Lifestyle SMP © 2026. Java Edition 10010 & Bedrock Edition 10011. Discord: discord.gg/J5P89mxXbc
+      <div style="margin-bottom: 8px;">
+        <strong style="color: #fff;">TGZ Lifestyle SMP</strong> • Public Minecraft Community Website
+      </div>
+      <div>
+        Java Address: <span style="font-family: 'JetBrains Mono', monospace; color: var(--emerald);">node2.vyroxsmp.online:10010</span> |
+        Bedrock Port: <span style="font-family: 'JetBrains Mono', monospace; color: var(--cyan);">10011</span> |
+        Discord: <a href="https://discord.gg/J5P89mxXbc" target="_blank" style="color: var(--purple); text-decoration: none;">discord.gg/J5P89mxXbc</a>
+      </div>
+      <div style="margin-top: 10px; font-size: 0.75rem; color: #64748B;">
+        No login or registration required. All server details, ranks, store prices, and statistics are publicly accessible.
+      </div>
     </footer>
+
   </div>
 
-  <!-- AUTHENTICATION MODAL -->
-  <div id="auth-modal" class="modal-overlay">
-    <div class="modal-box">
-      <div class="modal-header">
-        <div class="modal-title" id="auth-modal-title">MEMBER / STAFF LOGIN</div>
-        <button class="modal-close" onclick="closeAuthModal()">&times;</button>
-      </div>
+  <!-- TOAST FEEDBACK NOTIFICATION -->
+  <div id="toast" class="toast-msg">Copied to clipboard!</div>
 
-      <div id="auth-error-banner" class="alert-banner alert-danger"></div>
-      <div id="auth-success-banner" class="alert-banner alert-success"></div>
-
-      <!-- Login Form -->
-      <form id="login-form" onsubmit="handleLoginSubmit(event)">
-        <div class="form-group">
-          <label class="form-label">Unique ID</label>
-          <input type="text" id="login-id" class="form-input" placeholder="e.g. unique username / ID" required autocomplete="username">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Password</label>
-          <input type="password" id="login-pass" class="form-input" placeholder="Enter password" required autocomplete="current-password">
-        </div>
-        <button type="submit" id="btn-login-submit" class="btn-submit">SIGN IN</button>
-
-        <div class="toggle-auth-mode">
-          Need a member account? <span class="toggle-auth-link" onclick="switchAuthMode('signup')">Register here</span>
-        </div>
-      </form>
-
-      <!-- Signup Form -->
-      <form id="signup-form" style="display: none;" onsubmit="handleSignupSubmit(event)">
-        <div class="form-group">
-          <label class="form-label">Choose Unique ID (letters, numbers, underscores)</label>
-          <input type="text" id="signup-id" class="form-input" placeholder="e.g. lifestyle_builder" required>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Display Name</label>
-          <input type="text" id="signup-display" class="form-input" placeholder="e.g. Lifestyle Builder" required>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Password (min 8 characters)</label>
-          <input type="password" id="signup-pass" class="form-input" placeholder="Create password" required>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Confirm Password</label>
-          <input type="password" id="signup-pass-confirm" class="form-input" placeholder="Repeat password" required>
-        </div>
-        <button type="submit" id="btn-signup-submit" class="btn-submit">CREATE MEMBER ACCOUNT</button>
-
-        <div class="toggle-auth-mode">
-          Already registered? <span class="toggle-auth-link" onclick="switchAuthMode('login')">Sign in here</span>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- CHANGE PASSWORD MODAL -->
-  <div id="change-pass-modal" class="modal-overlay">
-    <div class="modal-box">
-      <div class="modal-header">
-        <div class="modal-title">UPDATE PASSWORD</div>
-        <button class="modal-close" onclick="closeChangePasswordModal()">&times;</button>
-      </div>
-      <div id="chg-error-banner" class="alert-banner alert-danger"></div>
-      <div id="chg-success-banner" class="alert-banner alert-success"></div>
-      <form onsubmit="handleChangePasswordSubmit(event)">
-        <div class="form-group">
-          <label class="form-label">Current Password</label>
-          <input type="password" id="chg-current-pass" class="form-input" placeholder="Enter current password" required autocomplete="current-password">
-        </div>
-        <div class="form-group">
-          <label class="form-label">New Password (min 8 characters)</label>
-          <input type="password" id="chg-new-pass" class="form-input" placeholder="New secure password" required autocomplete="new-password">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Confirm New Password</label>
-          <input type="password" id="chg-confirm-pass" class="form-input" placeholder="Confirm new password" required autocomplete="new-password">
-        </div>
-        <button type="submit" class="btn-submit">SET NEW PASSWORD</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- PASSWORD CHANGED CONFIRMATION POPUP MODAL -->
-  <div id="password-changed-confirm-modal" class="modal-overlay">
-    <div class="modal-box" style="max-width: 420px; text-align: center; border-color: var(--emerald);">
-      <div class="modal-header" style="justify-content: center; border-bottom: 1px solid var(--border-subtle); padding-bottom: 12px;">
-        <div class="modal-title" style="color: var(--emerald);">✅ PASSWORD CHANGED</div>
-      </div>
-      <p id="pwd-changed-confirm-text" style="color: var(--text-primary); font-size: 0.95rem; margin: 18px 0 22px; line-height: 1.55;">
-        Your password is successfully changed and saved in the database. Please log in again with your new password.
-      </p>
-      <button type="button" class="btn-submit" onclick="acknowledgePasswordChanged()">OK, SIGN IN</button>
-    </div>
-  </div>
-
-  <!-- ADMIN MEMBER DETAILS MODAL -->
-  <div id="member-details-modal" class="modal-overlay">
-    <div class="modal-box" style="max-width: 520px;">
-      <div class="modal-header">
-        <div class="modal-title">MEMBER PROFILE DETAILS</div>
-        <button class="modal-close" onclick="closeMemberDetailsModal()">&times;</button>
-      </div>
-      <div id="member-details-content">
-        <div style="text-align: center; color: var(--text-muted); padding: 20px;">Loading profile details...</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- CREATE GROUP MODAL -->
-  <div id="create-group-modal" class="modal-overlay">
-    <div class="modal-box" style="max-width: 500px;">
-      <div class="modal-header">
-        <div class="modal-title">CREATE GROUP CHAT</div>
-        <button class="modal-close" onclick="closeCreateGroupModal()">&times;</button>
-      </div>
-      <div id="create-group-err" class="alert-banner alert-danger"></div>
-      <form onsubmit="handleCreateGroupSubmit(event)">
-        <div class="form-group">
-          <label class="form-label">Group Name *</label>
-          <input type="text" id="grp-name-input" class="form-input" placeholder="e.g. Builders Guild, SMP Team Alpha" required maxlength="50">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Description (optional)</label>
-          <input type="text" id="grp-desc-input" class="form-input" placeholder="Short description of the group" maxlength="200">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Group Icon / Avatar</label>
-          <select id="grp-avatar-select" class="form-input" style="cursor: pointer;">
-            <option value="👥">👥 Community Group</option>
-            <option value="⚔️">⚔️ Warriors Guild</option>
-            <option value="🏰">🏰 Builders Empire</option>
-            <option value="💎">💎 Emerald Traders</option>
-            <option value="🌲">🌲 Forest Explorers</option>
-            <option value="⚡">⚡ Lightning Crew</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Invite Initial Members by Unique App ID</label>
-          <input type="text" id="grp-member-search" class="form-input" placeholder="Search members by unique ID..." oninput="filterGroupInviteMembers()">
-          <div id="grp-invite-candidates" style="max-height: 140px; overflow-y: auto; margin-top: 8px; border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px; background: #090A0E;">
-            <div style="font-size: 0.78rem; color: var(--text-muted); padding: 4px;">Type to search members or select below:</div>
-          </div>
-          <div id="grp-selected-chips" style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;"></div>
-        </div>
-        <button type="submit" id="btn-create-grp-submit" class="btn-submit">CREATE GROUP</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- GROUP SETTINGS / MANAGEMENT MODAL -->
-  <div id="group-settings-modal" class="modal-overlay">
-    <div class="modal-box" style="max-width: 520px;">
-      <div class="modal-header">
-        <div class="modal-title">GROUP SETTINGS & MEMBERS</div>
-        <button class="modal-close" onclick="closeGroupSettingsModal()">&times;</button>
-      </div>
-      <div id="grp-settings-content">
-        <div style="text-align: center; color: var(--text-muted); padding: 20px;">Loading group settings...</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- NEW DM MODAL -->
-  <div id="new-dm-modal" class="modal-overlay">
-    <div class="modal-box" style="max-width: 440px;">
-      <div class="modal-header">
-        <div class="modal-title">START DIRECT MESSAGE</div>
-        <button class="modal-close" onclick="closeNewDMModal()">&times;</button>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Search Member by Unique ID</label>
-        <input type="text" id="dm-search-member-input" class="form-input" placeholder="Type Unique ID or name..." oninput="searchDMMembers()">
-      </div>
-      <div id="dm-member-search-results" style="max-height: 200px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px;">
-        <div style="text-align: center; color: var(--text-muted); font-size: 0.8rem; padding: 12px;">Type to find registered members...</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- AUTOMATIC APPLICATION UPDATER TOAST -->
-  <div id="tgz-updater-toast" class="update-banner" style="display: none;">
-    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px;">
-      <div style="display: flex; align-items: center; gap: 8px;">
-        <span class="gem-logo" style="width: 18px; height: 18px;"></span>
-        <strong style="font-family: 'Silkscreen', monospace; font-size: 0.9rem; color: var(--emerald);">TGZ Update Available</strong>
-      </div>
-      <span id="update-badge" class="admin-badge" style="background: rgba(16, 185, 129, 0.2); border-color: var(--emerald); color: var(--emerald); font-size: 0.75rem;">NEW</span>
-    </div>
-    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px; line-height: 1.4;">
-      A new version of TGZ (<span id="update-target-version" style="color: #fff; font-weight: bold;">v1.1.0</span>) is ready. Update now to get the latest improvements.
-    </p>
-    <div style="display: flex; gap: 10px; justify-content: flex-end;">
-      <button class="btn-auth-nav" style="font-size: 0.8rem; padding: 5px 12px; background: rgba(255,255,255,0.08); border-color: var(--card-border); color: var(--text-muted);" onclick="dismissApplicationUpdate()">Later</button>
-      <button class="btn-auth-nav" style="font-size: 0.8rem; padding: 5px 14px; background: var(--emerald); color: #000; font-weight: bold; border-color: var(--emerald);" onclick="applyApplicationUpdate()">Update Now</button>
-    </div>
-  </div>
-
+  <!-- PUBLIC JAVASCRIPT LOGIC (NO AUTHENTICATION, NO SESSIONS, NO LOGIN REDIRECTS) -->
   <script>
-    let currentUser = null;
-    let activeSessionToken = null;
-    let currentAdminPage = 1;
-    let currentAdminLimit = 15;
-    let memberSearchTimeout = null;
-    let activeGroupId = null;
-    let activeDMUserId = null;
-    let selectedInviteUserIds = new Set();
-    let availableInviteUsers = [];
+    let currentLbCategory = 'playtime';
+    let autoRefreshTimer = null;
+    let nextRefreshSeconds = 120;
+    let countdownInterval = null;
 
-    // Copy helper
-    function copyText(text, label) {
-      navigator.clipboard.writeText(text).then(() => {
-        alert((label || 'Text') + ' copied to clipboard: ' + text);
-      }).catch(err => {
-        prompt('Copy to clipboard:', text);
-      });
+    // Toast helper
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.innerText = msg;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2500);
     }
 
-    function clearPersistedAuthStorage() {
-      try {
-        localStorage.removeItem('tgz_session_token');
-        localStorage.removeItem('tgz_user');
-        localStorage.removeItem('tgz_user_id');
-      } catch (e) {}
-    }
-
-    // Modal controls
-    function openLoginModal() {
-      const loginIdInput = document.getElementById('login-id');
-      const loginPassInput = document.getElementById('login-pass');
-      if (loginPassInput) loginPassInput.value = '';
-      if (loginIdInput && !currentUser) {
-        loginIdInput.value = '';
-      }
-      document.getElementById('auth-modal').style.display = 'flex';
-      switchAuthMode('login');
-    }
-    function closeAuthModal() {
-      document.getElementById('auth-modal').style.display = 'none';
-      document.getElementById('auth-error-banner').style.display = 'none';
-      document.getElementById('auth-success-banner').style.display = 'none';
-    }
-    function openChangePasswordModal() {
-      if (!currentUser || !activeSessionToken) {
-        openLoginModal();
-        return;
-      }
-      document.getElementById('chg-current-pass').value = '';
-      document.getElementById('chg-new-pass').value = '';
-      document.getElementById('chg-confirm-pass').value = '';
-      document.getElementById('chg-error-banner').style.display = 'none';
-      document.getElementById('chg-success-banner').style.display = 'none';
-      document.getElementById('change-pass-modal').style.display = 'flex';
-    }
-    function closeChangePasswordModal() {
-      document.getElementById('change-pass-modal').style.display = 'none';
-      document.getElementById('chg-error-banner').style.display = 'none';
-      document.getElementById('chg-success-banner').style.display = 'none';
-    }
-    function openCreateGroupModal() {
-      selectedInviteUserIds.clear();
-      renderSelectedInviteChips();
-      document.getElementById('grp-name-input').value = '';
-      document.getElementById('grp-desc-input').value = '';
-      document.getElementById('create-group-err').style.display = 'none';
-      document.getElementById('create-group-modal').style.display = 'flex';
-      fetchInviteCandidateUsers();
-    }
-    function closeCreateGroupModal() {
-      document.getElementById('create-group-modal').style.display = 'none';
-    }
-    function closeMemberDetailsModal() {
-      document.getElementById('member-details-modal').style.display = 'none';
-    }
-    function closeGroupSettingsModal() {
-      document.getElementById('group-settings-modal').style.display = 'none';
-    }
-    function openNewDMModal() {
-      document.getElementById('new-dm-modal').style.display = 'flex';
-      searchDMMembers();
-    }
-    function closeNewDMModal() {
-      document.getElementById('new-dm-modal').style.display = 'none';
-    }
-
-    function switchAuthMode(mode) {
-      document.getElementById('auth-error-banner').style.display = 'none';
-      document.getElementById('auth-success-banner').style.display = 'none';
-      if (mode === 'signup') {
-        document.getElementById('auth-modal-title').innerText = 'MEMBER REGISTRATION';
-        document.getElementById('login-form').style.display = 'none';
-        document.getElementById('signup-form').style.display = 'block';
+    // Copy text with toast feedback
+    function copyText(text, label = 'Text') {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(`Copied ${label} to clipboard!`);
+        }).catch(() => fallbackCopy(text, label));
       } else {
-        document.getElementById('auth-modal-title').innerText = 'MEMBER / STAFF LOGIN';
-        document.getElementById('signup-form').style.display = 'none';
-        document.getElementById('login-form').style.display = 'block';
+        fallbackCopy(text, label);
       }
     }
 
-    // Tab Switcher inside Dashboard
-    function switchDashboardTab(tabId) {
-      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-      const activeBtn = document.getElementById('tab-btn-' + tabId);
-      if (activeBtn) activeBtn.classList.add('active');
-
-      document.getElementById('tab-pane-overview').style.display = (tabId === 'overview') ? 'block' : 'none';
-      document.getElementById('tab-pane-messages').style.display = (tabId === 'messages') ? 'block' : 'none';
-      const adminPane = document.getElementById('tab-pane-admin-members');
-      if (adminPane) adminPane.style.display = (tabId === 'admin-members') ? 'block' : 'none';
-
-      if (tabId === 'admin-members') {
-        fetchAdminMembers(1);
-      } else if (tabId === 'messages') {
-        loadUserGroups();
-        loadDMConversations();
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Copied ${label}!`);
+      } catch (e) {
+        showToast(`Selected ${label}`);
       }
+      document.body.removeChild(ta);
     }
 
-    function switchMessageSubtab(subtab) {
-      document.getElementById('msg-subtab-groups').classList.toggle('active', subtab === 'groups');
-      document.getElementById('msg-subtab-dm').classList.toggle('active', subtab === 'dm');
-      document.getElementById('subpane-groups').style.display = (subtab === 'groups') ? 'block' : 'none';
-      document.getElementById('subpane-dm').style.display = (subtab === 'dm') ? 'block' : 'none';
-    }
-
-    // 1. MINECRAFT STATUS QUERIES (Separate Java and Bedrock)
+    // 1. MINECRAFT SERVER STATUS (Genuine Queries for Java 10010 & Bedrock 10011)
     async function fetchJavaStatus() {
       const badge = document.getElementById('java-status-badge');
       const countEl = document.getElementById('java-player-count');
+      const versionEl = document.getElementById('java-version');
       const playersEl = document.getElementById('java-players-container');
       const timeEl = document.getElementById('java-last-updated');
 
@@ -1921,17 +1703,18 @@
         const nowStr = new Date().toLocaleTimeString();
         timeEl.innerText = 'Updated: ' + nowStr;
 
-        if (data.online) {
+        if (data.online || data.isOnline) {
           badge.className = 'server-badge badge-online';
           badge.innerHTML = '<span class="pulse-dot"></span> ONLINE';
-          const pOnline = (data.players && typeof data.players.online === 'number') ? data.players.online : 0;
-          const pMax = (data.players && typeof data.players.max === 'number') ? data.players.max : 200;
+          const pOnline = typeof data.onlinePlayers === 'number' ? data.onlinePlayers : (data.players?.online || 0);
+          const pMax = typeof data.maxPlayers === 'number' ? data.maxPlayers : (data.players?.max || 200);
           countEl.innerText = `${pOnline} / ${pMax}`;
+          if (data.version) versionEl.innerText = data.version;
 
-          if (data.players && Array.isArray(data.players.list) && data.players.list.length > 0) {
-            playersEl.innerHTML = data.players.list.map(p => {
-              const name = typeof p === 'string' ? p : (p.name || 'Player');
-              return `<span class="player-chip">● ${name}</span>`;
+          if (Array.isArray(data.players) && data.players.length > 0) {
+            playersEl.innerHTML = data.players.map(p => {
+              const name = typeof p === 'string' ? p : (p.username || p.name || 'Player');
+              return `<span class="player-chip">● ${escapeHtml(name)}</span>`;
             }).join('');
           } else if (pOnline > 0) {
             playersEl.innerHTML = `<span style="font-size: 0.75rem; color: var(--emerald);">${pOnline} player(s) exploring TGZ Lifestyle</span>`;
@@ -1942,12 +1725,13 @@
           badge.className = 'server-badge badge-offline';
           badge.innerHTML = '<span class="pulse-dot-red"></span> OFFLINE';
           countEl.innerText = '0 / 200';
-          playersEl.innerHTML = `<span style="font-size: 0.75rem; color: var(--red);">Server unreachable or restarting</span>`;
+          playersEl.innerHTML = `<span style="font-size: 0.75rem; color: var(--red);">Server unreachable or in restart</span>`;
         }
       } catch (err) {
         badge.className = 'server-badge badge-offline';
-        badge.innerHTML = '<span class="pulse-dot-red"></span> ERROR';
+        badge.innerHTML = '<span class="pulse-dot-red"></span> OFFLINE';
         countEl.innerText = '- / -';
+        playersEl.innerHTML = `<span style="font-size: 0.75rem; color: var(--text-muted);">Query timeout</span>`;
       }
     }
 
@@ -1964,20 +1748,20 @@
         const nowStr = new Date().toLocaleTimeString();
         timeEl.innerText = 'Updated: ' + nowStr;
 
-        if (data.online) {
+        if (data.online || data.isOnline) {
           badge.className = 'server-badge badge-online';
           badge.innerHTML = '<span class="pulse-dot"></span> ONLINE';
-          const pOnline = (data.players && typeof data.players.online === 'number') ? data.players.online : 0;
-          const pMax = (data.players && typeof data.players.max === 'number') ? data.players.max : 200;
+          const pOnline = typeof data.onlinePlayers === 'number' ? data.onlinePlayers : (data.players?.online || 0);
+          const pMax = typeof data.maxPlayers === 'number' ? data.maxPlayers : (data.players?.max || 200);
           countEl.innerText = `${pOnline} / ${pMax}`;
 
-          if (data.players && Array.isArray(data.players.list) && data.players.list.length > 0) {
-            playersEl.innerHTML = data.players.list.map(p => {
-              const name = typeof p === 'string' ? p : (p.name || 'Player');
-              return `<span class="player-chip">● ${name}</span>`;
+          if (Array.isArray(data.players) && data.players.length > 0) {
+            playersEl.innerHTML = data.players.map(p => {
+              const name = typeof p === 'string' ? p : (p.username || p.name || 'Player');
+              return `<span class="player-chip">● ${escapeHtml(name)}</span>`;
             }).join('');
           } else {
-            playersEl.innerHTML = `<span style="font-size: 0.75rem; color: var(--emerald);">Bedrock RakNet gateway ready</span>`;
+            playersEl.innerHTML = `<span style="font-size: 0.75rem; color: var(--emerald);">Bedrock RakNet gateway ready on port 10011</span>`;
           }
         } else {
           badge.className = 'server-badge badge-offline';
@@ -1987,1403 +1771,251 @@
         }
       } catch (err) {
         badge.className = 'server-badge badge-offline';
-        badge.innerHTML = '<span class="pulse-dot-red"></span> ERROR';
+        badge.innerHTML = '<span class="pulse-dot-red"></span> OFFLINE';
         countEl.innerText = '- / -';
+        playersEl.innerHTML = `<span style="font-size: 0.75rem; color: var(--text-muted);">Query timeout</span>`;
       }
     }
 
-    // 2. AUTHENTICATION HANDLERS
-    async function handleLoginSubmit(event) {
-      event.preventDefault();
-      const errBox = document.getElementById('auth-error-banner');
-      const succBox = document.getElementById('auth-success-banner');
-      const submitBtn = document.getElementById('btn-login-submit');
+    // 2-Minute Automatic Refresh System (Requirement 3)
+    function startAutoRefreshTimer() {
+      if (autoRefreshTimer) clearInterval(autoRefreshTimer);
+      if (countdownInterval) clearInterval(countdownInterval);
 
-      errBox.style.display = 'none';
-      succBox.style.display = 'none';
-      submitBtn.disabled = true;
-      submitBtn.innerText = 'SIGNING IN...';
+      nextRefreshSeconds = 120;
+      updateCountdownDisplay();
 
-      const id = document.getElementById('login-id').value.trim();
-      const password = document.getElementById('login-pass').value;
-
-      try {
-        const res = await fetch('/api/auth/login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          credentials: 'include',
-          body: JSON.stringify({ id, password })
-        });
-        const data = await res.json();
-
-        if (res.ok && data.success) {
-          activeSessionToken = data.sessionToken || null;
-          // Load full profile and dashboard data before entering the app
-          const headers = activeSessionToken ? { 'Authorization': `Bearer ${activeSessionToken}` } : {};
-          const [meRes, dashRes] = await Promise.all([
-            fetch('/api/auth/me', { headers, credentials: 'include' }),
-            fetch('/api/dashboard/summary', { headers, credentials: 'include' })
-          ]);
-          if (!meRes.ok || !dashRes.ok) {
-            activeSessionToken = null;
-            currentUser = null;
-            errBox.innerText = 'Login verified, but failed to load profile or dashboard data. Please retry.';
-            errBox.style.display = 'block';
-            return;
-          }
-          const meData = await meRes.json();
-          const verifiedUser = (meData && meData.user) ? meData.user : data.user;
-          currentUser = verifiedUser;
-          document.getElementById('login-pass').value = '';
-          succBox.innerText = 'Login successful! Welcome, ' + verifiedUser.displayName;
-          succBox.style.display = 'block';
-          setTimeout(() => {
-            closeAuthModal();
-            updateUIAfterLogin(verifiedUser);
-          }, 400);
-        } else {
-          errBox.innerText = (data.error || 'Login failed') + (data.code ? ` [${data.code}]` : '');
-          errBox.style.display = 'block';
+      countdownInterval = setInterval(() => {
+        nextRefreshSeconds--;
+        if (nextRefreshSeconds <= 0) {
+          nextRefreshSeconds = 120;
+          fetchJavaStatus();
+          fetchBedrockStatus();
         }
-      } catch (err) {
-        errBox.innerText = 'Network error: ' + err.message;
-        errBox.style.display = 'block';
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.innerText = 'SIGN IN';
+        updateCountdownDisplay();
+      }, 1000);
+    }
+
+    function updateCountdownDisplay() {
+      const el = document.getElementById('auto-refresh-countdown');
+      if (el) {
+        const m = Math.floor(nextRefreshSeconds / 60);
+        const s = nextRefreshSeconds % 60;
+        const timeStr = `${m}:${s < 10 ? '0' : ''}${s}`;
+        el.innerText = `Auto-refresh in ${timeStr} (2m cycle)`;
       }
     }
 
-    async function handleSignupSubmit(event) {
-      event.preventDefault();
-      const errBox = document.getElementById('auth-error-banner');
-      const succBox = document.getElementById('auth-success-banner');
-      const submitBtn = document.getElementById('btn-signup-submit');
+    // 2. COIN EXCHANGE CALCULATOR (Requirement 5: ₹0.08 / coin, Min 25, Max 10,000)
+    const COIN_PRICE_RATE = 0.08;
+    const MIN_COINS = 25;
+    const MAX_COINS = 10000;
 
-      errBox.style.display = 'none';
-      succBox.style.display = 'none';
+    function selectCoinPack(amount) {
+      document.querySelectorAll('.btn-coin-pack').forEach(btn => btn.classList.remove('active'));
+      const activeBtn = Array.from(document.querySelectorAll('.btn-coin-pack')).find(btn => btn.innerText.includes(amount.toLocaleString()));
+      if (activeBtn) activeBtn.classList.add('active');
 
-      const id = document.getElementById('signup-id').value.trim();
-      const displayName = document.getElementById('signup-display').value.trim();
-      const password = document.getElementById('signup-pass').value;
-      const confirmPassword = document.getElementById('signup-pass-confirm').value;
+      const input = document.getElementById('coin-amount-input');
+      input.value = amount;
+      calculateCoinPrice();
+    }
 
-      if (password !== confirmPassword) {
-        errBox.innerText = 'Passwords do not match.';
-        errBox.style.display = 'block';
-        return;
-      }
+    function stepCoins(step) {
+      const input = document.getElementById('coin-amount-input');
+      let val = parseInt(input.value, 10) || 500;
+      val += step;
+      if (val < MIN_COINS) val = MIN_COINS;
+      if (val > MAX_COINS) val = MAX_COINS;
+      input.value = val;
+      calculateCoinPrice();
+    }
 
-      submitBtn.disabled = true;
-      submitBtn.innerText = 'REGISTERING...';
+    function calculateCoinPrice() {
+      const input = document.getElementById('coin-amount-input');
+      let val = parseInt(input.value, 10);
+      if (isNaN(val) || val < 0) val = 0;
 
+      // Update package buttons active state
+      document.querySelectorAll('.btn-coin-pack').forEach(btn => btn.classList.remove('active'));
+      const matchingBtn = Array.from(document.querySelectorAll('.btn-coin-pack')).find(btn => btn.innerText.includes(val.toLocaleString()));
+      if (matchingBtn) matchingBtn.classList.add('active');
+
+      const totalPrice = (val * COIN_PRICE_RATE).toFixed(2);
+      document.getElementById('summary-coin-qty').innerText = `${val.toLocaleString()} Coins`;
+      document.getElementById('summary-total-price').innerText = `₹${totalPrice}`;
+    }
+
+    function copyOrderDetails() {
+      const input = document.getElementById('coin-amount-input');
+      const val = parseInt(input.value, 10) || 500;
+      const totalPrice = (val * COIN_PRICE_RATE).toFixed(2);
+      const text = `TGZ Coin Order: ${val.toLocaleString()} Coins for ₹${totalPrice} (Discord: https://discord.gg/J5P89mxXbc)`;
+      copyText(text, 'Coin Order Summary');
+    }
+
+    // 3. LEADERBOARD (Category Filter & Live Telemetry)
+    async function setLeaderboardCategory(cat) {
+      currentLbCategory = cat;
+      document.querySelectorAll('.btn-lb-filter').forEach(btn => btn.classList.remove('active'));
+      const targetBtn = document.getElementById(`lb-cat-${cat}`);
+      if (targetBtn) targetBtn.classList.add('active');
+
+      const statHead = document.getElementById('lb-stat-head');
+      if (cat === 'playtime') statHead.innerText = 'PLAYTIME';
+      if (cat === 'kills') statHead.innerText = 'KILLS';
+      if (cat === 'hearts') statHead.innerText = 'HEARTS';
+      if (cat === 'coins') statHead.innerText = 'COINS';
+
+      await fetchLeaderboard();
+    }
+
+    async function fetchLeaderboard() {
+      const tbody = document.getElementById('leaderboard-tbody');
       try {
-        const res = await fetch('/api/auth/signup', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          credentials: 'include',
-          body: JSON.stringify({ id, displayName, password, confirmPassword })
-        });
+        const res = await fetch(`/api/leaderboard?category=${currentLbCategory}`);
         const data = await res.json();
+        const players = data.leaderboard || [];
 
-        if (res.ok && data.success) {
-          currentUser = data.user;
-          activeSessionToken = data.sessionToken || null;
-          succBox.innerText = 'Registration successful! Welcome to TGZ Lifestyle, ' + data.user.displayName;
-          succBox.style.display = 'block';
-          setTimeout(() => {
-            closeAuthModal();
-            updateUIAfterLogin(data.user);
-          }, 800);
-        } else {
-          errBox.innerText = data.error || 'Registration failed.';
-          errBox.style.display = 'block';
-        }
-      } catch (err) {
-        errBox.innerText = 'Network connection error: ' + err.message;
-        errBox.style.display = 'block';
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.innerText = 'CREATE MEMBER ACCOUNT';
-      }
-    }
-
-    function acknowledgePasswordChanged() {
-      document.getElementById('password-changed-confirm-modal').style.display = 'none';
-      performLogout();
-    }
-
-    async function handleChangePasswordSubmit(event) {
-      event.preventDefault();
-      const errBox = document.getElementById('chg-error-banner');
-      const succBox = document.getElementById('chg-success-banner');
-      errBox.style.display = 'none';
-      succBox.style.display = 'none';
-
-      const currentPassword = document.getElementById('chg-current-pass').value;
-      const newPassword = document.getElementById('chg-new-pass').value;
-      const confirmNewPassword = document.getElementById('chg-confirm-pass').value;
-      const token = activeSessionToken;
-
-      if (!token) {
-        errBox.innerText = 'Authentication required. Please log in first.';
-        errBox.style.display = 'block';
-        return;
-      }
-
-      const headers = {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`
-      };
-
-      try {
-        const res = await fetch('/api/auth/change-password', {
-          method: 'POST',
-          headers,
-          credentials: 'include',
-          body: JSON.stringify({ currentPassword, newPassword, confirmNewPassword })
-        });
-        const data = await res.json();
-        if (res.ok && data.success) {
-          document.getElementById('chg-current-pass').value = '';
-          document.getElementById('chg-new-pass').value = '';
-          document.getElementById('chg-confirm-pass').value = '';
-          document.getElementById('password-change-warning').style.display = 'none';
-          const confirmTextEl = document.getElementById('pwd-changed-confirm-text');
-          if (confirmTextEl) {
-            confirmTextEl.innerText = 'Your password is successfully changed and saved in the database. Please log in again with your new password.';
-          }
-          closeChangePasswordModal();
-          document.getElementById('password-changed-confirm-modal').style.display = 'flex';
-        } else {
-          errBox.innerText = data.error || 'Failed to update password.';
-          errBox.style.display = 'block';
-        }
-      } catch (e) {
-        errBox.innerText = 'Network error: ' + e.message;
-        errBox.style.display = 'block';
-      }
-    }
-
-    async function performLogout() {
-      try {
-        const token = activeSessionToken;
-        const headers = token ? { 'Authorization': `Bearer ${token}` } : {};
-        await fetch('/api/auth/logout', { method: 'POST', headers, credentials: 'include' });
-      } catch (e) {}
-      activeSessionToken = null;
-      currentUser = null;
-      clearPersistedAuthStorage();
-      try { sessionStorage.clear(); } catch (e) {}
-      document.getElementById('user-dashboard-card').style.display = 'none';
-      document.getElementById('tab-btn-admin-members').style.display = 'none';
-      const adminTbody = document.getElementById('admin-members-tbody');
-      if (adminTbody) adminTbody.innerHTML = '';
-      document.getElementById('auth-buttons-container').innerHTML = `
-        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-          <button class="btn-auth-nav" style="border-color: var(--emerald); color: var(--emerald); background: rgba(32, 229, 138, 0.12); cursor: pointer;" onclick="openChangePasswordModal()">🔑 CHANGE PASSWORD</button>
-          <button class="btn-auth-nav" onclick="openLoginModal()">👤 SIGN IN</button>
-        </div>
-      `;
-      try {
-        history.replaceState({ authenticated: false }, '', window.location.pathname);
-      } catch (e) {}
-      openLoginModal();
-    }
-
-    function getAuthHeaders(extra = {}) {
-      const token = activeSessionToken;
-      const h = { ...extra };
-      if (token) h['Authorization'] = `Bearer ${token}`;
-      return h;
-    }
-
-    async function apiFetch(url, options = {}) {
-      const opts = { ...options, credentials: 'include' };
-      opts.headers = getAuthHeaders(options.headers || {});
-      return fetch(url, opts);
-    }
-
-    function updateUIAfterLogin(user) {
-      currentUser = user;
-
-      document.getElementById('dash-display-name').innerText = user.displayName || user.id;
-      document.getElementById('dash-user-id').innerText = user.id;
-      document.getElementById('dash-status-text').innerText = user.status || 'ACTIVE';
-
-      // Update diagnostic fields (Requirement 5)
-      const elAccId = document.getElementById('diag-auth-account-id');
-      if (elAccId) elAccId.innerText = '@' + user.id;
-      const elRole = document.getElementById('diag-auth-account-role');
-      if (elRole) elRole.innerText = user.role;
-      const elRestore = document.getElementById('diag-auth-session-restore');
-      if (elRestore) elRestore.innerText = 'Active (Validated & Restored)';
-      const elProf = document.getElementById('diag-auth-profile-status');
-      if (elProf) elProf.innerText = 'Loaded (' + (user.displayName || user.id) + ')';
-      const elPwd = document.getElementById('diag-auth-pwd-status');
-      if (elPwd) {
-        const isMust = (user.mustChangePassword === 1 || user.mustChangePassword === '1' || user.mustChangePassword === true);
-        elPwd.innerText = isMust ? 'Bootstrap Credentials (Action Required)' : 'Saved Permanently (Salted PBKDF2 Hash)';
-        elPwd.className = isMust ? 'diag-val-warn' : 'diag-val-ok';
-      }
-
-      const badge = document.getElementById('dash-role-badge');
-      badge.innerText = user.role;
-      if (user.role === 'ADMIN') {
-        badge.style.borderColor = 'var(--emerald)';
-        badge.style.color = 'var(--emerald)';
-        badge.style.background = 'rgba(16, 185, 129, 0.2)';
-        document.getElementById('tab-btn-admin-members').style.display = 'inline-flex';
-        // Automatically fetch registered members for admin overview
-        fetchAdminMembers(1);
-      } else if (user.role === 'MODERATOR') {
-        badge.style.borderColor = 'var(--cyan)';
-        badge.style.color = 'var(--cyan)';
-        badge.style.background = 'rgba(56, 189, 248, 0.2)';
-        document.getElementById('tab-btn-admin-members').style.display = 'none';
-      } else {
-        badge.style.borderColor = 'var(--silver)';
-        badge.style.color = 'var(--silver)';
-        badge.style.background = 'rgba(156, 163, 175, 0.2)';
-        document.getElementById('tab-btn-admin-members').style.display = 'none';
-      }
-
-      const isReqChange = (user.mustChangePassword === 1 || user.mustChangePassword === '1' || user.mustChangePassword === true);
-      if (isReqChange) {
-        document.getElementById('password-change-warning').style.display = 'block';
-      } else {
-        document.getElementById('password-change-warning').style.display = 'none';
-      }
-
-      document.getElementById('user-dashboard-card').style.display = 'block';
-      document.getElementById('auth-buttons-container').innerHTML = `
-        <span style="font-size: 0.85rem; color: var(--emerald); font-family: 'Silkscreen', monospace;">● ${user.id}</span>
-        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-          <button class="btn-auth-nav" style="border-color: var(--emerald); color: var(--emerald); background: rgba(32, 229, 138, 0.12); cursor: pointer; padding: 6px 12px; border-radius: 6px; font-weight: 600; font-size: 0.85rem;" onclick="openChangePasswordModal()">🔑 CHANGE PASSWORD</button>
-          <button class="btn-auth-nav btn-logout" onclick="performLogout()">LOGOUT</button>
-        </div>
-      `;
-
-      loadDiagnostics();
-    }
-
-    let isRestoringSession = false;
-
-    // Persistent login session restoration
-    async function restoreActiveSession() {
-      if (isRestoringSession) return;
-      isRestoringSession = true;
-
-      try {
-        const res = await fetch('/api/auth/me', { credentials: 'include' });
-        if (res.ok) {
-          const data = await res.json();
-          if (data && data.user) {
-            // Load dashboard summary before declaring authenticated UI
-            const dashRes = await fetch('/api/dashboard/summary', { credentials: 'include' });
-            if (dashRes.ok) {
-              const errEl = document.getElementById('dash-load-error-alert');
-              if (errEl) errEl.remove();
-              updateUIAfterLogin(data.user);
-            } else {
-              currentUser = data.user;
-              updateUIAfterLogin(data.user);
-              const overviewPane = document.getElementById('tab-pane-overview');
-              if (overviewPane && !document.getElementById('dash-load-error-alert')) {
-                overviewPane.insertAdjacentHTML('afterbegin', `
-                  <div id="dash-load-error-alert" style="background: rgba(239, 68, 68, 0.15); border: 1px solid var(--red); color: var(--red); padding: 12px; border-radius: 8px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;">
-                    <span>⚠️ Failed to load live dashboard telemetry.</span>
-                    <button class="btn-auth-nav" style="font-size: 0.75rem; padding: 4px 8px; background: var(--red); color: #fff;" onclick="restoreActiveSession()">Retry</button>
-                  </div>
-                `);
-              }
-            }
-          }
-        } else if (res.status === 401) {
-          currentUser = null;
-          activeSessionToken = null;
-          document.getElementById('user-dashboard-card').style.display = 'none';
-          document.getElementById('tab-btn-admin-members').style.display = 'none';
-          document.getElementById('auth-buttons-container').innerHTML = `
-            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-              <button class="btn-auth-nav" style="border-color: var(--emerald); color: var(--emerald); background: rgba(32, 229, 138, 0.12); cursor: pointer;" onclick="openChangePasswordModal()">🔑 CHANGE PASSWORD</button>
-              <button class="btn-auth-nav" onclick="openLoginModal()">👤 SIGN IN</button>
-            </div>
+        if (players.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 30px;">
+                No players on the leaderboard yet.<br>
+                <span style="font-size: 0.78rem; color: var(--emerald);">Join <strong>node2.vyroxsmp.online:10010</strong> to claim the #1 rank!</span>
+              </td>
+            </tr>
           `;
-        }
-      } catch (e) {
-      } finally {
-        isRestoringSession = false;
-      }
-    }
-
-    async function loadDiagnostics() {
-      try {
-        const token = activeSessionToken;
-        const headers = token ? { 'Authorization': `Bearer ${token}` } : {};
-        let url = '/api/auth/diagnostics';
-        if (currentUser && currentUser.role === 'ADMIN') {
-          url = '/api/admin/diagnostics';
-          const exportBtn = document.getElementById('btn-export-db');
-          if (exportBtn) exportBtn.style.display = 'inline-flex';
-        }
-
-        const res = await fetch(url, { headers, credentials: 'include' });
-        if (res.ok) {
-          const d = await res.json();
-          if (document.getElementById('diag-app-version')) {
-            document.getElementById('diag-app-version').innerText = d.applicationVersion ? `v${d.applicationVersion} (Code ${d.applicationVersionCode || 2})` : 'v1.1 (Code 2)';
-          }
-          if (document.getElementById('diag-deploy-version')) {
-            document.getElementById('diag-deploy-version').innerText = d.latestDeploymentVersion || 'v1.1-prod';
-          }
-          if (document.getElementById('diag-db-status')) {
-            const isConn = d.databaseStatus === 'CONNECTED' || d.databaseConnected || d.persistentStorageStatus === 'CONNECTED' || d.databaseConnectionStatus === 'CONNECTED';
-            document.getElementById('diag-db-status').innerText = isConn ? '● Online (Connected)' : 'Disconnected';
-            document.getElementById('diag-db-status').className = isConn ? 'diag-val-ok' : 'diag-val-err';
-          }
-          if (document.getElementById('diag-storage-type')) {
-            document.getElementById('diag-storage-type').innerText = d.databaseType || 'Persisted Store';
-          }
-          if (document.getElementById('diag-migration-status')) {
-            document.getElementById('diag-migration-status').innerText = d.databaseMigrationStatus || 'UP_TO_DATE (Schema v2.0)';
-          }
-          if (document.getElementById('diag-auth-status')) {
-            document.getElementById('diag-auth-status').innerText = d.authServiceStatus || 'Active';
-          }
-          if (document.getElementById('diag-admin-prov')) {
-            const adminLabel = (d.adminUserIds && d.adminUserIds.length) ? d.adminUserIds.join(', ') : (d.adminUniqueId || 'sg_karthi');
-            const isProv = d.adminProvisioned !== false && d.adminAccountStatus !== 'NOT_PROVISIONED';
-            document.getElementById('diag-admin-prov').innerText = isProv ? `● Ready (${adminLabel})` : 'Not Provisioned';
-            document.getElementById('diag-admin-prov').className = isProv ? 'diag-val-ok' : 'diag-val-warn';
-          }
-          if (document.getElementById('diag-last-sync')) {
-            document.getElementById('diag-last-sync').innerText = d.lastDataSync ? new Date(d.lastDataSync).toLocaleTimeString() : 'Just now';
-          }
-          if (document.getElementById('diag-last-update-check')) {
-            document.getElementById('diag-last-update-check').innerText = d.lastUpdateCheck ? new Date(d.lastUpdateCheck).toLocaleTimeString() : 'Just now';
-          }
-          if (document.getElementById('diag-session-status')) {
-            if (d.currentSessionStatus && typeof d.currentSessionStatus === 'object') {
-              document.getElementById('diag-session-status').innerText = `Active (${d.currentSessionStatus.sessionId || 'Current'})`;
-            } else {
-              document.getElementById('diag-session-status').innerText = '30 Days (Rolling)';
-            }
-          }
-          if (document.getElementById('diag-auth-account-id') && d.currentAccountId) {
-            document.getElementById('diag-auth-account-id').innerText = '@' + d.currentAccountId;
-          }
-          if (document.getElementById('diag-auth-account-role') && d.currentAccountRole) {
-            document.getElementById('diag-auth-account-role').innerText = d.currentAccountRole;
-          }
-          if (document.getElementById('diag-auth-session-restore') && d.sessionRestorationStatus) {
-            document.getElementById('diag-auth-session-restore').innerText = d.sessionRestorationStatus === 'ACTIVE_VALIDATED' ? 'Active (Validated & Restored)' : d.sessionRestorationStatus;
-          }
-          if (document.getElementById('diag-auth-pwd-status') && d.passwordStatus) {
-            const isMust = (d.passwordStatus === 'BOOTSTRAP_PENDING_CHANGE');
-            document.getElementById('diag-auth-pwd-status').innerText = isMust ? 'Bootstrap Credentials (Action Required)' : 'Saved Permanently (Salted PBKDF2 Hash)';
-            document.getElementById('diag-auth-pwd-status').className = isMust ? 'diag-val-warn' : 'diag-val-ok';
-          }
-
-          const warnBox = document.getElementById('diag-warning-container');
-          if (warnBox) {
-            if (d.warnings && d.warnings.length > 0) {
-              warnBox.innerHTML = `<strong>⚠️ System Notice:</strong><br>${d.warnings.map(w => `• ${w}`).join('<br>')}`;
-              warnBox.style.display = 'block';
-            } else {
-              warnBox.style.display = 'none';
-            }
-          }
-        }
-      } catch (e) {}
-    }
-
-    async function downloadDatabaseBackup() {
-      if (!currentUser || currentUser.role !== 'ADMIN') return;
-      try {
-        const token = activeSessionToken;
-        const headers = token ? { 'Authorization': `Bearer ${token}` } : {};
-        const res = await fetch('/api/admin/database/export', { headers, credentials: 'include' });
-        if (res.ok) {
-          const blob = await res.blob();
-          const url = window.URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = `tgz_database_backup_${Date.now()}.json`;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-        } else {
-          alert('Failed to export database backup.');
-        }
-      } catch (e) {
-        alert('Error downloading backup: ' + e.message);
-      }
-    }
-
-    // AUTOMATIC APPLICATION UPDATER LOGIC
-    const CURRENT_WEB_VERSION = '1.2';
-    const CURRENT_VERSION_CODE = 3;
-    let updateBannerDismissed = false;
-
-    function isUserInteracting() {
-      const active = document.activeElement;
-      if (!active) return false;
-      const tag = active.tagName ? active.tagName.toUpperCase() : '';
-      if (tag === 'INPUT' || tag === 'TEXTAREA') return true;
-      if (active.isContentEditable) return true;
-      return false;
-    }
-
-    async function checkForAppUpdates() {
-      if (updateBannerDismissed) return;
-      try {
-        const res = await fetch('/api/app/version?_t=' + Date.now(), {
-          headers: { 'Cache-Control': 'no-cache' }
-        });
-        if (res.ok) {
-          const info = await res.json();
-          const hasNewerVersion = (info.versionName && info.versionName !== CURRENT_WEB_VERSION && info.versionCode > CURRENT_VERSION_CODE);
-          if (hasNewerVersion) {
-            if (isUserInteracting()) {
-              setTimeout(checkForAppUpdates, 15000);
-              return;
-            }
-            const toast = document.getElementById('tgz-updater-toast');
-            const targetEl = document.getElementById('update-target-version');
-            if (toast && targetEl) {
-              targetEl.innerText = `v${info.versionName}`;
-              toast.style.display = 'block';
-            }
-          }
-        }
-      } catch (e) {}
-    }
-
-    async function applyApplicationUpdate() {
-      try {
-        if ('caches' in window) {
-          const cacheKeys = await caches.keys();
-          for (const key of cacheKeys) {
-            await caches.delete(key);
-          }
-        }
-      } catch (e) {}
-      window.location.reload(true);
-    }
-
-    function dismissApplicationUpdate() {
-      updateBannerDismissed = true;
-      const toast = document.getElementById('tgz-updater-toast');
-      if (toast) toast.style.display = 'none';
-      setTimeout(() => { updateBannerDismissed = false; }, 30 * 60 * 1000);
-    }
-
-    // 3. ADMIN: REGISTERED MEMBERS TABLE & CONTROLS
-    function debounceMemberSearch() {
-      clearTimeout(memberSearchTimeout);
-      memberSearchTimeout = setTimeout(() => {
-        fetchAdminMembers(1);
-      }, 350);
-    }
-
-    async function fetchAdminMembers(page = 1) {
-      if (!currentUser || currentUser.role !== 'ADMIN') return;
-      currentAdminPage = page;
-      const tbody = document.getElementById('admin-members-tbody');
-      tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; padding: 20px; color: var(--text-muted);">Fetching registered members...</td></tr>`;
-
-      const search = (document.getElementById('member-search-input').value || '').trim();
-      const role = document.getElementById('member-role-filter').value;
-      const status = document.getElementById('member-status-filter').value;
-      const sortVal = document.getElementById('member-sort-filter').value;
-      const [sort, order] = sortVal.split('-');
-
-      const params = new URLSearchParams({
-        page,
-        limit: currentAdminLimit,
-        sort,
-        order
-      });
-      if (search) params.append('search', search);
-      if (role) params.append('role', role);
-      if (status) params.append('status', status);
-
-      try {
-        const res = await apiFetch('/api/settings/admin/users?' + params.toString());
-        if (!res.ok) {
-          tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: var(--red);">Access denied or error loading members.</td></tr>`;
-          return;
-        }
-        const data = await res.json();
-        const users = data.users || [];
-        const pagination = data.pagination || { total: 0, page: 1, pages: 1 };
-
-        document.getElementById('members-count-summary').innerText = `Total: ${pagination.total} registered members`;
-        document.getElementById('pagination-info').innerText = `Showing ${users.length} of ${pagination.total} members (Page ${pagination.page} of ${pagination.pages || 1})`;
-        document.getElementById('pagination-current-page').innerText = `Page ${pagination.page}`;
-        document.getElementById('btn-page-prev').disabled = (pagination.page <= 1);
-        document.getElementById('btn-page-next').disabled = (pagination.page >= pagination.pages);
-
-        if (users.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; padding: 24px; color: var(--text-muted);">No registered members found matching filter criteria.</td></tr>`;
           return;
         }
 
-        tbody.innerHTML = users.map(u => {
-          const initials = (u.displayName || u.id).slice(0, 2).toUpperCase();
-          const avatarHtml = u.avatar ? `<img src="${u.avatar}" alt="${u.id}">` : initials;
-          const regDate = u.createdAt ? new Date(u.createdAt).toLocaleDateString() : '-';
-          const lastLogin = u.lastLoginAt ? new Date(u.lastLoginAt).toLocaleDateString() : 'Never';
-          
-          let statusBadgeClass = 'status-active';
-          if (u.status === 'SUSPENDED') statusBadgeClass = 'status-suspended';
-          if (u.status === 'BANNED') statusBadgeClass = 'status-banned';
+        tbody.innerHTML = players.map((p, idx) => {
+          let rankClass = '';
+          if (idx === 0) rankClass = 'rank-1';
+          else if (idx === 1) rankClass = 'rank-2';
+          else if (idx === 2) rankClass = 'rank-3';
 
-          let roleClass = 'role-member';
-          if (u.role === 'ADMIN') roleClass = 'role-admin';
-          if (u.role === 'MODERATOR') roleClass = 'role-mod';
-
-          const presenceDot = u.isOnline 
-            ? '<span style="color: var(--emerald); font-size: 0.75rem; font-family: monospace;">● ONLINE</span>'
-            : '<span style="color: var(--text-muted); font-size: 0.75rem; font-family: monospace;">○ Offline</span>';
-
-          const isSelf = currentUser && currentUser.id === u.id;
-          const canManageRole = !isSelf && u.role !== 'ADMIN';
-          const canManageStatus = !isSelf;
-
-          let roleActionBtn = '';
-          if (canManageRole) {
-            if (u.role === 'MEMBER') {
-              roleActionBtn = `<button class="action-btn-sm" title="Promote to Moderator" onclick="updateMemberRole('${u.id}', 'MODERATOR')">⬆️ Mod</button>`;
-            } else if (u.role === 'MODERATOR') {
-              roleActionBtn = `<button class="action-btn-sm" title="Demote to Member" onclick="updateMemberRole('${u.id}', 'MEMBER')">⬇️ Demote</button>`;
-            }
-          }
-
-          let statusActionBtn = '';
-          if (canManageStatus) {
-            if (u.status === 'ACTIVE') {
-              statusActionBtn = `
-                <button class="action-btn-sm" style="color: var(--gold);" title="Suspend Account" onclick="updateMemberStatus('${u.id}', 'SUSPENDED')">⏸️ Suspend</button>
-                <button class="action-btn-sm" style="color: var(--red);" title="Ban Account" onclick="updateMemberStatus('${u.id}', 'BANNED')">🚫 Ban</button>
-              `;
-            } else {
-              statusActionBtn = `<button class="action-btn-sm" style="color: var(--emerald);" title="Reactivate Account" onclick="updateMemberStatus('${u.id}', 'ACTIVE')">▶️ Activate</button>`;
-            }
-          }
+          let primaryStat = p.playtimeFormatted || '0m';
+          if (currentLbCategory === 'kills') primaryStat = `${p.kills} Kills`;
+          if (currentLbCategory === 'hearts') primaryStat = `${p.hearts} ❤️`;
+          if (currentLbCategory === 'coins') primaryStat = `${p.coins} 🪙`;
 
           return `
             <tr>
               <td>
-                <div class="avatar-cell">
-                  <div class="user-avatar-circle">${avatarHtml}</div>
-                  <div>
-                    <div style="font-weight: 600; color: #fff;">${u.displayName || u.id}</div>
-                    <div style="font-size: 0.75rem; color: var(--emerald); font-family: 'JetBrains Mono', monospace;">ID: ${u.id}</div>
-                  </div>
-                </div>
+                <span class="rank-pill ${rankClass}">#${idx + 1}</span>
               </td>
-              <td style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;">
-                ${u.minecraftUsername ? '⛏️ ' + u.minecraftUsername : '<span style="color: var(--text-muted);">None</span>'}
-              </td>
-              <td><span class="role-badge-table ${roleClass}">${u.role}</span></td>
-              <td><span class="status-badge ${statusBadgeClass}">${u.status}</span></td>
-              <td>${presenceDot}</td>
-              <td style="font-size: 0.8rem; color: var(--text-muted);">${regDate}</td>
-              <td style="font-size: 0.8rem; color: var(--text-muted);">${lastLogin}</td>
               <td>
-                <div class="actions-cell">
-                  <button class="action-btn-sm" title="View Full Profile Details" onclick="viewMemberDetails('${u.id}')">👁️ Details</button>
-                  ${roleActionBtn}
-                  ${statusActionBtn}
+                <div class="player-cell">
+                  <img src="https://mc-heads.net/avatar/${encodeURIComponent(p.username)}/28" class="player-avatar-img" alt="${escapeHtml(p.username)}" onerror="this.src='https://mc-heads.net/avatar/MHF_Steve/28'">
+                  <span class="player-name-text">${escapeHtml(p.username)}</span>
                 </div>
               </td>
+              <td style="font-family: 'JetBrains Mono', monospace; font-weight: 600; color: var(--cyan);">${primaryStat}</td>
+              <td style="font-family: 'JetBrains Mono', monospace;">${p.kills} / ${p.deaths} (${p.kdr || 0} KDR)</td>
+              <td style="font-family: 'JetBrains Mono', monospace; color: var(--red);">${p.hearts} ❤️</td>
+              <td style="font-family: 'JetBrains Mono', monospace; color: var(--gold);">${p.coins} 🪙</td>
             </tr>
           `;
         }).join('');
       } catch (err) {
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: var(--red);">Error connecting to admin members API.</td></tr>`;
-      }
-    }
-
-    function changeMemberPage(delta) {
-      fetchAdminMembers(currentAdminPage + delta);
-    }
-
-    async function updateMemberRole(userId, newRole) {
-      if (!confirm(`Are you sure you want to change ${userId}'s role to ${newRole}?`)) return;
-      try {
-        const res = await apiFetch(`/api/settings/admin/users/${encodeURIComponent(userId)}/role`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ role: newRole })
-        });
-        const data = await res.json();
-        if (res.ok && data.success) {
-          fetchAdminMembers(currentAdminPage);
-        } else {
-          alert('Failed to update role: ' + (data.error || 'Unknown error'));
-        }
-      } catch (e) {
-        alert('Error updating role: ' + e.message);
-      }
-    }
-
-    async function updateMemberStatus(userId, newStatus) {
-      if (!confirm(`Are you sure you want to set status of ${userId} to ${newStatus}?`)) return;
-      try {
-        const res = await apiFetch(`/api/settings/admin/users/${encodeURIComponent(userId)}/status`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ status: newStatus })
-        });
-        const data = await res.json();
-        if (res.ok && data.success) {
-          fetchAdminMembers(currentAdminPage);
-        } else {
-          alert('Failed to update status: ' + (data.error || 'Unknown error'));
-        }
-      } catch (e) {
-        alert('Error updating status: ' + e.message);
-      }
-    }
-
-    async function viewMemberDetails(userId) {
-      document.getElementById('member-details-modal').style.display = 'flex';
-      const container = document.getElementById('member-details-content');
-      container.innerHTML = '<div style="text-align: center; color: var(--text-muted); padding: 24px;">Loading profile details...</div>';
-
-      try {
-        const res = await apiFetch(`/api/settings/admin/users/${encodeURIComponent(userId)}/details`);
-        if (!res.ok) {
-          container.innerHTML = '<div style="color: var(--red); text-align: center; padding: 20px;">Could not load profile details.</div>';
-          return;
-        }
-        const data = await res.json();
-        const p = data.profile || {};
-        const team = data.team;
-        const rewards = data.rewards || {};
-        const activity = data.activity || {};
-
-        container.innerHTML = `
-          <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--border-subtle);">
-            <div class="user-avatar-circle" style="width: 52px; height: 52px; font-size: 1.2rem;">
-              ${p.avatar ? `<img src="${p.avatar}">` : (p.displayName || p.id).slice(0, 2).toUpperCase()}
-            </div>
-            <div>
-              <div style="font-size: 1.15rem; font-weight: 700; color: #fff;">${p.displayName || p.id}</div>
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--emerald);">ID: ${p.id}</div>
-            </div>
-          </div>
-
-          <div style="margin-bottom: 14px;">
-            <div class="section-title" style="font-size: 0.85rem; margin-bottom: 8px;">👤 ACCOUNT PROFILE</div>
-            <div class="details-row"><span class="details-label">Role:</span><span class="details-val">${p.role}</span></div>
-            <div class="details-row"><span class="details-label">Account Status:</span><span class="details-val">${p.status}</span></div>
-            <div class="details-row"><span class="details-label">Minecraft Username:</span><span class="details-val">${p.minecraftUsername || 'Not connected'}</span></div>
-            <div class="details-row"><span class="details-label">Registration Date:</span><span class="details-val">${p.createdAt ? new Date(p.createdAt).toLocaleString() : '-'}</span></div>
-            <div class="details-row"><span class="details-label">Last Login:</span><span class="details-val">${p.lastLoginAt ? new Date(p.lastLoginAt).toLocaleString() : 'Never'}</span></div>
-            <div class="details-row"><span class="details-label">Live Presence:</span><span class="details-val" style="color: ${p.isOnline ? 'var(--emerald)' : 'var(--text-muted)'};">${p.isOnline ? '● Online (Active session)' : 'Offline'}</span></div>
-          </div>
-
-          <div style="margin-bottom: 14px;">
-            <div class="section-title" style="font-size: 0.85rem; margin-bottom: 8px;">🛡️ TEAM INFORMATION</div>
-            ${team ? `
-              <div class="details-row"><span class="details-label">Team Name:</span><span class="details-val">${team.name} [${team.tag}]</span></div>
-              <div class="details-row"><span class="details-label">Role in Team:</span><span class="details-val">${team.role}</span></div>
-              <div class="details-row"><span class="details-label">Joined Team:</span><span class="details-val">${new Date(team.joinedAt).toLocaleDateString()}</span></div>
-            ` : '<div style="color: var(--text-muted); font-size: 0.82rem; padding: 4px 0;">No team joined currently.</div>'}
-          </div>
-
-          <div style="margin-bottom: 14px;">
-            <div class="section-title" style="font-size: 0.85rem; margin-bottom: 8px;">🎁 REWARDS & CRATES</div>
-            <div class="details-row"><span class="details-label">Total Reward Claims:</span><span class="details-val">${rewards.totalClaims || 0}</span></div>
-            <div class="details-row"><span class="details-label">Last Claimed Reward:</span><span class="details-val">${rewards.lastClaimed ? new Date(rewards.lastClaimed).toLocaleString() : 'None'}</span></div>
-          </div>
-
-          <div>
-            <div class="section-title" style="font-size: 0.85rem; margin-bottom: 8px;">📈 ACTIVITY STATS</div>
-            <div class="details-row"><span class="details-label">Active Login Sessions:</span><span class="details-val">${activity.activeSessions || 0}</span></div>
-            <div class="details-row"><span class="details-label">Direct Messages Sent:</span><span class="details-val">${activity.directMessagesSent || 0}</span></div>
-            <div class="details-row"><span class="details-label">Group Messages Sent:</span><span class="details-val">${activity.groupMessagesSent || 0}</span></div>
-          </div>
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" style="text-align: center; color: var(--red); padding: 24px;">
+              Could not load leaderboard stats right now.
+            </td>
+          </tr>
         `;
-      } catch (err) {
-        container.innerHTML = '<div style="color: var(--red); text-align: center; padding: 20px;">Network error loading details.</div>';
       }
     }
 
-    // 4. GROUP CHAT SYSTEM
-    async function loadUserGroups() {
-      if (!currentUser) return;
-      const listEl = document.getElementById('groups-list-container');
+    // 4. ANNOUNCEMENTS (Public Server Announcements Preserved)
+    async function fetchAnnouncements() {
+      const container = document.getElementById('announcements-container');
       try {
-        const res = await fetch('/api/groups', { credentials: 'include' });
-        if (!res.ok) {
-          listEl.innerHTML = `<div style="padding: 16px; text-align: center; color: var(--red); font-size: 0.8rem;">Failed to load groups.</div>`;
-          return;
-        }
+        const res = await fetch('/api/announcements');
         const data = await res.json();
-        const groups = data.groups || [];
-        if (groups.length === 0) {
-          listEl.innerHTML = `
-            <div style="padding: 20px 14px; text-align: center; color: var(--text-muted); font-size: 0.8rem;">
-              You have no active group chats.<br><br>
-              <button class="action-btn-sm" onclick="openCreateGroupModal()" style="color: var(--emerald);">➕ Create One Now</button>
+        const list = data.announcements || [];
+
+        if (list.length === 0) {
+          container.innerHTML = `
+            <div style="text-align: center; color: var(--text-muted); padding: 24px;">
+              No announcements published yet. Check back soon!
             </div>
           `;
           return;
         }
 
-        listEl.innerHTML = groups.map(g => {
-          const isActive = g.id === activeGroupId;
-          const preview = g.latestMessage ? `${g.latestMessage.senderName || g.latestMessage.senderId}: ${g.latestMessage.content}` : (g.description || 'No messages yet');
-          const time = g.latestMessageTime ? new Date(g.latestMessageTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
-          const unreadBadge = (g.unreadCount > 0) ? `<span class="tab-badge">${g.unreadCount}</span>` : '';
-          const ownerBadge = (g.ownerId === currentUser.id) ? '<span style="font-size: 0.65rem; color: var(--gold); border: 1px solid var(--gold); padding: 1px 4px; border-radius: 3px;">OWNER</span>' : '';
-
+        container.innerHTML = list.map(a => {
+          const dateStr = a.created_at ? new Date(a.created_at).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '';
+          const isPinned = Boolean(a.is_pinned);
           return `
-            <div class="group-item-card ${isActive ? 'active' : ''}" onclick="selectGroup('${g.id}')">
-              <div class="group-avatar">${g.avatar || '👥'}</div>
-              <div class="group-info">
-                <div style="display: flex; justify-content: space-between; align-items: center; gap: 4px;">
-                  <div class="group-name">${g.name} ${ownerBadge}</div>
-                  <div style="font-size: 0.68rem; color: var(--text-muted);">${time}</div>
+            <div class="announcement-card ${isPinned ? 'pinned' : ''}">
+              <div class="announcement-header">
+                <div class="ann-badges">
+                  ${isPinned ? '<span class="badge-pinned">📌 PINNED</span>' : ''}
+                  <span class="badge-category">${escapeHtml(a.category || 'GENERAL')}</span>
                 </div>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 2px;">
-                  <div class="group-preview">${preview}</div>
-                  ${unreadBadge}
-                </div>
+                <div class="ann-date">${dateStr}</div>
               </div>
+              <div class="ann-title">${escapeHtml(a.title)}</div>
+              <div class="ann-content">${escapeHtml(a.content).replace(/\n/g, '<br>')}</div>
             </div>
           `;
         }).join('');
-
-        if (activeGroupId) {
-          loadGroupChatRoom(activeGroupId);
-        }
       } catch (err) {
-        listEl.innerHTML = `<div style="padding: 16px; text-align: center; color: var(--red); font-size: 0.8rem;">Network error loading groups.</div>`;
-      }
-    }
-
-    async function selectGroup(groupId) {
-      activeGroupId = groupId;
-      loadGroupChatRoom(groupId);
-      loadUserGroups();
-    }
-
-    async function loadGroupChatRoom(groupId) {
-      if (!groupId) return;
-      const headerName = document.getElementById('active-group-name');
-      const headerMeta = document.getElementById('active-group-meta');
-      const headerAvatar = document.getElementById('active-group-avatar');
-      const controls = document.getElementById('active-group-controls');
-      const msgContainer = document.getElementById('group-messages-container');
-      const sendForm = document.getElementById('group-send-form');
-
-      try {
-        const [grpRes, msgRes] = await Promise.all([
-          fetch(`/api/groups/${groupId}`, { credentials: 'include' }),
-          fetch(`/api/groups/${groupId}/messages`, { credentials: 'include' })
-        ]);
-
-        if (!grpRes.ok || !msgRes.ok) {
-          msgContainer.innerHTML = '<div style="text-align: center; color: var(--red); margin: auto;">Unable to load group conversation.</div>';
-          return;
-        }
-
-        const grpData = await grpRes.json();
-        const msgData = await msgRes.json();
-        const group = grpData.group;
-        const members = grpData.members || [];
-        const messages = msgData.messages || [];
-
-        headerName.innerText = group.name;
-        headerMeta.innerText = `${members.length} member(s) • ${group.description || 'TGZ Lifestyle Group'}`;
-        headerAvatar.innerText = group.avatar || '👥';
-        controls.style.display = 'block';
-        sendForm.style.display = 'flex';
-
-        if (messages.length === 0) {
-          msgContainer.innerHTML = `
-            <div style="text-align: center; color: var(--text-muted); font-size: 0.85rem; margin: auto;">
-              No messages in <strong>${group.name}</strong> yet.<br>Send the first message below!
-            </div>
-          `;
-        } else {
-          msgContainer.innerHTML = messages.map(m => {
-            const isSent = currentUser && m.senderId === currentUser.id;
-            const time = m.createdAt ? new Date(m.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
-            return `
-              <div class="chat-msg ${isSent ? 'sent' : ''}">
-                <div class="chat-msg-avatar">${(m.senderName || m.senderId).slice(0, 2).toUpperCase()}</div>
-                <div class="chat-bubble">
-                  <div class="chat-sender">
-                    <span>${m.senderName || m.senderId}</span>
-                    <span class="chat-time">${time}</span>
-                  </div>
-                  <div class="chat-text">${escapeHtml(m.content)}</div>
-                </div>
-              </div>
-            `;
-          }).join('');
-        }
-
-        msgContainer.scrollTop = msgContainer.scrollHeight;
-      } catch (e) {
-        msgContainer.innerHTML = '<div style="text-align: center; color: var(--red); margin: auto;">Network error loading group chat.</div>';
-      }
-    }
-
-    function handleChatKeyDown(event) {
-      if (event.key === 'Enter' && !event.shiftKey) {
-        event.preventDefault();
-        handleSendGroupMessage(event);
-      }
-    }
-
-    async function handleSendGroupMessage(event) {
-      if (event) event.preventDefault();
-      if (!activeGroupId) return;
-      const input = document.getElementById('group-msg-input');
-      const content = input.value.trim();
-      if (!content) return;
-
-      const btn = document.getElementById('btn-group-send');
-      btn.disabled = true;
-      try {
-        const res = await fetch(`/api/groups/${activeGroupId}/messages`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          credentials: 'include',
-          body: JSON.stringify({ content })
-        });
-        if (res.ok) {
-          input.value = '';
-          loadGroupChatRoom(activeGroupId);
-        } else {
-          const err = await res.json();
-          alert('Could not send message: ' + (err.error || 'Unknown error'));
-        }
-      } catch (e) {
-        alert('Network error sending message: ' + e.message);
-      } finally {
-        btn.disabled = false;
-        input.focus();
-      }
-    }
-
-    // Create Group Form
-    async function fetchInviteCandidateUsers() {
-      try {
-        const res = await fetch('/api/messages/users/search', { credentials: 'include' });
-        if (res.ok) {
-          const data = await res.json();
-          availableInviteUsers = data.users || [];
-          renderInviteCandidateList(availableInviteUsers);
-        }
-      } catch (e) {}
-    }
-
-    function renderInviteCandidateList(users) {
-      const container = document.getElementById('grp-invite-candidates');
-      if (users.length === 0) {
-        container.innerHTML = '<div style="font-size: 0.78rem; color: var(--text-muted); padding: 4px;">No members found.</div>';
-        return;
-      }
-      container.innerHTML = users.map(u => {
-        const isChecked = selectedInviteUserIds.has(u.id);
-        return `
-          <label style="display: flex; align-items: center; justify-content: space-between; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-size: 0.8rem;">
-            <span><strong>${u.id}</strong> (${u.displayName})</span>
-            <input type="checkbox" value="${u.id}" ${isChecked ? 'checked' : ''} onchange="toggleInviteUser('${u.id}')">
-          </label>
-        `;
-      }).join('');
-    }
-
-    function filterGroupInviteMembers() {
-      const query = (document.getElementById('grp-member-search').value || '').toLowerCase().trim();
-      const filtered = availableInviteUsers.filter(u => 
-        u.id.toLowerCase().includes(query) || (u.displayName && u.displayName.toLowerCase().includes(query))
-      );
-      renderInviteCandidateList(filtered);
-    }
-
-    function toggleInviteUser(userId) {
-      if (selectedInviteUserIds.has(userId)) {
-        selectedInviteUserIds.delete(userId);
-      } else {
-        selectedInviteUserIds.add(userId);
-      }
-      renderSelectedInviteChips();
-      filterGroupInviteMembers();
-    }
-
-    function renderSelectedInviteChips() {
-      const chipsEl = document.getElementById('grp-selected-chips');
-      if (selectedInviteUserIds.size === 0) {
-        chipsEl.innerHTML = '';
-        return;
-      }
-      chipsEl.innerHTML = Array.from(selectedInviteUserIds).map(uid => `
-        <span class="player-chip" style="cursor: pointer;" onclick="toggleInviteUser('${uid}')">
-          ● ${uid} &times;
-        </span>
-      `).join('');
-    }
-
-    async function handleCreateGroupSubmit(event) {
-      event.preventDefault();
-      const errBox = document.getElementById('create-group-err');
-      const submitBtn = document.getElementById('btn-create-grp-submit');
-      errBox.style.display = 'none';
-
-      const name = document.getElementById('grp-name-input').value.trim();
-      const description = document.getElementById('grp-desc-input').value.trim();
-      const avatar = document.getElementById('grp-avatar-select').value;
-      const memberIds = Array.from(selectedInviteUserIds);
-
-      if (!name) {
-        errBox.innerText = 'Group name is required.';
-        errBox.style.display = 'block';
-        return;
-      }
-
-      submitBtn.disabled = true;
-      submitBtn.innerText = 'CREATING...';
-
-      try {
-        const res = await fetch('/api/groups', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          credentials: 'include',
-          body: JSON.stringify({ name, description, avatar, memberIds })
-        });
-        const data = await res.json();
-        if (res.ok && data.group) {
-          closeCreateGroupModal();
-          activeGroupId = data.group.id;
-          loadUserGroups();
-        } else {
-          errBox.innerText = data.error || 'Failed to create group.';
-          errBox.style.display = 'block';
-        }
-      } catch (e) {
-        errBox.innerText = 'Network error creating group: ' + e.message;
-        errBox.style.display = 'block';
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.innerText = 'CREATE GROUP';
-      }
-    }
-
-    // Group Settings & Management Modal
-    async function openGroupSettingsModal() {
-      if (!activeGroupId) return;
-      document.getElementById('group-settings-modal').style.display = 'flex';
-      const container = document.getElementById('grp-settings-content');
-      container.innerHTML = '<div style="text-align: center; color: var(--text-muted); padding: 20px;">Loading group details...</div>';
-
-      try {
-        const res = await fetch(`/api/groups/${activeGroupId}`, { credentials: 'include' });
-        if (!res.ok) {
-          container.innerHTML = '<div style="color: var(--red); text-align: center;">Could not load settings.</div>';
-          return;
-        }
-        const data = await res.json();
-        const g = data.group;
-        const members = data.members || [];
-        const isOwner = currentUser && (g.ownerId === currentUser.id);
-        const isAdmin = currentUser && (currentUser.role === 'ADMIN');
-
         container.innerHTML = `
-          <div style="margin-bottom: 16px;">
-            <div style="font-size: 1.1rem; font-weight: 700; color: #fff;">${g.avatar || '👥'} ${g.name}</div>
-            <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px;">Owner: <strong style="color: var(--gold);">${g.ownerId}</strong></div>
-            <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">${g.description || 'No description provided.'}</div>
-          </div>
-
-          ${isOwner ? `
-            <div style="margin-bottom: 16px; background: #0D0E14; padding: 12px; border-radius: 8px;">
-              <div class="section-title" style="font-size: 0.82rem; margin-bottom: 8px;">EDIT GROUP INFO</div>
-              <div class="form-group">
-                <input type="text" id="edit-grp-name" class="form-input" value="${g.name}" placeholder="Group name">
-              </div>
-              <div class="form-group">
-                <input type="text" id="edit-grp-desc" class="form-input" value="${g.description || ''}" placeholder="Description">
-              </div>
-              <button class="action-btn-sm" style="color: var(--emerald);" onclick="saveGroupInfo('${g.id}')">Save Changes</button>
-            </div>
-
-            <div style="margin-bottom: 16px; background: #0D0E14; padding: 12px; border-radius: 8px;">
-              <div class="section-title" style="font-size: 0.82rem; margin-bottom: 8px;">INVITE MEMBER BY UNIQUE ID</div>
-              <div style="display: flex; gap: 8px;">
-                <input type="text" id="invite-member-id-input" class="form-input" placeholder="Member unique ID...">
-                <button class="action-btn-sm" style="color: var(--emerald); white-space: nowrap;" onclick="inviteMemberToGroup('${g.id}')">➕ Invite</button>
-              </div>
-            </div>
-          ` : ''}
-
-          <div style="margin-bottom: 16px;">
-            <div class="section-title" style="font-size: 0.82rem; margin-bottom: 8px;">PARTICIPANTS (${members.length})</div>
-            <div style="max-height: 180px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px;">
-              ${members.map(m => {
-                const isGroupOwner = (m.userId === g.ownerId);
-                const isCurrentUser = currentUser && (m.userId === currentUser.id);
-                return `
-                  <div style="display: flex; justify-content: space-between; align-items: center; background: #0D0E14; padding: 8px 10px; border-radius: 6px;">
-                    <div>
-                      <span style="font-weight: 600; font-size: 0.85rem; color: #fff;">${m.displayName || m.userId}</span>
-                      <span style="font-family: monospace; font-size: 0.75rem; color: var(--emerald);">(${m.userId})</span>
-                      ${isGroupOwner ? '<span style="font-size: 0.68rem; color: var(--gold); margin-left: 6px;">👑 Owner</span>' : ''}
-                    </div>
-                    <div>
-                      ${isOwner && !isGroupOwner ? `
-                        <button class="action-btn-sm" style="color: var(--gold); font-size: 0.7rem;" onclick="transferGroupOwnership('${g.id}', '${m.userId}')">Crown</button>
-                        <button class="action-btn-sm" style="color: var(--red); font-size: 0.7rem;" onclick="removeGroupMember('${g.id}', '${m.userId}')">Kick</button>
-                      ` : ''}
-                    </div>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          </div>
-
-          <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-subtle); padding-top: 14px;">
-            ${!isOwner ? `
-              <button class="action-btn-sm" style="color: var(--gold);" onclick="leaveGroup('${g.id}')">🚪 Leave Group</button>
-            ` : '<span></span>'}
-
-            ${(isOwner || isAdmin) ? `
-              <button class="action-btn-sm" style="color: var(--red); border-color: var(--red);" onclick="deleteGroup('${g.id}')">🗑️ Delete Group</button>
-            ` : ''}
+          <div style="text-align: center; color: var(--red); padding: 24px;">
+            Could not load announcements at this moment.
           </div>
         `;
-      } catch (e) {
-        container.innerHTML = '<div style="color: var(--red); text-align: center;">Network error.</div>';
       }
     }
 
-    async function saveGroupInfo(groupId) {
-      const name = document.getElementById('edit-grp-name').value.trim();
-      const description = document.getElementById('edit-grp-desc').value.trim();
-      try {
-        const res = await fetch(`/api/groups/${groupId}`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          credentials: 'include',
-          body: JSON.stringify({ name, description })
-        });
-        if (res.ok) {
-          alert('Group info saved!');
-          openGroupSettingsModal();
-          loadUserGroups();
-        } else {
-          const err = await res.json();
-          alert('Failed to save group: ' + err.error);
-        }
-      } catch (e) {
-        alert('Network error: ' + e.message);
-      }
-    }
+    // 5. ACTIVE NAVIGATION OBSERVER
+    function setupNavHighlighting() {
+      const sections = document.querySelectorAll('section[id], header[id]');
+      const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
 
-    async function inviteMemberToGroup(groupId) {
-      const input = document.getElementById('invite-member-id-input');
-      const userId = input.value.trim();
-      if (!userId) return;
-      try {
-        const res = await fetch(`/api/groups/${groupId}/members`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          credentials: 'include',
-          body: JSON.stringify({ userId })
-        });
-        const data = await res.json();
-        if (res.ok && data.success) {
-          input.value = '';
-          openGroupSettingsModal();
-          loadGroupChatRoom(groupId);
-        } else {
-          alert(data.error || 'Failed to invite member.');
-        }
-      } catch (e) {
-        alert('Network error: ' + e.message);
-      }
-    }
-
-    async function removeGroupMember(groupId, userId) {
-      if (!confirm(`Are you sure you want to remove ${userId} from the group?`)) return;
-      try {
-        const res = await fetch(`/api/groups/${groupId}/members/${encodeURIComponent(userId)}`, {
-          method: 'DELETE',
-          credentials: 'include'
-        });
-        if (res.ok) {
-          openGroupSettingsModal();
-          loadGroupChatRoom(groupId);
-        }
-      } catch (e) {}
-    }
-
-    async function transferGroupOwnership(groupId, newOwnerId) {
-      if (!confirm(`Transfer ownership of this group to ${newOwnerId}? You will become a regular member.`)) return;
-      try {
-        const res = await fetch(`/api/groups/${groupId}/transfer`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          credentials: 'include',
-          body: JSON.stringify({ newOwnerId })
-        });
-        if (res.ok) {
-          openGroupSettingsModal();
-          loadUserGroups();
-        }
-      } catch (e) {}
-    }
-
-    async function leaveGroup(groupId) {
-      if (!confirm('Leave this group? You will no longer receive group messages.')) return;
-      try {
-        const res = await fetch(`/api/groups/${groupId}/members/${encodeURIComponent(currentUser.id)}`, {
-          method: 'DELETE',
-          credentials: 'include'
-        });
-        if (res.ok) {
-          closeGroupSettingsModal();
-          activeGroupId = null;
-          loadUserGroups();
-        }
-      } catch (e) {}
-    }
-
-    async function deleteGroup(groupId) {
-      if (!confirm('Are you sure you want to permanently delete this group and all its message history?')) return;
-      try {
-        const res = await fetch(`/api/groups/${groupId}`, {
-          method: 'DELETE',
-          credentials: 'include'
-        });
-        if (res.ok) {
-          closeGroupSettingsModal();
-          activeGroupId = null;
-          loadUserGroups();
-        }
-      } catch (e) {}
-    }
-
-    // 5. DIRECT MESSAGES SYSTEM
-    async function loadDMConversations() {
-      if (!currentUser) return;
-      const listEl = document.getElementById('dm-conversations-list');
-      try {
-        const res = await fetch('/api/messages/conversations', { credentials: 'include' });
-        if (!res.ok) {
-          listEl.innerHTML = '<div style="padding: 16px; text-align: center; color: var(--red); font-size: 0.8rem;">Could not load conversations.</div>';
-          return;
-        }
-        const data = await res.json();
-        const convs = data.conversations || [];
-        if (convs.length === 0) {
-          listEl.innerHTML = `
-            <div style="padding: 20px 14px; text-align: center; color: var(--text-muted); font-size: 0.8rem;">
-              No direct messages yet.<br><br>
-              <button class="action-btn-sm" onclick="openNewDMModal()" style="color: var(--cyan);">Start a Conversation</button>
-            </div>
-          `;
-          return;
-        }
-
-        listEl.innerHTML = convs.map(c => {
-          const isActive = c.partner_id === activeDMUserId;
-          const unreadBadge = (c.unread_count > 0) ? `<span class="tab-badge">${c.unread_count}</span>` : '';
-          const preview = c.last_message || 'No messages yet';
-          const time = c.last_message_time ? new Date(c.last_message_time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
-          return `
-            <div class="group-item-card ${isActive ? 'active' : ''}" onclick="selectDMUser('${c.partner_id}')">
-              <div class="group-avatar" style="font-size: 0.95rem;">${(c.partner_name || c.partner_id).slice(0, 2).toUpperCase()}</div>
-              <div class="group-info">
-                <div style="display: flex; justify-content: space-between; align-items: center; gap: 4px;">
-                  <div class="group-name">${c.partner_name || c.partner_id}</div>
-                  <div style="font-size: 0.68rem; color: var(--text-muted);">${time}</div>
-                </div>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 2px;">
-                  <div class="group-preview">${preview}</div>
-                  ${unreadBadge}
-                </div>
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        if (activeDMUserId) {
-          loadDMChatRoom(activeDMUserId);
-        }
-      } catch (e) {
-        listEl.innerHTML = '<div style="padding: 16px; text-align: center; color: var(--red); font-size: 0.8rem;">Network error.</div>';
-      }
-    }
-
-    async function selectDMUser(partnerId) {
-      activeDMUserId = partnerId;
-      loadDMChatRoom(partnerId);
-      loadDMConversations();
-    }
-
-    async function loadDMChatRoom(partnerId) {
-      if (!partnerId) return;
-      const headerName = document.getElementById('active-dm-name');
-      const headerMeta = document.getElementById('active-dm-meta');
-      const msgContainer = document.getElementById('dm-messages-container');
-      const sendForm = document.getElementById('dm-send-form');
-
-      try {
-        const res = await fetch(`/api/messages/conversations/${encodeURIComponent(partnerId)}`, { credentials: 'include' });
-        if (!res.ok) {
-          msgContainer.innerHTML = '<div style="text-align: center; color: var(--red); margin: auto;">Unable to load conversation.</div>';
-          return;
-        }
-        const data = await res.json();
-        const partner = data.partner;
-        const messages = data.messages || [];
-
-        headerName.innerText = partner.displayName || partner.id;
-        headerMeta.innerText = `Role: ${partner.role} • Status: ${partner.status}${partner.teamName ? ' • Team: ' + partner.teamName : ''}`;
-        sendForm.style.display = 'flex';
-
-        if (messages.length === 0) {
-          msgContainer.innerHTML = `
-            <div style="text-align: center; color: var(--text-muted); font-size: 0.85rem; margin: auto;">
-              No messages with <strong>${partner.displayName || partner.id}</strong> yet.<br>Send a direct message below!
-            </div>
-          `;
-        } else {
-          msgContainer.innerHTML = messages.map(m => {
-            const isSent = currentUser && m.sender_id === currentUser.id;
-            const time = m.created_at ? new Date(m.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
-            return `
-              <div class="chat-msg ${isSent ? 'sent' : ''}">
-                <div class="chat-msg-avatar">${(m.sender_name || m.sender_id).slice(0, 2).toUpperCase()}</div>
-                <div class="chat-bubble">
-                  <div class="chat-sender">
-                    <span>${m.sender_name || m.sender_id}</span>
-                    <span class="chat-time">${time}</span>
-                  </div>
-                  <div class="chat-text">${escapeHtml(m.content)}</div>
-                </div>
-              </div>
-            `;
-          }).join('');
-        }
-        msgContainer.scrollTop = msgContainer.scrollHeight;
-      } catch (e) {
-        msgContainer.innerHTML = '<div style="text-align: center; color: var(--red); margin: auto;">Network error.</div>';
-      }
-    }
-
-    function handleDMKeyDown(event) {
-      if (event.key === 'Enter' && !event.shiftKey) {
-        event.preventDefault();
-        handleSendDMMessage(event);
-      }
-    }
-
-    async function handleSendDMMessage(event) {
-      if (event) event.preventDefault();
-      if (!activeDMUserId) return;
-      const input = document.getElementById('dm-msg-input');
-      const content = input.value.trim();
-      if (!content) return;
-
-      const btn = document.getElementById('btn-dm-send');
-      btn.disabled = true;
-      try {
-        const res = await fetch('/api/messages', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          credentials: 'include',
-          body: JSON.stringify({ recipientId: activeDMUserId, content })
-        });
-        if (res.ok) {
-          input.value = '';
-          loadDMChatRoom(activeDMUserId);
-        } else {
-          const err = await res.json();
-          alert('Could not send message: ' + (err.error || 'Unknown error'));
-        }
-      } catch (e) {
-        alert('Network error: ' + e.message);
-      } finally {
-        btn.disabled = false;
-        input.focus();
-      }
-    }
-
-    async function searchDMMembers() {
-      const q = (document.getElementById('dm-search-member-input').value || '').trim();
-      const resultsEl = document.getElementById('dm-member-search-results');
-      try {
-        const res = await fetch('/api/messages/users/search?q=' + encodeURIComponent(q), { credentials: 'include' });
-        if (res.ok) {
-          const data = await res.json();
-          const users = data.users || [];
-          if (users.length === 0) {
-            resultsEl.innerHTML = '<div style="text-align: center; color: var(--text-muted); font-size: 0.8rem; padding: 10px;">No members found.</div>';
-            return;
+      window.addEventListener('scroll', () => {
+        let current = 'home';
+        const scrollY = window.pageYOffset;
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop - 120;
+          const sectionHeight = section.offsetHeight;
+          if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+            current = section.getAttribute('id');
           }
-          resultsEl.innerHTML = users.map(u => `
-            <div style="display: flex; justify-content: space-between; align-items: center; background: #0D0E14; padding: 8px 10px; border-radius: 6px;">
-              <div>
-                <span style="font-weight: 600; font-size: 0.85rem; color: #fff;">${u.displayName}</span>
-                <span style="font-family: monospace; font-size: 0.75rem; color: var(--emerald);">(${u.id})</span>
-              </div>
-              <button class="action-btn-sm" style="color: var(--cyan);" onclick="startDMWithUser('${u.id}')">💬 Message</button>
-            </div>
-          `).join('');
-        }
-      } catch (e) {}
-    }
+        });
 
-    function startDMWithUser(userId) {
-      closeNewDMModal();
-      activeDMUserId = userId;
-      loadDMChatRoom(userId);
-      loadDMConversations();
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === `#${current}`) {
+            link.classList.add('active');
+          }
+        });
+      }, { passive: true });
     }
 
     function escapeHtml(str) {
       if (!str) return '';
-      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
     }
 
-    // INITIALIZATION ON LOAD (Persistent Login)
-    fetchJavaStatus();
-    fetchBedrockStatus();
-    restoreActiveSession();
-    checkForAppUpdates();
-
-    // Prevent browser back cache after logout
-    window.addEventListener('pageshow', (event) => {
-      if (event.persisted) {
-        restoreActiveSession();
-      }
-    });
-
-    // Periodic live status update every 30 seconds
-    setInterval(() => {
+    // INITIALIZATION ON PAGE LOAD
+    window.addEventListener('DOMContentLoaded', () => {
+      calculateCoinPrice();
       fetchJavaStatus();
       fetchBedrockStatus();
-    }, 30000);
-
-    // Periodic application update check every 60 seconds
-    setInterval(() => {
-      checkForAppUpdates();
-    }, 60000);
-
-    window.addEventListener('focus', () => {
-      checkForAppUpdates();
+      startAutoRefreshTimer();
+      fetchLeaderboard();
+      fetchAnnouncements();
+      setupNavHighlighting();
     });
   </script>
 </body>

@@ -62,15 +62,12 @@ class TgzViewModel(
     private val _expandedFaqIds = MutableStateFlow(setOf("faq_join"))
     val expandedFaqIds: StateFlow<Set<String>> = _expandedFaqIds.asStateFlow()
 
-    // 2. AUTHENTICATION STATE
-    private val hasSessionOnLaunch = sessionManager?.hasActiveSession() ?: false
+    // 2. AUTHENTICATION STATE (Public Community Default)
     private val _authState = MutableStateFlow(
         AuthUiState(
-            isLoggedIn = hasSessionOnLaunch,
+            isLoggedIn = false,
             isRestoringSession = false,
-            user = sessionManager?.getUser(),
-            role = sessionManager?.getUser()?.role ?: "MEMBER",
-            mustChangePassword = sessionManager?.getUser()?.mustChangePassword ?: false
+            role = "GUEST"
         )
     )
     val authState: StateFlow<AuthUiState> = _authState.asStateFlow()
@@ -249,9 +246,9 @@ class TgzViewModel(
         fetchJavaServerStatus()
         fetchBedrockServerStatus()
         checkForAppUpdate()
-        if (hasSessionOnLaunch) {
-            restoreSessionOnStartup()
-        }
+        loadAnnouncements()
+        loadRewards()
+        loadLeaderboard()
     }
 
     fun checkForAppUpdate() {
